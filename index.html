@@ -558,6 +558,18 @@ function buildPage(r){
   ws.forEach((o,j)=>g.drawImage(o.t,40,TOP+j*RS,o.sw,RH));
   return pg;
 }
+/* 單列 OCR：避免整頁 PSM 6 把同一筆金額回報多次而被串成 250250 */
+async function readRow(w,c){
+  const modes=['7','8','10','13'],got={};
+  for(const m of modes){
+    await w.setParameters({tessedit_pageseg_mode:m});
+    const {data}=await w.recognize(c);
+    let v=(data.text||'').replace(/[^\d.]/g,'');
+    if(v)got[v]=(got[v]||0)+1;
+  }
+  const list=Object.entries(got).sort((a,b)=>b[1]-a[1]||a[0].length-b[0].length);
+  return {v:list[0]?.[0]||'',sure:!!list[0]&&list[0][1]>=2};
+}
 function thumb(r,w){
   const p=4,sx=r.s.x+w.x0/r.k-p,sy=r.s.y+w.y0/r.k-p,sw=(w.x1-w.x0)/r.k+2*p,sh=(w.y1-w.y0)/r.k+2*p;
   const t=document.createElement('canvas');t.height=30;t.width=Math.max(12,Math.round(sw*30/sh));
@@ -581,20 +593,15 @@ async function run(){
     if(!r.words.length){st('😢 沒有找到數字，試試看用滑鼠框選數字那一欄。');return;}
     const fx=scanFx(r.words.map(w=>({x:r.s.x+w.x0/r.k,y:r.s.y+w.y0/r.k,w:(w.x1-w.x0)/r.k,h:(w.y1-w.y0)/r.k})));petals();
     const w=await getW();
-    const page=buildPage(r);const {data}=await w.recognize(page,{},{text:true,tsv:true});
-    const rows=r.words.map(()=>'');
-    if(data.tsv){for(const ln of data.tsv.split('\n')){const c=ln.split('\t');if(c[0]!=='5'||!c[11])continue;
-        const t=c[11].replace(/[^\d.]/g,'');if(!t)continue;const cy=+c[7]+c[9]/2;const j=Math.round((cy-TOP-RH/2)/RS);if(j>=0&&j<rows.length)rows[j]+=t;}}
-    else{(data.text||'').split('\n').map(x=>x.replace(/\D/g,'')).filter(Boolean).forEach((t,j)=>{if(j<rows.length)rows[j]=t;});}
+    const page=buildPage(r);const rows=r.words.map(()=>'');
     const unsure=new Set();
-    // 第二輪：沒認出來的那幾行，單獨再用不同模式認一次，兩種以上模式結果一致才採用
-    const miss=rows.filter(x=>!x).length;
-    if(rows.length<=40&&miss<=15)for(let j=0;j<rows.length;j++){if(rows[j])continue;
-      const c=document.createElement('canvas');c.width=page.width;c.height=RS;c.getContext('2d').drawImage(page,0,TOP+j*RS-16,page.width,RS,0,0,page.width,RS);
-      const got={};
-      for(const m of ['7','8','10','13']){await w.setParameters({tessedit_pageseg_mode:m});const {data:d}=await w.recognize(c);const v=(d.text||'').replace(/[^\d.]/g,'');if(v)got[v]=(got[v]||0)+1;}
-      const best=Object.entries(got).sort((a,b)=>b[1]-a[1])[0];
-      if(best){rows[j]=best[0];if(best[1]<2)unsure.add(j);}}
+    // 每列獨立辨識，並用多種模式投票；不再把同列的 OCR token 直接串接。
+    for(let j=0;j<r.words.length;j++){
+      const c=document.createElement('canvas');c.width=page.width;c.height=RS;
+      c.getContext('2d').drawImage(page,0,TOP+j*RS-16,page.width,RS,0,0,page.width,RS);
+      const got=await readRow(w,c);
+      if(got.v){rows[j]=got.v;if(!got.sure)unsure.add(j);}
+    }
     await w.setParameters({tessedit_pageseg_mode:'6'});
     rows.forEach((t,j)=>{const w=r.words[j];if(!t)return;
       if(!w.hasDot){rows[j]=t.replace(/\./g,'');return;}
