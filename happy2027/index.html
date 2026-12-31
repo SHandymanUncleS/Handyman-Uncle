@@ -614,38 +614,48 @@ function drawChick(t,k){
 const T27={on:false,t0:0,D:[],SP:[],big:0};
 function digitPath(ch){const P=[];const arc=(cx,cy,rx,ry,a0,a1,n)=>{for(let i=0;i<=n;i++){const a=a0+(a1-a0)*i/n;P.push([cx+Math.cos(a)*rx,cy+Math.sin(a)*ry]);}};
   const line=(x0,y0,x1,y1,n)=>{for(let i=1;i<=n;i++)P.push([x0+(x1-x0)*i/n,y0+(y1-y0)*i/n]);};
-  if(ch==='2'){arc(.3,.3,.27,.27,Math.PI*1.1,Math.PI*2.15,14);line(P[P.length-1][0],P[P.length-1][1],.03,.98,11);line(.03,.98,.6,.98,7);}
+  if(ch==='2'){arc(.31,.29,.28,.26,Math.PI*1.1,Math.PI*2.15,14);line(P[P.length-1][0],P[P.length-1][1],.03,.98,11);line(.03,.98,.6,.98,7);}
   else if(ch==='0'){arc(.31,.5,.28,.47,-Math.PI/2,Math.PI*1.5,30);}
   else if(ch==='7'){P.push([.02,.03]);line(.02,.03,.6,.03,7);line(.6,.03,.22,.98,12);}
   return P;}
 function spellText(str){
-  const fh=Math.min(W*.3,H*.17,170),fw=fh,cx=W/2,cy=H*.35,gapX=fh*.78;T27.D=[];T27.SP=[];T27.big=0;
+  const fh=Math.min(W*.27,H*.16,160),fw=fh,cx=W/2,cy=H*.35,gapX=fh*.8;T27.D=[];T27.SP=[];T27.big=0;T27.fh=fh;
   [...str].forEach((ch,ci)=>{const ox=cx+(ci-(str.length-1)/2)*gapX-fh*.31,oy=cy-fh/2;
     const raw=digitPath(ch).map(p=>[ox+p[0]*fw,oy+p[1]*fh]);
-    // 等距重新取點
-    const pts=[raw[0]];let acc=0;const step=fh/11;for(let i=1;i<raw.length;i++){const a=raw[i-1],b=raw[i];let L=Math.hypot(b[0]-a[0],b[1]-a[1]),u=0;
-      while(acc+L-u>=step){u+=step-acc;acc=0;const f=u/Math.hypot(b[0]-a[0],b[1]-a[1]);pts.push([a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f]);}acc+=L-u;}
-    T27.D.push({pts,t0:ci*.95,dur:.85,dots:pts.map(p=>({x:p[0],y:p[1],on:-1,ph:Math.random()*6,vx:0,vy:0}))});});
+    const pts=[raw[0]],step=fh/40;let acc=0;for(let i=1;i<raw.length;i++){const a=raw[i-1],b=raw[i],L=Math.hypot(b[0]-a[0],b[1]-a[1]);let u=0;
+      while(acc+L-u>=step){u+=step-acc;acc=0;const f=u/L;pts.push([a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f]);}acc+=L-u;}
+    T27.D.push({pts,t0:ci*1.0,dur:.95,n:0});});
   T27.on=true;T27.t0=fxNow();chime();
 }
+function spark(x,y,sp,up,life,big){const an=Math.random()*Math.PI*2,v=sp*(.4+Math.random()*.8);T27.SP.push({x,y,px:x,py:y,vx:Math.cos(an)*v,vy:Math.sin(an)*v-up,l:1,d:1/(life*60),big,split:big&&Math.random()<.35});}
+function strokes(d,n,alpha,flick){if(n<2)return;const fh=T27.fh;
+  const path=()=>{g.beginPath();g.moveTo(d.pts[0][0],d.pts[0][1]);for(let i=1;i<n;i++)g.lineTo(d.pts[i][0],d.pts[i][1]);};
+  g.lineCap='round';g.lineJoin='round';
+  for(const [w,c,a] of [[fh*.26,'rgba(255,140,40,1)',.18],[fh*.15,'rgba(255,180,70,1)',.45],[fh*.09,'#ffd27a',.9],[fh*.04,'#fffbe8',1]]){
+    g.globalAlpha=alpha*a*flick;g.strokeStyle=c;g.lineWidth=w;path();g.stroke();}}
 function drawT27(t,k){
-  if(!T27.on)return;const tt=(fxNow()-T27.t0)/1000,last=T27.D[T27.D.length-1],WRITE=last.t0+last.dur,HOLD=WRITE+2.6;
+  if(!T27.on)return;const tt=(fxNow()-T27.t0)/1000,last=T27.D[T27.D.length-1],WRITE=last.t0+last.dur,HOLD=WRITE+3.2,END=HOLD+2.2,fh=T27.fh;
   g.globalCompositeOperation='lighter';
-  for(const d of T27.D){const q=(tt-d.t0)/d.dur;
-    if(q>0&&q<1.02){const n=d.pts.length,idx=Math.min(n-1,q*(n-1)),i0=Math.floor(idx),f=idx-i0,a=d.pts[i0],b=d.pts[Math.min(n-1,i0+1)],hx=a[0]+(b[0]-a[0])*f,hy=a[1]+(b[1]-a[1])*f;
-      for(let i=0;i<=i0;i++)if(d.dots[i].on<0)d.dots[i].on=tt;
-      if(q<1){const gr=g.createRadialGradient(hx,hy,0,hx,hy,26);gr.addColorStop(0,'rgba(255,255,230,.95)');gr.addColorStop(1,'rgba(255,200,80,0)');g.fillStyle=gr;g.beginPath();g.arc(hx,hy,26,0,7);g.fill();
-        for(let s=0;s<4;s++){const an=Math.random()*Math.PI*2,sp=1+Math.random()*3.5;T27.SP.push({x:hx,y:hy,vx:Math.cos(an)*sp,vy:Math.sin(an)*sp-1,l:1});}}}
-    for(const p of d.dots){if(p.on<0)continue;const age=tt-p.on;
-      if(tt<HOLD){const glow=age<.25?1+2*(1-age/.25):1,tw=.75+.25*Math.sin(t/120+p.ph*5),shine=tt>WRITE?.25*Math.max(0,Math.sin((p.x/W)*8-(tt-WRITE)*6)):0;
-        drawStar(age<.25?'#ffffff':'#ffd36b',p.x,p.y,(9+shine*14)*glow*tw,1);}
-      else{if(!p.vx&&!p.vy){const an=Math.random()*Math.PI*2,sp=.8+Math.random()*2.6;p.vx=Math.cos(an)*sp;p.vy=Math.sin(an)*sp-1.2;}
-        p.vy+=.045*k;p.vx*=.985;p.vy*=.985;const ox=p.x,oy=p.y;p.x+=p.vx*k;p.y+=p.vy*k;const fade=Math.max(0,1-(tt-HOLD)/2.6);
-        g.globalAlpha=fade*.5;g.strokeStyle='#ffc94d';g.lineWidth=1.6;g.beginPath();g.moveTo(ox-p.vx*5,oy-p.vy*5);g.lineTo(p.x,p.y);g.stroke();drawStar('#ffd36b',p.x,p.y,6,fade);}}}
-  for(let i=T27.SP.length-1;i>=0;i--){const s=T27.SP[i];s.vy+=.12*k;s.x+=s.vx*k;s.y+=s.vy*k;s.l-=.035*k;if(s.l<=0){T27.SP.splice(i,1);continue;}g.globalAlpha=s.l;g.fillStyle='#fff3c0';g.fillRect(s.x,s.y,2,2);}
+  const fade=tt<HOLD?1:Math.max(0,1-(tt-HOLD)/1.6);
+  for(const d of T27.D){const q=Math.min(1,(tt-d.t0)/d.dur);if(q<=0)continue;
+    const n=Math.max(2,Math.round(q*d.pts.length));d.n=n;
+    strokes(d,n,fade,.85+.15*Math.random());
+    // 已寫好的筆畫一直往下掉火花
+    if(fade>0){const rate=(tt<HOLD?.7:1.6)*k*fade;for(let s=0;s<n/14*rate;s++){const p=d.pts[Math.floor(Math.random()*n)];spark(p[0]+(Math.random()-.5)*fh*.06,p[1],1.2,0,.7+Math.random()*.6,false);}}
+    // 筆頭：亮白火球＋噴射火花
+    if(q<1){const h=d.pts[n-1],r=fh*.22;const gr=g.createRadialGradient(h[0],h[1],0,h[0],h[1],r);gr.addColorStop(0,'rgba(255,255,240,1)');gr.addColorStop(.35,'rgba(255,220,120,.8)');gr.addColorStop(1,'rgba(255,150,40,0)');
+      g.globalAlpha=1;g.fillStyle=gr;g.beginPath();g.arc(h[0],h[1],r,0,7);g.fill();
+      for(let s=0;s<9*k;s++)spark(h[0],h[1],4.2,.6,.45+Math.random()*.4,true);}}
+  // 火花：帶尾巴、會分岔、受重力往下掉
+  for(let i=T27.SP.length-1;i>=0;i--){const s=T27.SP[i];s.px=s.x;s.py=s.y;s.vy+=.09*k;s.vx*=.97;s.vy*=.985;s.x+=s.vx*k;s.y+=s.vy*k;s.l-=s.d*k;
+    if(s.split&&s.l<.6){s.split=false;for(let j=0;j<3;j++){const an=Math.random()*Math.PI*2;T27.SP.push({x:s.x,y:s.y,px:s.x,py:s.y,vx:Math.cos(an)*1.8,vy:Math.sin(an)*1.8,l:.7,d:s.d*1.6,big:false,split:false});}}
+    if(s.l<=0){T27.SP.splice(i,1);continue;}
+    const col=s.l>.7?'#fffbe8':s.l>.4?'#ffd36b':'#ff9a3c';g.globalAlpha=Math.min(1,s.l*1.4);g.strokeStyle=col;g.lineWidth=s.big?2:1.4;
+    g.beginPath();g.moveTo(s.px-s.vx*(s.big?2.2:1.4),s.py-s.vy*(s.big?2.2:1.4));g.lineTo(s.x,s.y);g.stroke();}
+  if(T27.SP.length>1400)T27.SP.splice(0,T27.SP.length-1400);
   g.globalAlpha=1;g.globalCompositeOperation='source-over';
-  if(tt>HOLD&&!T27.big){T27.big=1;flash(W/2,H*.35,2.2);boom(true);setTimeout(()=>{burst(W*.22,H*.22,true);},250);setTimeout(()=>{burst(W*.78,H*.22,true);},500);}
-  if(tt>HOLD+2.8)T27.on=false;
+  if(tt>HOLD&&!T27.big){T27.big=1;boom(true);setTimeout(()=>burst(W*.22,H*.2,true),300);setTimeout(()=>burst(W*.78,H*.2,true),650);setTimeout(()=>burst(W*.5,H*.14,true),1000);}
+  if(tt>END&&!T27.SP.length)T27.on=false;
 }
 function drawFlash(){g.globalCompositeOperation='lighter';
   if(FL){const ft=(fxNow()-FL.t)/600;if(ft<1){const r=(30+ft*160)*FL.r;const gr=g.createRadialGradient(FL.x,FL.y,0,FL.x,FL.y,r);gr.addColorStop(0,`rgba(255,240,180,${.85*(1-ft)})`);gr.addColorStop(1,'rgba(255,240,180,0)');g.fillStyle=gr;g.beginPath();g.arc(FL.x,FL.y,r,0,7);g.fill();}else FL=null;}
