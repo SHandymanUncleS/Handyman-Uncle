@@ -37,6 +37,7 @@ header{position:fixed;top:0;left:0;right:0;text-align:center;padding:max(5vh,28p
 #mk img,.fx img{position:absolute;pointer-events:none;max-width:none}
 #sheepWrap{position:relative;width:132px;height:168px;flex:none;margin-bottom:-14px}
 #sheep{width:100%;height:100%;display:block}
+#shBub{bottom:64%}
 #lantern{position:relative;width:78px;height:150px;flex:none;border:0;padding:0;background:none;cursor:pointer}
 #lantern:focus-visible{outline:3px solid var(--gold);outline-offset:4px;border-radius:12px}
 .post{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:46px;height:82px}
@@ -610,6 +611,7 @@ function chime(){const c=ac();if(!c)return;const t=c.currentTime;[784,988,1175,1
 /* ---------- 夜空、小鎮、摩天輪、煙火 ---------- */
 const cv=$('sky'),g=cv.getContext('2d');let W=0,H=0,DPR=1;
 const OL='#2e2030';
+const SNOWSPR=(()=>{const c=document.createElement('canvas');c.width=c.height=32;const t=c.getContext('2d'),gr=t.createRadialGradient(16,16,0,16,16,16);gr.addColorStop(0,'rgba(255,255,255,1)');gr.addColorStop(.45,'rgba(255,255,255,.85)');gr.addColorStop(1,'rgba(255,255,255,0)');t.fillStyle=gr;t.fillRect(0,0,32,32);return c;})();
 let far=null,near=null,LIGHTS=[],STARS=[],SNOW=[],TOWER={x:0,y:0,s:1};
 function rngf(s){return()=>{s=(s*16807)%2147483647;return (s-1)/2147483646;};}
 function buildTown(){
@@ -658,7 +660,7 @@ function buildTown(){
   t.beginPath();for(let x=0;x<=W;x+=8)t.lineTo(x,gy+22*u+2*u*Math.sin(x/(11*u)));t.stroke();
   const fl=t.createLinearGradient(0,gy,0,H);fl.addColorStop(0,'rgba(120,140,200,0)');fl.addColorStop(1,'rgba(120,140,200,.35)');t.fillStyle=fl;t.fillRect(0,gy,W,H-gy);
   STARS=[];for(let i=0;i<120;i++)STARS.push([rnd()*W,rnd()*gy*.8,rnd()*1.3+.3,rnd()*6]);
-  SNOW=[];const ns=Math.round(W*H/7000);for(let i=0;i<ns;i++)SNOW.push([rnd()*W,rnd()*H,rnd()*1.8+.6,rnd()*6]);
+  SNOW=[];const ns=Math.round(W*H/2600);for(let i=0;i<ns;i++){const L=i%7===0?2:i%3===0?1:0;SNOW.push([rnd()*W,rnd()*H,[.7,1.5,2.8][L]*(.7+rnd()*.6),rnd()*6,L]);}
   WHEEL.x=W*.2;WHEEL.y=gy-H*.12;WHEEL.s=u*1.1;CARP.x=W*.87;CARP.y=gy+10*u;CARP.w=200*u;
 }
 /* 摩天輪（遠方，會一直轉） */
@@ -857,8 +859,9 @@ function frame(t){
     if(on){g.fillStyle='rgba(255,214,107,.3)';g.beginPath();g.arc(L[0],L[1],4.5*L[3],0,7);g.fill();}}
   drawT27(t,k);drawChick(t,k);drawFlash();
   // 下雪
-  g.fillStyle='#fff';for(const sn of SNOW){sn[1]+=.4*sn[2]*k;sn[0]+=Math.sin(t/1000+sn[3])*.25*k;if(sn[1]>H){sn[1]=-4;sn[0]=Math.random()*W;}
-    g.globalAlpha=.8;g.beginPath();g.arc(sn[0],sn[1],sn[2],0,7);g.fill();}g.globalAlpha=1;
+  {const wind=Math.sin(t/4200)*.35;for(const sn of SNOW){const L=sn[4],sp=[.35,.65,1.05][L];sn[1]+=sp*k*(.8+.4*Math.sin(sn[3]));sn[0]+=(Math.sin(t/(900+L*300)+sn[3]*3)*[.2,.35,.55][L]+wind*(L+1)*.5)*k;
+      if(sn[1]>H+6){sn[1]=-6;sn[0]=Math.random()*W;}if(sn[0]<-8)sn[0]=W+8;if(sn[0]>W+8)sn[0]=-8;
+      const r=sn[2]*(L===2?2.6:2.2);g.globalAlpha=[.55,.75,.85][L];g.drawImage(SNOWSPR,sn[0]-r,sn[1]-r,r*2,r*2);}g.globalAlpha=1;}
   // 倒數
   if(!frame.cd||t-frame.cd>250){frame.cd=t;const df=TARGET-now;let txt;
     if(df>0){const S=Math.floor(df/1000),D=Math.floor(S/86400),h=Math.floor(S%86400/3600),m=Math.floor(S%3600/60),ss=S%60,p=n=>String(n).padStart(2,'0');
