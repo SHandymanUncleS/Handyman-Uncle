@@ -34,6 +34,10 @@ header{position:fixed;top:0;left:0;right:0;text-align:center;padding:max(5vh,28p
 <style>
 #stage{position:fixed;left:50%;bottom:max(9vh,64px);transform:translateX(-50%) scale(var(--s,1));transform-origin:50% 100%;display:flex;align-items:flex-end;gap:4px;z-index:4;width:370px}
 #mk{position:relative;width:150px;height:110px;flex:none}
+#mkBub{bottom:auto;top:calc(100% + 8px);left:38%;transform:translateX(-50%) translateY(-6px) scale(.9)}#mkBub.on{transform:translateX(-50%)}#mkBub::after{bottom:auto;top:-8px;transform:rotate(225deg)}
+.hpop{position:absolute;font-weight:900;font-size:22px;color:#ff5a5a;-webkit-text-stroke:1px #fff;pointer-events:none;animation:hpop .9s ease-out forwards}@keyframes hpop{0%{transform:scale(.3);opacity:0}25%{transform:scale(1.35);opacity:1}100%{transform:translateY(-26px) scale(1);opacity:0}}
+.birds{position:absolute;left:52%;top:-26%;width:70px;height:34px;animation:dz 1.3s linear infinite}.birds span{position:absolute;font-size:15px}.birds span:nth-child(2){left:46px;top:4px}.birds span:nth-child(3){left:22px;top:20px}.birds span:nth-child(4){left:4px;top:18px}
+.peel{position:absolute;bottom:-2px;font-size:26px;pointer-events:none}
 #mk img,.fx img{position:absolute;pointer-events:none;max-width:none}
 #sheepWrap{position:relative;width:120px;height:152px;flex:none;margin-bottom:-26px}
 #sheep{width:100%;height:100%;display:block}
@@ -60,7 +64,7 @@ header{position:fixed;top:0;left:0;right:0;text-align:center;padding:max(5vh,28p
 @keyframes dz{to{transform:rotate(360deg)}}
 .puff{position:absolute;bottom:2px;width:10px;height:10px;border-radius:50%;background:#fff;animation:pf .8s ease-out forwards}
 @keyframes pf{to{transform:translate(var(--dx),-22px) scale(2.4);opacity:0}}
-#husky .bub{max-width:150px;font-size:12.5px;left:auto;right:30%;transform:translateY(6px) scale(.9)}#husky .bub.on{transform:none}#husky .bub::after{left:auto;right:18px}
+#husky .bub{max-width:160px;font-size:12.5px;bottom:auto;top:calc(100% + 10px);left:auto;right:4%;transform:translateY(-6px) scale(.9)}#husky .bub.on{transform:none}#husky .bub::after{left:auto;right:22px;bottom:auto;top:-8px;transform:rotate(225deg)}
 .fx{position:fixed;inset:0;pointer-events:none;z-index:5}
 #hint{position:absolute;left:50%;top:calc(100% + 6px);transform:translateX(-50%);padding:4px 12px;border-radius:99px;background:rgba(10,14,40,.72);color:#fff;font-weight:700;font-size:13px;white-space:nowrap;transition:opacity .4s;pointer-events:none}
 </style>
@@ -727,20 +731,24 @@ const CH=(()=>{
   return [...body,...tuft,...beak,...face,...wing,...feet];
 })();
 function heartPts(n){const a=[];for(let i=0;i<n;i++){const q=i/n*Math.PI*2;a.push([16*Math.pow(Math.sin(q),3)/17,-(13*Math.cos(q)-5*Math.cos(2*q)-2*Math.cos(3*q)-Math.cos(4*q))/17]);}return a;}
-const CP=[],SHARD=[];let chickT0=-1;
+const CP=[],SHARD=[],HEART=[];let chickT0=-1;
 const fxNow=()=>performance.now();
 let FL=null;function flash(x,y,r){FL={x,y,t:fxNow(),r:r||1};}
 function starToChick(sx,sy){
   CP.length=0;SHARD.length=0;chickT0=fxNow();const N=CH.length,HN=5,hp=heartPts(Math.ceil(N/HN));
   CH.forEach((c,i)=>{const a=i/N*Math.PI*2*3+Math.random(),sp=3+Math.random()*5;
-    CP.push({x:sx,y:sy,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,bx:c[0],by:c[1],col:c[2],r:c[3],ux:c[4],uy:c[5],ord:i/N,sw:Math.random()*6,tr:[],h:i%HN,hx:hp[Math.floor(i/HN)%hp.length][0],hy:hp[Math.floor(i/HN)%hp.length][1],rel:Math.random()});});
+    CP.push({x:sx,y:sy,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,bx:c[0],by:c[1],col:c[2],r:c[3],ux:c[4],uy:c[5],ord:i/N,sw:Math.random()*6,tr:[]});});
+  // 脫落順序：尾巴先掉、頭最後；依順序由左到右描出五顆愛心
+  const order=CP.map((p,i)=>i).sort((a,b)=>(CP[a].bx-CP[b].bx)+(Math.random()-.5)*40),per=Math.ceil(N/HN),hp2=heartPts(per);
+  order.forEach((idx,k)=>{const p=CP[idx],h=Math.min(HN-1,Math.floor(k/per)),j=k-h*per;p.rel=k/N;p.h=h;p.hx=hp2[j%hp2.length][0];p.hy=hp2[j%hp2.length][1];p.last=(j===per-1||k===N-1);});
+  HEART.length=0;for(let h=0;h<HN;h++)HEART.push({done:0,flash:-1});
   for(let i=0;i<5;i++){const a=-Math.PI/2+i*Math.PI*2/5;SHARD.push({x:sx,y:sy,vx:Math.cos(a)*6,vy:Math.sin(a)*6,a,rot:0});}
   boom(true);flash(sx,sy,1.6);
 }
 const CT={BURST:.55,GATHER:1.9,TRACE:4.9,POP:5.3,THUMB:6.7,FLY:8.6,FLYD:3.2,FADE:14.6,END:15.8};
 let NBODY=0;
 function chickPos(ct){let cx=W/2,cy=H*.42+Math.sin(ct*2.6)*5,sc=1;
-  if(ct>CT.FLY){const q=Math.min(1,(ct-CT.FLY)/CT.FLYD),e=q*q*(3-2*q);cx=W/2+(W*1.02-W/2)*e-Math.sin(q*Math.PI)*W*.15;cy=H*.42+(H*.02-H*.42)*e;sc=1-.65*e;}
+  if(ct>CT.FLY){const q=Math.min(1,(ct-CT.FLY)/CT.FLYD),e=q*q*(3-2*q);cx=W/2+(W*.86-W/2)*e-Math.sin(q*Math.PI)*W*.12;cy=H*.42+(H*.1-H*.42)*e;sc=1-.6*e;}
   if(ct>CT.POP&&ct<CT.POP+.6){const q=(ct-CT.POP)/.6;sc*=1+.18*Math.sin(q*Math.PI)*(1-q*.5);}
   return[cx,cy,sc];}
 function drawChick(t,k){
@@ -758,8 +766,8 @@ function drawChick(t,k){
     g.save();g.translate(s.x,s.y);g.rotate(s.a+Math.PI/2+s.rot);g.globalAlpha=a;g.fillStyle='#ffd23f';g.beginPath();g.moveTo(0,-18);g.lineTo(8,7);g.lineTo(-8,7);g.closePath();g.fill();g.restore();}
   let head=null;const pos=[];
   for(let i=0;i<N;i++){const p=CP[i];
-    let tx,ty;const relT=CT.FLY+p.rel*CT.FLYD*.85,released=ct>relT;
-    if(released){const hx=W*(.14+.18*p.h),hy=H*.215-Math.sin(p.h/(HN-1)*Math.PI)*H*.03+Math.sin(ct*2.2+p.h)*4;tx=hx+p.hx*hr;ty=hy+p.hy*hr;}
+    let tx,ty;const relT=CT.FLY+p.rel*CT.FLYD*.8,released=ct>relT;
+    if(released){const H0=HEART[p.h],beat=H0&&H0.done?1+.13*Math.pow(Math.max(0,Math.sin(ct*5.5-p.h*.7)),6):1,hx=W*(.14+.18*p.h),hy=H*.215-Math.sin(p.h/(HN-1)*Math.PI)*H*.03+Math.sin(ct*2.2+p.h)*4;tx=hx+p.hx*hr*beat;ty=hy+p.hy*hr*beat;p.hcx=hx;p.hcy=hy;}
     else{let bx=p.bx,by=p.by;if(p.ux!==undefined){bx+=(p.ux-bx)*thumb;by+=(p.uy-by)*thumb;}
       const dx=(bx-100)*S*sc,dy=(by-112)*S*sc;tx=cx+dx*Math.cos(tilt)-dy*Math.sin(tilt);ty=cy+dx*Math.sin(tilt)+dy*Math.cos(tilt);}
     const start=CT.GATHER+p.ord*(CT.TRACE-CT.GATHER);
@@ -768,19 +776,32 @@ function drawChick(t,k){
       const arm=(i%2)*Math.PI,base=Math.min(W,H)*(.36-.12*Math.min(1,(ct-CT.BURST)/2.5)),rr=base*(.35+.65*((p.sw/6)%1));
       const ang=arm+ct*(2.2+1.4*(1-rr/base))+rr/base*3.2;
       p.x+=(ox+Math.cos(ang)*rr-p.x)*.08*k;p.y+=(oy+Math.sin(ang)*rr*.62-p.y)*.08*k;}
-    else{const age=ct-start,f=released?.05:(age<.45?.11:.4);p.x+=(tx-p.x)*Math.min(1,f*k);p.y+=(ty-p.y)*Math.min(1,f*k);
-      if(!released&&age<.3&&(!head||p.ord>head.ord))head=p;}
+    else if(released){if(!p.r0){p.r0=[p.x,p.y];p.dur=.8+Math.random()*.35;const mx=(p.x+tx)/2,my=(p.y+ty)/2,dx=tx-p.x,dy=ty-p.y,L=Math.hypot(dx,dy)||1,bend=(Math.random()<.5?-1:1)*(.25+Math.random()*.25)*L;p.c0=[mx-dy/L*bend,my+dx/L*bend];}
+      const u=Math.min(1,(ct-relT)/p.dur),e=u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2;
+      if(u<1){const a=1-e;p.x=a*a*p.r0[0]+2*a*e*p.c0[0]+e*e*tx;p.y=a*a*p.r0[1]+2*a*e*p.c0[1]+e*e*ty;}
+      else{p.x=tx;p.y=ty;if(p.last&&!HEART[p.h].done){HEART[p.h].done=1;HEART[p.h].flash=ct;try{boom(false,true);}catch(e){}}}
+      if(ct>CT.FADE){if(!p.bv){const an=Math.atan2(p.y-p.hcy,p.x-p.hcx)+(Math.random()-.5)*.8,sp=1.5+Math.random()*3;p.bv=[Math.cos(an)*sp,Math.sin(an)*sp-1.2];p.bx2=p.x;p.by2=p.y;}
+        p.bx2+=p.bv[0]*k;p.by2+=p.bv[1]*k;p.bv[1]+=.02*k;p.x=p.bx2;p.y=p.by2;}}
+    else{const age=ct-start,f=age<.45?.11:.4;p.x+=(tx-p.x)*Math.min(1,f*k);p.y+=(ty-p.y)*Math.min(1,f*k);
+      if(age<.3&&(!head||p.ord>head.ord))head=p;}
     p.tr.push([p.x,p.y]);if(p.tr.length>9)p.tr.shift();
-    let a=1;if(ct>CT.FADE)a=Math.max(0,1-(ct-CT.FADE)/1.1),p.y-=.5*k;
+    let a=1;if(ct>CT.FADE)a=Math.max(0,1-(ct-CT.FADE)/1.1);
     const tw=.7+.3*Math.sin(t/140+p.sw*4),r=p.r*(released?.85:Math.max(.5,sc))*(.85+.25*tw)*(p.col==='#ffffff'&&ct>CT.POP?1+.3*Math.abs(Math.sin(t/300)):1);
     const settled=ct>start+.5&&!released&&Math.hypot(tx-p.x,ty-p.y)<4;pos.push(settled);
-    if(!settled)p.tr.forEach((q,j)=>drawStar(p.col,q[0],q[1],r*(.25+j*.06),a*j*.05));
+    const comet=released&&p.r0&&ct-relT<p.dur;
+    if(!settled&&!(released&&!comet&&ct<CT.FADE))p.tr.forEach((q,j)=>drawStar(comet?'#fff3b0':p.col,q[0],q[1],r*(comet?.35+j*.09:.25+j*.06),a*j*(comet?.09:.05)));
     drawStar(p.col,p.x,p.y,r,a*(.75+.25*tw));}
   // 星座連線：輪廓的星星到位後用光線連起來
   if(ct<CT.FLY+.6){const la=ct>CT.FLY?Math.max(0,1-(ct-CT.FLY)/.6):1;g.lineWidth=1.6;
     for(let i=0;i<NBODY;i++){const j=(i+1)%NBODY;if(!pos[i]||!pos[j])continue;const A=CP[i],B=CP[j];
       g.globalAlpha=.55*la*(.8+.2*Math.sin(t/200+i));g.strokeStyle='#ffe9a0';g.beginPath();g.moveTo(A.x,A.y);g.lineTo(B.x,B.y);g.stroke();}}
   if(head){drawStar('#ffffff',head.x,head.y,24+6*Math.sin(t/60),1);g.globalAlpha=.5;g.strokeStyle='#fff6c8';g.lineWidth=2;g.beginPath();head.tr.forEach((q,j)=>j?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.stroke();}
+  if(HEART.length&&ct>CT.FLY){const hp=[];for(let h=0;h<HN;h++)hp.push([W*(.14+.18*h),H*.215-Math.sin(h/(HN-1)*Math.PI)*H*.03+Math.sin(ct*2.2+h)*4+hr*.9]);
+    const done=HEART.filter(x=>x.done).length;if(done>1&&ct<CT.FADE){g.globalAlpha=.35+.15*Math.sin(t/180);g.strokeStyle='#ffe9a0';g.lineWidth=1.5;g.setLineDash([2,6]);g.lineDashOffset=-t/40;g.beginPath();
+      for(let h=0;h<done;h++){const q=hp[h];h?g.quadraticCurveTo((hp[h-1][0]+q[0])/2,(hp[h-1][1]+q[1])/2+16,q[0],q[1]):g.moveTo(q[0],q[1]);}g.stroke();g.setLineDash([]);}
+    HEART.forEach((H0,h)=>{if(H0.flash<0)return;const q=(ct-H0.flash)/.7;if(q>1)return;const x=W*(.14+.18*h),y=H*.215-Math.sin(h/(HN-1)*Math.PI)*H*.03;
+      g.globalAlpha=(1-q)*.9;g.strokeStyle='#fff3c0';g.lineWidth=3*(1-q);g.beginPath();g.arc(x,y,hr*(.6+q*1.4),0,7);g.stroke();
+      const gr=g.createRadialGradient(x,y,0,x,y,hr*1.3);gr.addColorStop(0,`rgba(255,240,190,${.6*(1-q)})`);gr.addColorStop(1,'rgba(255,240,190,0)');g.fillStyle=gr;g.beginPath();g.arc(x,y,hr*1.3,0,7);g.fill();});}
   if(ct>CT.TRACE&&ct<CT.TRACE+.12&&!drawChick.f){drawChick.f=1;flash(cx,cy,1.4);}
   if(ct<1)drawChick.f=0;
   g.globalAlpha=1;g.globalCompositeOperation='source-over';
@@ -978,21 +999,26 @@ const hu=$('husky'),huImg=$('huImg');
 function huLayout(){const w=Math.min(innerWidth*.3,150);hu.style.width=w+'px';hu.style.height=(w*HK.fh/HK.fw)+'px';}
 function huFrame(kind,i){if(kind==='run'){huImg.src=HK.run[((i%8)+8)%8];huImg.style.width=(HK.rw/HK.fw*100)+'%';}else{huImg.src=HK.fall;huImg.style.width='100%';}}
 function huPose(x,y,r,sx,sy){huImg.style.transform=`translate(${x}px,${y}px) rotate(${r}deg) scale(${sx},${sy})`;}
-function dizzy(){const d=document.createElement('div');d.className='dizzy';d.innerHTML='<span>💫</span><span>⭐</span><span>💫</span>';hu.appendChild(d);setTimeout(()=>d.remove(),2800);}
-function puff(x){const e=document.createElement('i');e.className='puff';e.style.left=(hu.offsetWidth/2+x+(Math.random()-.5)*20)+'px';e.style.setProperty('--dx',(Math.random()*30)+'px');hu.appendChild(e);setTimeout(()=>e.remove(),850);}
-async function runTo(x0,x1,ms,flip){await tween(ms,p=>{const x=x0+(x1-x0)*p,f=Math.floor(p*ms/60);huFrame('run',f);huPose(x,-Math.abs(Math.sin(f*Math.PI/4))*7,0,flip?-1:1,1);if(Math.random()<.12)puff(x);});}
-async function land(x){huFrame('fall');await tween(650,p=>{const b=Math.sin(p*Math.PI*3)*(1-p);huPose(x,-Math.abs(Math.sin(p*Math.PI*2))*20*(1-p),b*6,1+.16*b,1-.16*b);});huPose(x,0,0,1,1);dizzy();}
+function dizzy(){const d=document.createElement('div');d.className='birds';d.innerHTML='<span>🐤</span><span>⭐</span><span>🐤</span><span>💫</span>';hu.appendChild(d);setTimeout(()=>d.remove(),3600);}
+function puff(x){const e=document.createElement('i');e.className='puff';e.style.left=(hu.offsetWidth/2+x+(Math.random()-.5)*30)+'px';e.style.setProperty('--dx',((Math.random()-.5)*50)+'px');hu.appendChild(e);setTimeout(()=>e.remove(),850);}
+function hpop(txt,x,y,col){const e=document.createElement('span');e.className='hpop';e.textContent=txt;e.style.left=(hu.offsetWidth/2+x)+'px';e.style.top=y+'px';if(col)e.style.color=col;hu.appendChild(e);setTimeout(()=>e.remove(),950);}
+async function runTo(x0,x1,ms,flip){await tween(ms,p=>{const x=x0+(x1-x0)*p,f=Math.floor(p*ms/55);huFrame('run',f);huPose(x,-Math.abs(Math.sin(f*Math.PI/4))*8,-6,flip?-1:1,1);if(Math.random()<.14)puff(x);});}
+async function land(x){huFrame('fall');hpop('砰！',x-20,-30);for(let i=0;i<7;i++)puff(x);
+  await tween(700,p=>{const b=Math.sin(p*Math.PI*3)*(1-p);huPose(x,-Math.abs(Math.sin(p*Math.PI*2))*24*(1-p),b*7,1+.18*b,1-.18*b);});
+  dizzy();await tween(1300,p=>{huPose(x,0,Math.sin(p*Math.PI*10)*4*(1-p),1,1+.04*Math.abs(Math.sin(p*Math.PI*10))*(1-p));});huPose(x,0,0,1,1);}
 const HUV=[
- {lines:['看煙火看到跌倒了…新年快樂🤕','跑太快，煞不住車！新年快樂～'],run:async()=>{const W2=innerWidth;await runTo(W2*.75,26,1150);
-   await tween(380,p=>{huFrame('run',2);huPose(26-30*p,-46*Math.sin(p*Math.PI),-115*p,1,1);});await land(0);}},
- {lines:['雪地好滑～祝你新年順順的！','滑過來跟你拜年！'],run:async()=>{const W2=innerWidth;await runTo(W2*.75,W2*.3,750);
-   huFrame('fall');await tween(1200,p=>{const e=1-Math.pow(1-p,3);huPose(W2*.3*(1-e),0,Math.sin(p*22)*9*(1-p),1,1);if(Math.random()<.35)puff(W2*.3*(1-e));});await land(0);}},
- {lines:['翻滾吧！新年快樂！','空翻兩圈，好運滾滾來！'],run:async()=>{const W2=innerWidth;await runTo(W2*.75,W2*.22,850);
-   await tween(950,p=>{if(p<.55)huFrame('run',2);else huFrame('fall');huPose(W2*.22*(1-p),-170*4*p*(1-p),-720*p,1,1);});await land(0);}},
- {lines:['新年太開心，跑來跑去停不下來！','我沒事！祝你 2027 不跌倒💪'],run:async()=>{const W2=innerWidth;await runTo(W2*.75,-W2*.42,1350);
-   await tween(160,p=>huPose(-W2*.42,-12*Math.sin(p*Math.PI),0,1-2*p,1));await runTo(-W2*.42,W2*.12,1050,true);
-   await tween(160,p=>huPose(W2*.12,-12*Math.sin(p*Math.PI),0,-1+2*p,1));await runTo(W2*.12,10,280);
-   await tween(300,p=>{huFrame('run',4);huPose(10-10*p,-30*Math.sin(p*Math.PI),110*p,1,1);});await land(0);}},
+ {lines:['是誰亂丟香蕉皮啦！🍌','猴子！你的香蕉皮！😵'],run:async()=>{const W2=innerWidth,pe=document.createElement('span');pe.className='peel';pe.textContent='🍌';pe.style.left=(hu.offsetWidth/2+W2*.12-13)+'px';hu.appendChild(pe);
+   await runTo(W2*.78,W2*.15,1050);hpop('咦？',W2*.1,-40,'#4a7fd0');
+   pe.animate([{transform:'none'},{transform:'translate(60px,-70px) rotate(540deg)',opacity:0}],{duration:800,fill:'forwards'});
+   await tween(780,p=>{if(p<.55)huFrame('run',3);else huFrame('fall');huPose(W2*.15*(1-p),-150*4*p*(1-p),-200-340*p,1,1);});pe.remove();await land(0);}},
+ {lines:['追尾巴追到頭好暈…新年快樂','我的尾巴一直跑掉！🌀'],run:async()=>{const W2=innerWidth;await runTo(W2*.78,W2*.04,900);
+   await tween(2000,p=>{const a=p*Math.PI*7,f=Math.floor(p*2000/45);huFrame('run',f);huPose(W2*.04+Math.cos(a)*22,-Math.abs(Math.sin(a*2))*8,Math.sin(a)*12,Math.sin(a)>0?-1:1,1);if(Math.random()<.2)puff(Math.cos(a)*22);});
+   hpop('暈…',-10,-40,'#9a6bd8');await tween(700,p=>{huFrame('run',2);huPose(0,0,Math.sin(p*Math.PI*4)*14*(1-p*.3),1,1);});
+   await tween(420,p=>{huPose(0,-10*Math.sin(p*Math.PI),95*p*p,1,1);});await land(0);}},
+ {lines:['看煙火看到跌倒了…新年快樂🤕','跑太快，煞不住車！'],run:async()=>{const W2=innerWidth;await runTo(W2*.78,26,1150);hpop('啊！',0,-40,'#ff8a00');
+   await tween(420,p=>{huFrame('run',2);huPose(26-30*p,-56*Math.sin(p*Math.PI),-130*p,1,1);});await land(0);}},
+ {lines:['空翻兩圈，好運滾滾來！','十分！我給自己十分！💯'],run:async()=>{const W2=innerWidth;await runTo(W2*.78,W2*.22,850);hpop('看我的！',W2*.18,-40,'#2fa36b');
+   await tween(1000,p=>{if(p<.6)huFrame('run',2);else huFrame('fall');huPose(W2*.22*(1-p),-190*4*p*(1-p),-720*p,1,1);});await land(0);}},
 ];
 let huBusy=false;
 async function huskyParty(){if(huBusy)return;huBusy=true;huLayout();const v=pick(HUV,'husky');$('huBub').classList.remove('on');hu.style.visibility='visible';
