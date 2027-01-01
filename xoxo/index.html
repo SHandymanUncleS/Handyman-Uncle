@@ -981,7 +981,7 @@ const SLV=20;
 const FIELD={x0:26,x1:334,y0:150,y1:372};
 const HUNTER={x:180,y:440};
 const POT={x:292,y:86};
-const sCfg=lv=>({spd:1+lv*.07,idle:[Math.max(.25,1.1-lv*.04),Math.max(.6,2-lv*.07)],dodge:Math.min(.85,.18+lv*.04),react:Math.max(.13,.42-lv*.015),fake:lv>=3,dead:lv>=5,dash:lv>=8,
+const sCfg=lv=>({spd:1.12+lv*.07,idle:[Math.max(.12,.35-lv*.012),Math.max(.4,1.05-lv*.03)],dodge:Math.min(.93,.6+lv*.018),react:Math.max(.06,.2-lv*.007),fake:lv>=1,dead:lv>=5,dash:lv>=5,
   spears:lv<7?10:lv<14?12:14,need:lv<7?1:lv<14?2:3,
   throwGap:Math.max(.5,1.5-lv*.05),flight:Math.max(.28,.56-lv*.015),burst:Math.min(.55,.1+lv*.025),tdelay:lv>=6?Math.min(.4,(lv-5)*.035):0,obs:Math.min(8,Math.floor(lv/2)),animals:lv>=2?Math.min(4,1+Math.floor((lv-2)/4)):0,shrink:lv>=4,clones:lv>=6?(lv<10?1:lv<15?2:3):0,lead:lv>=3?Math.min(1,.3+lv*.05):0,dbl:lv>=8?Math.min(.6,(lv-7)*.07):0,feint:lv>=12,survive:6+lv});
 function sIn(){const c=$('sCv');return c;}
@@ -1023,8 +1023,8 @@ function aiNext(sh,cfg){const r=Math.random();
     const dec=S.mobs.filter(m=>m.type==='decoy').length;
     if(cfg.clones&&dec<cfg.clones&&r>=.1&&r<.24){const n=Math.min(cfg.clones-dec,1+(Math.random()<.4?1:0));poof(sh.x,sh.y);for(let i=0;i<n;i++){const d=Object.assign(newSheep(false),{x:sh.x,y:sh.y,type:'decoy',life:rnd(5,9),face:sh.face,small:sh.small||0,wool:sh.wool});S.mobs.push(d);const a=rnd(0,7);sheepHop(d,d.x+Math.cos(a)*110,d.y+Math.sin(a)*80,.45,40);}say('sclone');}}
   if(cfg.dead&&r<.14){sh.st='dead';sh.dead=true;sh.t=rnd(1,2.4);return;}
-  const far=cfg.dash&&r<.3,dist=far?rnd(150,240):rnd(60,140),a=rnd(0,Math.PI*2);
-  const tx=sh.x+Math.cos(a)*dist,ty=sh.y+Math.sin(a)*dist*.7;
+  const far=cfg.dash&&r<.3,micro=!far&&r>.55,dist=far?rnd(150,240):micro?rnd(35,65):rnd(70,140),a=rnd(0,Math.PI*2);
+  let tx=sh.x+Math.cos(a)*dist,ty=sh.y+Math.sin(a)*dist*.7;if(ty>FIELD.y1-50&&Math.random()<.6)ty-=60;
   sheepHop(sh,tx,ty,(far?.55:.5)/cfg.spd*(dist/100)**.4,far?34:rnd(26,48),cfg.fake&&Math.random()<.22?'fake':'hop');}
 function sheepUpdate(sh,dt,cfg,ai){
   if(sh.inv>0)sh.inv-=dt;if(sh.small>0)sh.small-=dt;sh.blink-=dt;if(sh.blink<-3.5)sh.blink=.12;
@@ -1033,7 +1033,8 @@ function sheepUpdate(sh,dt,cfg,ai){
     const e=p<.5?2*p*p:1-(-2*p+2)**2/2;sh.x=h.x0+(h.x1-h.x0)*e;sh.y=h.y0+(h.y1-h.y0)*e;sh.h=Math.sin(Math.PI*p)*h.hgt;
     if(p>=1){sh.h=0;sh.hop=null;sh.st='idle';sh.t=ai?rnd(cfg.idle[0],cfg.idle[1]):9e9;S.fx.push({k:'dust',x:sh.x,y:sh.y,t:0});}}
   else if(ai){sh.t-=dt;if(sh.t<=0)aiNext(sh,cfg);}
-  if(sh.react!=null){sh.react-=dt;if(sh.react<=0){sh.react=null;const sp=sh.threat;if(sp){const dx=sh.x-sp.tx,dy=sh.y-sp.ty,d=Math.hypot(dx,dy)||1;const go=rnd(80,130);sheepHop(sh,sh.x+dx/d*go+rnd(-30,30),sh.y+dy/d*go*.7+rnd(-20,20),.36/cfg.spd,rnd(30,44));if(Math.random()<.4)say('sdodge');}}}}
+  if(sh.react!=null){sh.react-=dt;if(sh.react<=0){sh.react=null;const sp=sh.threat;if(sp){let vx=sp.tx-sp.x0,vy=sp.ty-sp.y0;const vd=Math.hypot(vx,vy)||1;let px=-vy/vd,py=vx/vd;const side=(sh.x-sp.tx)*px+(sh.y-sp.ty)*py;if(Math.abs(side)<6?Math.random()<.5:side<0){px=-px;py=-py;}
+      let tx=sh.x+px*rnd(85,125),ty=sh.y+py*rnd(60,90);if(tx<FIELD.x0+10||tx>FIELD.x1-10){tx=sh.x-px*rnd(85,125);ty=sh.y-py*rnd(60,90);}sheepHop(sh,tx,ty,.27/cfg.spd,rnd(34,48));if(Math.random()<.4)say('sdodge');}}}}
 /* ---------- 長矛 ---------- */
 function throwSpear(tx,ty,fromAI){if(fromAI)[tx,ty]=clampF(tx,ty);else{tx=Math.max(FIELD.x0-10,Math.min(FIELD.x1+10,tx));ty=Math.max(FIELD.y0-110,Math.min(FIELD.y1+20,ty));}const d=Math.hypot(tx-HUNTER.x,ty-HUNTER.y),cfg=sCfg(S.lv[S.role]);
   const dur=fromAI?cfg.flight:Math.max(.3,d/780);const sp={x0:HUNTER.x+12,y0:HUNTER.y-40,tx,ty,t:0,d:dur,arc:30+d*.18,done:false,ai:fromAI};S.spears.push(sp);S.hunter.throwT=.25;sGrunt();S.hunter.aim=Math.atan2(ty-HUNTER.y,tx-HUNTER.x);sWhoosh();
@@ -1082,7 +1083,7 @@ function sEnd(win,caught){if(S.over&&!caught&&S.resShown)return;S.over=true;S.re
 function sTap(e){if(MODE!=='s')return;ac();const c=sIn(),r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*S.W,y=(e.clientY-r.top)/r.height*S.H;
   if(S.over)return;
   if(S.role==='h'){if(S.left<=0)return;if(y<FIELD.y0-115){return;}S.left--;const sp=throwSpear(x,y,false);sHud();
-    const sh=S.sheep,cfg=sCfg(S.lv.h);const near=Math.hypot(sh.x-sp.tx,sh.y-sp.ty)<70;
+    const sh=S.sheep,cfg=sCfg(S.lv.h),sc=sScale(sh);const near=Math.hypot(sh.x-sp.tx,(sh.y-40*sc)-sp.ty)<60*sc+34;
     if(near&&sh.react==null&&Math.random()<cfg.dodge*(sh.dead?1.2:1)){sh.react=cfg.react;sh.threat=sp;}}
   else{const sh=S.sheep;if(sh.st==='hop')return;if(S.jumps<=0){say('snojump');SFX.bad();return;}let [tx,ty]=clampF(x,y);const dx=tx-sh.x,dy=ty-sh.y,d=Math.hypot(dx,dy);if(d<6)return;let m=Math.min(d,85);const blk=(X,Y)=>S.obs.some(o=>Math.hypot(X-o.x,(Y-o.y)*1.3)<o.r+12);while(m>8&&blk(sh.x+dx/d*m,sh.y+dy/d*m))m-=4;if(m<=8){say('sblock');SFX.bad();return;}tx=sh.x+dx/d*m;ty=sh.y+dy/d*m;S.jumps--;sheepHop(sh,tx,ty,.34+m/650,18+m*.14);tone(900,.04,'sine',.08);sHud();}}
 /* ---------- 3D 羊（跟上面同一隻） ---------- */
