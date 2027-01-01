@@ -109,7 +109,7 @@ button:focus-visible{outline:3px solid #ffcf4a;outline-offset:2px}
 <div class="kwrap"><div class="kboard" id="kBoard"><div class="klayer" id="kLayer"></div><div class="ktarget" aria-hidden="true"></div></div><div class="kexit">▼ 出口 ▼</div></div>
 <div class="ctrls"><button id="kUndo" type="button">↶ 上一步</button><button id="kHint" type="button">💡 提示</button><button id="kReset" type="button">↺ 重來</button></div>
 <section class="recs"><h2>🏆 華容道最近成績</h2><div id="kHist"></div><button type="button" class="clr" id="kClr">🗑 清空華容道紀錄，完全重來</button></section>
-<p class="how">用手指把方塊往上下左右滑，一次只能移動一格（喀噠！）；只能往一個方向走的方塊，點一下也會動。盤面一開始是滿的，只有兩格空位。把紅色大方塊滑到最下面中間的出口就過關。步數越少星星越多。</p>
+<p class="how">用手指把方塊往上下左右滑，一次可以滑一格或兩格，滑幾格就算幾步（喀噠！）；只能往一個方向走的方塊，點一下也會動。盤面一開始是滿的，只有兩格空位。把紅色大方塊滑到最下面中間的出口就過關。步數越少星星越多。</p>
 </div>
 </div>
 
@@ -630,7 +630,7 @@ function kRender(full){const L=$('kLayer');if(full){L.innerHTML='';for(const p o
   const m=$('kMv');if(m)m.textContent=K.moves;}
 function kHintBtn(){const h=$('kHint'),left=KHMAX()-K.hints;h.innerHTML=`💡 提示 <small style="font-size:12px;opacity:.75">${Math.max(0,left)}/${KHMAX()}</small>`;h.classList.toggle('off',K.done||left<=0);}
 let kSayN=0;
-function kMoved(p,n,dx,dy){K.hist.push({id:p.id,x:p.x-dx*n,y:p.y-dy*n,n});K.moves+=n;kStart();kClick();buzz(8);kRender(false);
+function kMoved(p,n,dx,dy){K.hist.push({id:p.id,x:p.x-dx*n,y:p.y-dy*n,n});K.moves+=n;kStart();for(let i=0;i<n;i++)setTimeout(kClick,i*80);buzz(8);kRender(false);
   if(kGoal(K.ps)){kWin();return;}
   const r=K.ps.find(q=>q.t==='R');kSayN+=n;
   if(p.t==='R'&&r.y===3&&Math.random()<.7)say('knear');else if(kSayN>=7){kSayN=0;if(Math.random()<.55)say('kmove');}}
@@ -638,7 +638,7 @@ function kBind(el,p){let st=null;
   el.addEventListener('pointerdown',e=>{if(K.done||MODE!=='k')return;e.preventDefault();el.setPointerCapture(e.pointerId);st={x:e.clientX,y:e.clientY,ax:null,max:{r:kFree(p,1,0),l:kFree(p,-1,0),d:kFree(p,0,1),u:kFree(p,0,-1)},off:0};el.classList.add('drag');ac();});
   el.addEventListener('pointermove',e=>{if(!st)return;const ddx=e.clientX-st.x,ddy=e.clientY-st.y;
     if(!st.ax){if(Math.hypot(ddx,ddy)<8)return;st.ax=Math.abs(ddx)>Math.abs(ddy)?'x':'y';}
-    const d=st.ax==='x'?ddx:ddy,lim=Math.min(1,st.ax==='x'?(d>0?st.max.r:st.max.l):(d>0?st.max.d:st.max.u));
+    const d=st.ax==='x'?ddx:ddy,lim=Math.min(2,st.ax==='x'?(d>0?st.max.r:st.max.l):(d>0?st.max.d:st.max.u));
     let off=Math.max(-lim*K.cs,Math.min(lim*K.cs,d));if(lim===0)off=Math.sign(d)*Math.min(6,Math.abs(d)*.15);st.off=off;
     el.style.transform=`translate(${p.x*K.cs+(st.ax==='x'?off:0)}px,${p.y*K.cs+(st.ax==='y'?off:0)}px)`;});
   const end=e=>{if(!st)return;el.classList.remove('drag');const s=st;st=null;
@@ -647,7 +647,7 @@ function kBind(el,p){let st=null;
       if(dirs.length===1){const [dx,dy]=dirs[0];p.x+=dx;p.y+=dy;kMoved(p,1,dx,dy);}
       else if(!dirs.length){SFX.bad();el.animate([{translate:'0 0'},{translate:'4px 0'},{translate:'-4px 0'},{translate:'0 0'}],{duration:220});say('kblock');kRender(false);}
       else{say('ktap');kRender(false);}return;}
-    const n=Math.abs(s.off)>K.cs*.3?Math.sign(s.off):0;
+    const a=Math.abs(s.off),n=Math.sign(s.off)*(a>K.cs*1.3?2:a>K.cs*.3?1:0);
     if(n===0){if(Math.abs(s.off)<7&&Math.abs(s.ax==='x'?e.clientX-s.x:e.clientY-s.y)>20){SFX.bad();say('kblock');}kRender(false);return;}
     const dx=s.ax==='x'?Math.sign(n):0,dy=s.ax==='y'?Math.sign(n):0;p.x+=dx*Math.abs(n);p.y+=dy*Math.abs(n);kMoved(p,Math.abs(n),dx,dy);};
   el.addEventListener('pointerup',end);el.addEventListener('pointercancel',end);}
