@@ -80,6 +80,7 @@ h1{margin:6px 0 0;text-align:center;font:900 clamp(28px,8.5vw,40px)/1.15 "Noto S
 .ctrls button{height:48px;border:0;border-radius:14px;background:#fff;box-shadow:0 4px 0 #e0b987;font-weight:900;font-size:15px;cursor:pointer}
 .ctrls button:active{transform:translateY(3px);box-shadow:0 1px 0 #e0b987}
 .ctrls button:disabled{opacity:.45}
+.ctrls button.off{opacity:.5;filter:grayscale(.6)}
 button:focus-visible{outline:3px solid #ffcf4a;outline-offset:2px}
 .tray{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;padding:12px;background:rgba(255,248,236,.92);border:3px dashed var(--line);border-radius:18px;min-height:96px;touch-action:none}
 .slot{position:relative;border:0;background:transparent;padding:6px;border-radius:12px;cursor:grab;transition:transform .15s}
@@ -171,7 +172,7 @@ const SAY={mis:['X 要對 X、O 要對 O，對不上就放不進去喔','咦？�
  up:['反悔也沒關係～','重新想想也不錯','好，再來一次！'],
  hint:['偷看一下答案，噓🤫','幫你一把！時間 +15 秒喔','這塊我先幫你放好了'],
  stuck:['這樣擺好像放不完耶…拿掉幾塊試試','嗯…這條路走不通，換個放法吧'],
- idle:['卡住了嗎？試試旋轉看看','我在等你喔～👀','提示按鈕在那邊，不用客氣','先放最長、最怪的那塊比較好','真的不行，還有新手模式可以偷看喔🔰'],
+ idle:['卡住了嗎？試試旋轉看看','我在等你喔～👀','放好兩塊以上，提示就能用囉','先放最長、最怪的那塊比較好','真的不行，還有新手模式可以偷看喔🔰'],
  win:['太強了！新年智慧王就是你！','過關！賞你一個紅包🧧','天才！頭腦跟煙火一樣亮！','咩～我要拜你為師！']};
 let idleT=null;
 const bags={};function bag(k){if(!bags[k]||!bags[k].length){const a=SAY[k].slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]];}bags[k]=a;}return bags[k].pop();}
@@ -403,7 +404,7 @@ function pieceEl(n,shape,c,opts={}){const el=document.createElement('div');el.cl
   return el;}
 function drawGrid(){const g=$('grid');g.innerHTML='';for(let y=0;y<H;y++)for(let x=0;x<W;x++){const d=document.createElement('div');d.className='hole '+(sym(x,y)==='x'?'gx':'go');g.appendChild(d);}}
 let landN=null,freshTray=false;
-function render(){const ly=$('layer');ly.innerHTML='';
+function render(){setTimeout(updHint,0);const ly=$('layer');ly.innerHTML='';
   for(const n in state.placed){const p=state.placed[n],el=pieceEl(n,state.shape[n],cs,{fixed:state.fixed.has(n)});el.style.transform=`translate(${p.x*cs}px,${p.y*cs}px)`;if(n===landN)el.classList.add('land');if(!state.fixed.has(n))bindDrag(el,n,true);ly.appendChild(el);}
   landN=null;
   const tr=$('tray');tr.innerHTML='';const tc=Math.max(16,Math.min(24,Math.floor(cs*.62)));
@@ -469,20 +470,26 @@ function solveFrom(){const g=occ(null),rest=level().p.filter(n=>!state.placed[n]
     for(const n of rest){if(used.has(n))continue;for(const [o,x,y] of P[n]){if(!o.some(c=>x+c[0]===f[0]&&y+c[1]===f[1]))continue;if(!o.every(c=>!g[y+c[1]][x+c[0]]))continue;
       o.forEach(c=>g[y+c[1]][x+c[0]]=n);used.add(n);res[n]=[o,x,y];if(rec())return true;o.forEach(c=>g[y+c[1]][x+c[0]]=null);used.delete(n);delete res[n];}}return false;}
   const ok=rec();solveFrom.capped=!ok&&steps>60000;return ok?res:null;}
+
+const HINTMAX=()=>{const k=level().p.length;return Math.min(k<=5?3:k<=7?4:5,Math.floor(k*2/3));};
+const mineN=()=>Object.keys(state.placed).filter(m=>!state.fixed.has(m)).length;
+function updHint(){const h=$('hint');if(!h||!state)return;const left=HINTMAX()-(state.hints||0);
+  h.innerHTML=`💡 提示 <small style="font-size:12px;opacity:.75">${Math.max(0,left)}/${HINTMAX()}</small>`;
+  h.classList.toggle('off',state.done||left<=0||mineN()<2||!level().p.some(n=>!state.placed[n]));}
+SAY.early=['自己先放兩塊，提示才會上班','一塊都還沒放好就想偷看？想得美','先努力一下啦，至少放兩塊再說','提示說：你先證明你有在玩','放兩塊給我看看，我再考慮要不要幫你','還沒開始就想作弊，羊咩咩都看在眼裡👀'];
+SAY.used=['提示用完了，剩下靠你自己的腦袋🧠','這關的提示額度花光光囉，加油！','沒提示了啦，再要就只能輸入我很笨了🔰'];
+SAY.nohint=['你放的積木已經錯了，提示也救不了你','先把錯的拿起來，提示不幫人收爛攤子','這盤已經解不出來了，你還想提示什麼？','提示表示：自己放錯的自己處理','錯得很有自信耶，可惜還是錯','醒醒，這樣擺神仙來也解不出來','提示罷工：前面有積木放錯了','你是來考驗提示的極限嗎？','這局已經爛掉了，拿掉幾塊再來求我','不是提示不給力，是你擺得太有個性','放錯還想靠提示？天底下哪有這麼好的事','你已經走進死胡同了，提示不陪你撞牆','提示看完這盤，默默關機了','錯這麼明顯，連羊都看得出來','先承認有塊放錯，提示才會理你','這不是卡關，是你自己把路堵死了','提示：我拒絕為這個擺法負責','拜託，先拿起來一塊再說好嗎','我數到三，你把放錯的那塊拿起來','這樣擺還按提示，臉皮比我的毛還厚'];
 let hintBusy=false;
-$('hint').onclick=()=>{if(state.done||hintBusy)return;if(!level().p.some(n=>!state.placed[n]))return;hintBusy=true;$('hint').disabled=true;setTimeout(()=>{hintBusy=false;$('hint').disabled=false;},700);start();const r=solveFrom();
-  let n,o,x,y,moved=false;
-  if(r){n=Object.keys(r)[0];if(!n)return;[o,x,y]=r[n];}
-  else{ /* 目前擺法已經走不通：照標準答案，把擋路的積木挪回托盤 */
-    const S=level().s,fx=level().f||[],key=a=>a.map(c=>c[0]+','+c[1]).sort().join('|');
-    const cur=m=>{const q=state.placed[m];return q?key(state.shape[m].map(c=>[q.x+c[0],q.y+c[1]])):'';};
-    n=level().p.find(m=>!fx.includes(m)&&cur(m)!==key(S[m]));if(!n)return;
-    const tgt=key(S[n]),mx=Math.min(...S[n].map(c=>c[0])),my=Math.min(...S[n].map(c=>c[1]));
-    o=ALLOR[n].find(q=>key(q.map(c=>[mx+c[0],my+c[1]]))===tgt);x=mx;y=my;if(!o)return;
-    const cells=new Set(S[n].map(c=>c[0]+','+c[1])),g=occ(null);
-    for(const c of S[n]){const m=g[c[1]][c[0]];if(m&&m!==n&&!fx.includes(m)){delete state.placed[m];moved=true;}}
-    delete state.placed[n];}
-  state.shape[n]=o;state.placed[n]={x,y};state.pen+=15000;sel=null;landN=n;SFX.hint();moved?say('hint','有塊積木放錯位置了，我先把它挪回去🐑'):say('hint');render();
+$('hint').onclick=()=>{if(state.done||hintBusy)return;if(!level().p.some(n=>!state.placed[n]))return;
+  hintBusy=true;setTimeout(()=>{hintBusy=false;},600);
+  const nope=k=>{say(k);SFX.bad();const h=$('hint');h.classList.remove('shakex');void h.offsetWidth;h.classList.add('shakex');};
+  if((state.hints||0)>=HINTMAX())return nope('used');
+  if(mineN()<2)return nope('early');
+  const r=solveFrom();
+  if(!r){if(solveFrom.capped)return nope('stuck');$('board').classList.add('shake');setTimeout(()=>$('board').classList.remove('shake'),350);return nope('nohint');}
+  const n=Object.keys(r)[0];if(!n)return;const [o,x,y]=r[n];start();
+  state.hints=(state.hints||0)+1;state.shape[n]=o;state.placed[n]={x,y};state.pen+=15000;sel=null;landN=n;SFX.hint();
+  const left=HINTMAX()-state.hints;say('hint',rl(SAY.hint)+(left>0?`（還剩 ${left} 次）`:'（提示用完囉）'));render();
   const L=$('layer').getBoundingClientRect();for(const c of o)sparkle(L.left+(x+c[0]+.5)*cs,L.top+(y+c[1]+.5)*cs,5,'#9fd8ff');checkWin();};
 $('reset').onclick=()=>{state=newState();sel=null;freshTray=true;render();say('start','重新開始！移動第一塊積木時開始計時。');};
 /* ---------- 過關 ---------- */
