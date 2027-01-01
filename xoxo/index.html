@@ -401,6 +401,14 @@ setInterval(()=>{if(!SH.busy&&Math.random()<.5)act(rl(IDLE));},3200);
 setInterval(()=>{if((typeof MODE!=='undefined'&&MODE==='k')?K.done:(!state||state.done))return;if(document.querySelector('.modal.on'))return;if(performance.now()-lastSay>11000)say('cheer');},1500);
 /* ---------- 音效 ---------- */
 let AC=null;function ac(){try{if(!AC)AC=new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();}catch(e){}return AC;}
+/* iPhone：靜音鍵打開時 Web Audio 會沒聲音，先用一段無聲音訊把聲音切到「媒體播放」模式 */
+let audioUnlocked=false;
+function unlockAudio(){if(audioUnlocked)return;audioUnlocked=true;
+  try{if(navigator.audioSession)navigator.audioSession.type='playback';}catch(e){}
+  try{const el=new Audio('data:audio/wav;base64,UklGRkQDAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YSADAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgA==');el.loop=true;el.volume=0.01;el.setAttribute('playsinline','');el.play().catch(()=>{audioUnlocked=false;});window.__silentEl=el;}catch(e){}
+  const c=ac();if(c){try{const b=c.createBuffer(1,1,22050),src=c.createBufferSource();src.buffer=b;src.connect(c.destination);src.start(0);}catch(e){}}}
+['pointerdown','touchend','click','keydown'].forEach(ev=>addEventListener(ev,unlockAudio,{capture:true,passive:true}));
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&AC&&AC.state!=='running')AC.resume();});
 function tone(f,d,type,vol,when,slide){const c=ac();if(!c)return;const t=c.currentTime+(when||0),o=c.createOscillator(),g=c.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f,t);if(slide)o.frequency.exponentialRampToValueAtTime(slide,t+d);
   g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol||.15,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(c.destination);o.start(t);o.stop(t+d+.02);}
 const SFX={pick:()=>tone(520,.08,'triangle',.1,0,700),place:()=>{tone(880,.08,'triangle',.16);tone(1320,.12,'sine',.12,.05);},bad:()=>tone(170,.22,'square',.08,0,120),
@@ -601,7 +609,7 @@ function kFree(p,dx,dy){const g=kOcc(K.ps,p.id),[w,h]=KSZ[p.t];let n=0;
   for(;;){const nx=p.x+dx*(n+1),ny=p.y+dy*(n+1);if(nx<0||ny<0||nx+w>KW||ny+h>KH)break;let ok=true;
     for(let yy=0;yy<h&&ok;yy++)for(let xx=0;xx<w;xx++)if(g[(ny+yy)*KW+nx+xx]!==-1){ok=false;break;}if(!ok)break;n++;}return n;}
 const kGoal=ps=>ps.some(p=>p.t==='R'&&p.x===1&&p.y===3);
-const kClick=()=>{const v=.9+Math.random()*.2;tone(1700*v,.022,'square',.045);tone(2600*v,.035,'triangle',.09,.035,3200*v);};
+const kClick=()=>{const v=.92+Math.random()*.16;tone(1400*v,.03,'square',.16);tone(2200*v,.05,'triangle',.32,.04,2900*v);tone(880*v,.04,'sine',.18,.04);};
 /* 提示：從目前盤面 BFS 找最短解的下一步 */
 function kNext(key){const goal=k=>k[13]==='R'&&k[14]==='R'&&k[17]==='R'&&k[18]==='R'&&k[12]!=='R';
   if(goal(key))return null;const prev=new Map([[key,null]]);let q=[key];
