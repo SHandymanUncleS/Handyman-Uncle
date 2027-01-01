@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#c8102e">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <title>新年智慧大挑戰</title>
-<meta name="claude:search" content="新年智慧大挑戰：網頁版 XOXO 拼圖遊戲。把印著 X 和 O 的彩色五格積木拖進盤面、只能旋轉不能翻面，讓 X 對 X、O 對 O 填滿整個盤面。15 關從 3 塊到 10 塊，有計時、三星評分、最佳紀錄、提示和會吐槽的羊咩咩小幫手，紅金新年主題。類似 IQ XOXO、五格骨牌拼圖：基本 15 關＋進階 40 關（有障礙格、12 種積木）。另有華容道滑塊遊戲：150 關，一開始排滿只留兩格空位，從小方塊到直、橫長條，把紅色大方塊滑到最下面出口過關，含經典橫刀立馬。還有雙人對戰：圈圈叉叉（一般／消失版／大吃小）、翻牌配對、四子棋、黑白棋，輪到誰就亮誰的顏色。">
+<meta name="claude:search" content="新年智慧大挑戰：網頁版 XOXO 拼圖遊戲。把印著 X 和 O 的彩色五格積木拖進盤面、只能旋轉不能翻面，讓 X 對 X、O 對 O 填滿整個盤面。15 關從 3 塊到 10 塊，有計時、三星評分、最佳紀錄、提示和會吐槽的羊咩咩小幫手，紅金新年主題。類似 IQ XOXO、五格骨牌拼圖：基本 15 關＋進階 40 關（有障礙格、12 種積木）。另有華容道滑塊遊戲：150 關，一開始排滿只留兩格空位，從小方塊到直、橫長條，把紅色大方塊滑到最下面出口過關，含經典橫刀立馬。還有七巧板（小孩／一般／挑戰）、接水管（一般／障礙／穿牆共 100 關），雙人對戰：圈圈叉叉（一般／消失版／大吃小）、翻牌配對、四子棋、黑白棋，輪到誰就亮誰的顏色。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Noto+Sans+TC:wght@500;700;900&family=Noto+Serif+TC:wght@900&display=swap" rel="stylesheet">
 <style>
@@ -37,12 +37,12 @@ h1{margin:6px 0 0;text-align:center;font:900 clamp(28px,8.5vw,40px)/1.15 "Noto S
 .time b{display:block;font:800 26px/1 "Baloo 2",monospace;font-variant-numeric:tabular-nums;color:#fff}
 .time small{font-size:11.5px;color:#ffe3b0}
 </style>
-<button type="button" class="fbtn" id="fBtn" aria-label="切換全畫面">⛶ 放大</button>
+<button type="button" class="fbtn" id="fBtn" aria-label="切換全畫面"><i>🔍</i>放大遊戲</button>
 <div class="app">
 <span class="lant l" aria-hidden="true">🏮</span><span class="lant r" aria-hidden="true">🏮</span>
 <h1>新年智慧大挑戰</h1>
 <p class="sub" id="subT">X 對 X、O 對 O，把積木全部塞進去！</p>
-<div class="tabs" role="tablist"><button type="button" id="tabX" class="on">🧩 XOXO</button><button type="button" id="tabK">🟥 華容道</button><button type="button" id="tabP">👫 雙人</button><button type="button" id="tabS">🏹 射羊</button></div>
+<div class="tabs" role="tablist"><button type="button" id="tabX" class="on">🧩 XOXO</button><button type="button" id="tabK">🟥 華容道</button><button type="button" id="tabT">🔷 七巧板</button><button type="button" id="tabW">🚰 接水管</button><button type="button" id="tabP">👫 雙人</button><button type="button" id="tabS">🏹 射羊</button></div>
 <div class="xtabs gx"><button type="button" id="xtK">👶 小孩版</button><button type="button" id="xtB" class="on">🧩 基本版</button><button type="button" id="xtA">🔥 進階版</button></div>
 <div class="bar gx"><button class="lv" id="lvBtn" type="button">第 1 關</button><div class="lvinfo" id="lvInfo"></div>
 <div class="time"><b id="clock">00:00.0</b><small id="best">最佳：—</small></div></div>
@@ -121,9 +121,10 @@ button:focus-visible{outline:3px solid #ffcf4a;outline-offset:2px}
 <p class="how">用手指把方塊往上下左右滑，一次可以滑一格或兩格，滑幾格就算幾步（喀噠！）；只能往一個方向走的方塊，點一下也會動。盤面一開始是滿的，只有兩格空位。把紅色大方塊滑到最下面中間的出口就過關。步數越少星星越多。</p>
 </div>
 <div class="gp">
-<div class="ptabs" id="pTabs"><button type="button" data-g="ttt">⭕❌<small>圈圈叉叉</small></button><button type="button" data-g="mem">🃏<small>翻牌配對</small></button><button type="button" data-g="c4">🔻<small>四子棋</small></button><button type="button" data-g="oth">⚪<small>黑白棋</small></button></div>
+<div class="ptabs" id="pTabs"><button type="button" data-g="ttt">⭕❌<small>圈圈叉叉</small></button><button type="button" data-g="mem">🃏<small>翻牌配對</small></button><button type="button" data-g="dab">🔲<small>點格棋</small></button><button type="button" data-g="c4">🔻<small>四子棋</small></button><button type="button" data-g="oth">⚪<small>黑白棋</small></button></div>
 <div class="msz" id="tttM" style="display:none"><span>玩法</span><button type="button" data-m="n">一般</button><button type="button" data-m="v">♾️ 消失版</button><button type="button" data-m="g">🍔 大吃小</button></div>
 <div class="msz" id="c4O" style="display:none"><span>加料</span><button type="button" data-o="f">🔄 翻轉重力</button><button type="button" data-o="b">💣 炸彈</button><button type="button" data-o="r">🧱 落石</button></div>
+<div class="msz" id="dabO" style="display:none"><span>大小</span><button type="button" data-n="3">3×3</button><button type="button" data-n="4">4×4</button><button type="button" data-n="5">5×5</button><button type="button" data-n="6">6×6</button><button type="button" data-o="g">🎁 寶箱</button><button type="button" data-o="b">💣 地雷</button></div>
 <div class="msz" id="memSz" style="display:none"><span>難度</span><button type="button" data-s="s4">4×4</button><button type="button" data-s="s24">24 張</button><button type="button" data-s="s6">6×6</button><button type="button" data-s="s7">7×7</button><button type="button" data-s="s8">8×8</button></div>
 <div class="pp" id="pp1"><span class="pn"></span><span class="pw"></span><b class="pt"></b></div>
 <div class="gres" id="pRes1" style="display:none"></div>
@@ -146,6 +147,21 @@ button:focus-visible{outline:3px solid #ffcf4a;outline-offset:2px}
 </div></div>
 <div class="ctrls"><button id="sRole" type="button">🎭 換角色</button><button id="sLvBtn2" type="button" onclick="document.getElementById('sLvBtn').click()">📋 選關</button><button id="sRetry" type="button">↺ 重來</button></div>
 <p class="how">當獵手：點草地丟長矛，長矛飛過去要一點時間，要射羊「等一下會在」的地方；羊在空中時射不到，還會假動作、裝死。當羊：點哪裡就跳過去，地上出現紅圈圈就是長矛要落下的地方，快閃開！被射中會掉毛，毛掉光就會被丟進鍋裡泡澡。</p>
+</div>
+<div class="gt">
+<div class="xtabs" id="tgModes"><button type="button" data-m="k">👶 小孩版</button><button type="button" data-m="n">🔷 一般</button><button type="button" data-m="c">🧠 挑戰</button></div>
+<div class="bar"><button class="lv" id="tgLvBtn" type="button">第 1 關</button><div class="lvinfo" id="tgInfo"></div><div class="time"><b id="tgClock">00:00.0</b><small id="tgBest">最佳：—</small></div></div>
+<div class="tgwrap" id="tgWrap"><svg id="tgSvg" viewBox="0 0 7 9.55"></svg></div>
+<div class="ctrls"><button id="tgRot" type="button">⟳ 旋轉</button><button id="tgHint" type="button">💡 提示</button><button id="tgReset" type="button">↺ 重來</button></div>
+<button type="button" class="peekb" id="tgFlip">⇋ 翻面（平行四邊形）</button>
+<p class="how">把下面 7 塊積木拖到上面的剪影裡，剛好填滿就過關。點一下積木會旋轉 90 度，平行四邊形可以按「翻面」。👶 小孩版有虛線提示、提示無限次；🧠 挑戰版是 40 個只有一種拼法的神秘圖形，沒有格線、提示只有 2 次。</p>
+</div>
+<div class="gw">
+<div class="xtabs" id="wpModes"><button type="button" data-m="n">🚰 一般 40 關</button><button type="button" data-m="o">🪨 障礙 30 關</button><button type="button" data-m="a">🌀 穿牆 30 關</button></div>
+<div class="bar"><button class="lv" id="wpLvBtn" type="button">第 1 關</button><div class="lvinfo" id="wpInfo"></div><div class="time"><b id="wpClock">00:00.0</b><small id="wpBest">最佳：—</small></div></div>
+<div class="wpwrap" id="wpWrap"><div class="wpbox" id="wpBox"><div class="wpgrid" id="wpGrid"></div></div></div>
+<div class="ctrls" style="grid-template-columns:1fr 1fr"><button id="wpHint" type="button">💡 提示</button><button id="wpReset" type="button">↺ 重來</button></div>
+<p class="how">點一下水管就會轉 90 度。讓水龍頭 🚰 的水流到每一根水管，盡頭的小芽 🌱 喝到水就會開花 🌸，每一朵花都開了就過關（旁邊多的水管不用接滿）！轉越少下星星越多。🪨 障礙版有石頭擋路、🔒 鎖住的水管轉不動；🌀 穿牆版的水管可以從左邊穿到右邊、上面穿到下面。</p>
 </div>
 <section class="a2hs" id="a2hs"><h2>📲 加到手機主畫面</h2>
 <p class="a2p">加到主畫面後就像一個 App，點圖示直接開始玩，不用再找連結。</p>
@@ -198,12 +214,12 @@ button:focus-visible{outline:3px solid #ffcf4a;outline-offset:2px}
 body.focus .app>h1,body.focus .app>.sub,body.focus .tabs,body.focus .xtabs,body.focus .ptabs,body.focus .msz,body.focus .how,body.focus .phow,body.focus .recs,body.focus .a2hs,body.focus .lant,body.focus .peekb,body.focus .pfoot{display:none!important}
 body.focus .mascot{margin:2px 2px 4px;min-height:0}body.focus .mwrap{width:54px;height:68px;margin:-6px -4px -4px -6px}body.focus .msay{font-size:13px;padding:6px 10px;margin-bottom:10px}
 body.focus .app{padding-top:max(4px,env(safe-area-inset-top))}
-.fbtn{position:fixed;top:max(8px,env(safe-area-inset-top));right:10px;z-index:70;height:38px;padding:0 12px;border:0;border-radius:99px;background:rgba(255,255,255,.92);color:#8a1020;font-weight:900;font-size:14px;box-shadow:0 3px 8px rgba(0,0,0,.25);cursor:pointer}
-body.focus .fbtn{background:var(--gold);top:auto;bottom:max(12px,env(safe-area-inset-bottom));right:12px;opacity:.92}
+.fbtn{position:absolute;top:max(8px,env(safe-area-inset-top));right:10px;z-index:70;height:46px;padding:0 16px 0 12px;border:3px solid #fff;border-radius:99px;background:var(--gold);color:#7a1020;font-weight:900;font-size:16px;box-shadow:0 4px 12px rgba(0,0,0,.35);cursor:pointer;display:flex;align-items:center;gap:6px}.fbtn i{font-style:normal;font-size:22px;line-height:1}
+body.focus .fbtn{position:fixed;background:#fff;top:auto;bottom:max(12px,env(safe-area-inset-bottom));right:12px;opacity:.92}
 .kidx{position:absolute;pointer-events:none;z-index:8;animation:kidx 1.1s ease-out forwards}.kidx::before,.kidx::after{content:'';position:absolute;left:50%;top:8%;width:18%;height:84%;margin-left:-9%;border-radius:99px;background:rgba(235,30,50,.78);box-shadow:0 0 0 4px rgba(255,255,255,.85);transform:rotate(45deg)}.kidx::after{transform:rotate(-45deg)}
 @keyframes kidx{0%{transform:scale(.3);opacity:0}15%{transform:scale(1.08);opacity:1}30%{transform:scale(1)}75%{opacity:1}100%{opacity:0}}
 body.kid .hole::before{color:rgba(160,110,60,.6)!important}
-body.mode-k .gx,body.mode-p .gx,body.mode-s .gx{display:none!important}body:not(.mode-s) .gs{display:none!important}body:not(.mode-k) .gk{display:none!important}body:not(.mode-p) .gp{display:none!important}
+body.mode-k .gx,body.mode-p .gx,body.mode-s .gx,body.mode-t .gx,body.mode-w .gx{display:none!important}body:not(.mode-t) .gt{display:none!important}body:not(.mode-w) .gw{display:none!important}body:not(.mode-s) .gs{display:none!important}body:not(.mode-k) .gk{display:none!important}body:not(.mode-p) .gp{display:none!important}
 #kLevels{grid-template-columns:repeat(4,minmax(0,1fr))}
 .a2hs{margin-top:16px;background:var(--cream);border-radius:18px;padding:14px 16px;box-shadow:0 4px 0 rgba(0,0,0,.18);color:#4a3428}
 .a2hs h2{margin:0 0 6px;font-size:17px}.a2p{margin:0 0 8px;font-size:14px}
@@ -221,7 +237,41 @@ body.mode-k .gx,body.mode-p .gx,body.mode-s .gx{display:none!important}body:not(
 .spick b{display:block;font-size:19px}.spick small{display:block;font-size:13px;color:#8a7560;margin-top:3px}
 .sst{font-size:30px;letter-spacing:4px}.slink{border:0;background:none;color:#c0392b;font-weight:900;font-size:15px;cursor:pointer;margin-top:4px}
 .sov .row{display:flex;gap:10px}.sov .row button{height:44px;padding:0 18px;border:0;border-radius:14px;background:#fff;font-weight:900;box-shadow:0 3px 0 #e0b987;cursor:pointer}.sov .row button.go{background:var(--red);color:#fff;box-shadow:0 3px 0 var(--deep)}
-.ptabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:0 0 10px}
+.tgwrap{display:flex;justify-content:center;margin:6px 0}
+#tgSvg{display:block;touch-action:none;-webkit-user-select:none;user-select:none}
+#tgSvg .tgbd{fill:#fff8ee;stroke:#fff;stroke-width:.06}#tgSvg .tggl{stroke:rgba(200,150,110,.18);stroke-width:.02}
+#tgSvg .tgtr{fill:rgba(255,255,255,.16);stroke:rgba(255,255,255,.5);stroke-width:.03;stroke-dasharray:.12 .1}
+#tgSvg .tgsil polygon{fill:#5a3340;stroke:#5a3340;stroke-width:.03}
+#tgSvg .tgguide polygon{fill:none;stroke:#ffd36b;stroke-width:.05;stroke-dasharray:.14 .09}
+#tgSvg #tgPieces g{cursor:grab;transition:transform .15s}#tgSvg #tgPieces g.drg{transition:none}#tgSvg #tgPieces g polygon{stroke-width:.06;stroke-linejoin:round;filter:drop-shadow(0 .04px .06px rgba(0,0,0,.3))}
+#tgSvg #tgPieces g.sel polygon{stroke-width:.09}
+#tgSvg .tgx line{stroke:rgba(235,30,50,.85);stroke-width:.28;stroke-linecap:round;animation:kidx 1s ease-out forwards;transform-box:fill-box;transform-origin:center}
+.shakeg{animation:shx .35s}.tgwin{animation:tgw 1.2s}@keyframes tgw{30%{filter:drop-shadow(0 0 10px #fff36b)}}
+.wpwrap{display:flex;justify-content:center;margin:6px 0}
+.wpbox{position:relative}.wpbox.wrapmode{margin:30px 28px 48px}
+.wlab{position:absolute;pointer-events:none}.wlab b{position:absolute;transform:translate(-50%,-50%);background:#fff;color:#1f6fd1;font-weight:900;font-size:12px;line-height:1;padding:3px 5px;border-radius:8px;box-shadow:0 2px 0 rgba(0,0,0,.15);white-space:nowrap}
+.wlab.top{left:0;right:0;top:-14px}.wlab.bottom{left:0;right:0;bottom:-14px}.wlab.bottom b{top:0}
+.wlab.left{top:0;bottom:0;left:-16px}.wlab.right{top:0;bottom:0;right:-16px}.wlab.right b{left:0}
+.wlab.note{left:50%;bottom:-44px;transform:translateX(-50%);color:#ffe3b0;font-weight:900;font-size:13px;white-space:nowrap}
+.wpgrid{display:grid;gap:3px;padding:8px;background:linear-gradient(#8fd19e,#6fbf80);border-radius:20px;box-shadow:0 10px 22px rgba(0,60,20,.35),inset 0 2px 0 rgba(255,255,255,.5)}
+.wpgrid.wrap{background:repeating-linear-gradient(45deg,#8fd19e 0 10px,#7fc690 10px 20px);outline:3px dashed rgba(255,255,255,.7);outline-offset:-5px}
+.wt{position:relative;width:var(--wc);height:var(--wc);border:0;border-radius:calc(var(--wc)*.18);background:#f4ecd8;box-shadow:inset 0 -3px 0 rgba(0,0,0,.1);padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent;overflow:hidden}
+.wt .wr{position:absolute;inset:0;transition:transform .2s cubic-bezier(.3,1.4,.5,1)}
+.wt i{position:absolute;background:#a9b3bd;transition:background .25s}
+.wt .wh{left:34%;top:34%;width:32%;height:32%;border-radius:30%}
+.wt .wa{width:32%;height:50%;left:34%}.wt .w0{top:0}.wt .w2{top:50%}.wt .w1,.wt .w3{width:50%;height:32%;top:34%;left:50%}.wt .w3{left:0}
+.wt.wet i{background:#3da5ff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.35)}
+.wt b{position:absolute;inset:0;display:grid;place-items:center;font-size:calc(var(--wc)*.46);pointer-events:none}
+.wt .wfl::after{content:"🌱"}.wt.wet .wfl::after{content:attr(data-f);animation:ppop .35s cubic-bezier(.3,1.6,.5,1)}
+.wt.rk{background:#c9b99a;cursor:default}.wt .wrock{font-size:calc(var(--wc)*.6)}.wt .wlk{position:absolute;right:3%;top:2%;font-size:calc(var(--wc)*.22);font-style:normal;pointer-events:none}.wt.lk{background:#e8e0cc}
+.wt.whl{box-shadow:0 0 0 4px #fff36b}
+.bloom .wt.wet .wfl::after{animation:pwin .5s infinite alternate}
+.g-dab{background:#fff7ee;padding:10px}.g-dab svg{touch-action:manipulation}
+.dbx{fill:#fff;stroke:none}.dbx.own{opacity:.55}
+.dl{stroke:#eadccb;stroke-width:.09;stroke-linecap:round}.dl.on{stroke-width:.12}.dl.pop{animation:ppop .25s}
+.dhit{stroke:transparent;stroke-width:.42;cursor:pointer;pointer-events:stroke}.dhit:hover+.dl,.dhit:active{stroke:rgba(0,0,0,.08)}
+.ddot{fill:#5a3a2a}.dsp{font-size:.42px;text-anchor:middle}.dow{font-size:.36px;text-anchor:middle;font-weight:900;fill:#fff}
+.ptabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:0 0 10px}
 .ptabs button{border:0;border-radius:14px;background:#fff;box-shadow:0 3px 0 #e0b987;padding:6px 2px;font-size:20px;line-height:1.1;cursor:pointer}
 .ptabs button small{display:block;font-size:12px;font-weight:900;color:#7a5a3a;margin-top:2px}
 .ptabs button.on{background:var(--gold);box-shadow:0 3px 0 #b8860b}
@@ -303,7 +353,7 @@ body.mode-k .gx,body.mode-p .gx,body.mode-s .gx{display:none!important}body:not(
 .pfoot{display:flex;justify-content:space-between;align-items:center;color:#ffe3b0;font-weight:800;font-size:14px;margin:2px 4px 0}
 .pfoot button{border:0;background:rgba(255,255,255,.18);color:#fff;border-radius:99px;padding:6px 14px;font-weight:800;cursor:pointer}
 .modal.on .box.face{transform:rotate(180deg)}
-.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:0 0 10px;background:rgba(0,0,0,.18);padding:4px;border-radius:16px}
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:0 0 10px;background:rgba(0,0,0,.18);padding:4px;border-radius:16px}
 .tabs button{height:40px;font-size:13.5px!important;padding:0 2px;border:0;border-radius:12px;background:transparent;color:#ffe3b0;font-weight:900;font-size:15px;cursor:pointer}
 .tabs button.on{background:var(--gold);color:var(--deep);box-shadow:0 3px 0 #b8860b}
 .kwrap{display:flex;flex-direction:column;align-items:center;margin:4px 0 0}
@@ -355,6 +405,8 @@ body.mode-k .gx,body.mode-p .gx,body.mode-s .gx{display:none!important}body:not(
   <div class="row"><button type="button" id="pAskNo">繼續下</button><button type="button" class="go" id="pAskYes">重新開始</button></div></div></div>
 <div class="modal" id="sLvModal" role="dialog" aria-modal="true" aria-labelledby="sLvT"><div class="box"><h2 id="sLvT">選關</h2><div class="levels" id="sLevels"></div>
   <div class="row"><button type="button" id="sLvClose">關閉</button></div></div></div>
+<div class="modal" id="tgLvModal" role="dialog" aria-modal="true" aria-labelledby="tgLvT"><div class="box"><h2 id="tgLvT">選關</h2><div class="levels" id="tgLevels"></div><div class="row"><button type="button" id="tgLvClose">關閉</button></div></div></div>
+<div class="modal" id="wpLvModal" role="dialog" aria-modal="true" aria-labelledby="wpLvT"><div class="box"><h2 id="wpLvT">選關</h2><div class="levels" id="wpLevels"></div><div class="row"><button type="button" id="wpLvClose">關閉</button></div></div></div>
 <div class="modal" id="kLvModal" role="dialog" aria-modal="true" aria-labelledby="kLvT"><div class="box"><h2 id="kLvT">華容道選關</h2><div class="levels" id="kLevels"></div>
   <div class="row"><button type="button" id="kLvClose">關閉</button></div></div></div>
 <div class="modal" id="kClrModal" role="dialog" aria-modal="true" aria-labelledby="kClrT"><div class="box"><h2 id="kClrT">清空華容道紀錄？</h2><p>華容道每關的最佳步數、時間、星星和最近成績都會刪掉，救不回來喔！<br>會從第 1 關重新開始。（XOXO 的紀錄不受影響）</p>
@@ -766,8 +818,8 @@ function checkWin(){if(state.done)return;const g=occ(null);if(g.some(r=>r.some(v
   const spans=[...$('stars3').children];spans.forEach(s=>s.classList.remove('on'));
   setTimeout(()=>{$('winModal').classList.add('on');spans.forEach((s,i)=>{if(i<(KID&&!inAdv()?3:state.peek?0:st))setTimeout(()=>{s.classList.add('on');tone(880+i*220,.18,'triangle',.14);},400+i*350);});},900);
   renderHist();render();}
-$('again').onclick=()=>{closeAll();if(MODE==='k'){kLoad(K.lv);return;}state=newState();sel=null;freshTray=true;render();say('start');};
-$('next').onclick=()=>{closeAll();if(MODE==='k'){kLoad(K.lv+1);return;}if(RAND)randomGame();else go(LV+1);};
+$('again').onclick=()=>{closeAll();if(MODE==='t'){tgLoad(T.lv[tgSet()]);return;}if(MODE==='w'){wLoad(Wst.lv[Wst.set]);return;}if(MODE==='k'){kLoad(K.lv);return;}state=newState();sel=null;freshTray=true;render();say('start');};
+$('next').onclick=()=>{closeAll();if(MODE==='t'){tgLoad(T.lv[tgSet()]+1);return;}if(MODE==='w'){wLoad(Wst.lv[Wst.set]+1);return;}if(MODE==='k'){kLoad(K.lv+1);return;}if(RAND)randomGame();else go(LV+1);};
 function go(i){RAND=null;LV=i;LS.set('xoxo2-lv',i);state=newState();sel=null;layout();drawGrid();freshTray=true;render();say('start',level().a?`${lvName(i)}：${level().w}×${level().h}、${level().p.length} 塊積木，🏮 格子不能放喔！`:`${lvName(i)}：${level().w}×${level().h}、${level().p.length} 塊積木。移動第一塊時開始計時！`);}
 function randomGame(){RAND=rl(D.R);state=newState();sel=null;layout();drawGrid();freshTray=true;render();say('start',`隨機挑戰：${RAND.w}×${RAND.h}、${RAND.p.length} 塊積木！`);}
 /* ---------- 關卡選單、紀錄 ---------- */
@@ -816,13 +868,13 @@ function run(){if(fxOn)return;fxOn=true;(function f(){g.clearRect(0,0,innerWidth
   g.globalAlpha=1;if(PS.length)requestAnimationFrame(f);else{fxOn=false;g.clearRect(0,0,innerWidth,innerHeight);}})();}
 /* ---------- 開始 ---------- */
 fxSize();addEventListener('resize',()=>{fxSize();relayout();});
-function relayout(){try{if(typeof MODE==='undefined'||MODE==='x'){layout();drawGrid();render();}else if(MODE==='k'){kLayout();kRender(true);}else if(MODE==='p'){pBuild();}else if(MODE==='s'){sLayout();}}catch(e){}}
+function relayout(){try{if(typeof MODE==='undefined'||MODE==='x'){layout();drawGrid();render();}else if(MODE==='k'){kLayout();kRender(true);}else if(MODE==='p'){pBuild();}else if(MODE==='s'){sLayout();}else if(MODE==='t'){tgBuild();}else if(MODE==='w'){wLayout();}}catch(e){}}
 const canFS=!!(document.documentElement.requestFullscreen||document.documentElement.webkitRequestFullscreen)&&!/iPhone|iPod/.test(navigator.userAgent);
-function setFocus(on){if(document.body.classList.contains('focus')===on)return;document.body.classList.toggle('focus',on);$('fBtn').textContent=on?'⤡ 縮小':'⛶ 放大';
+function setFocus(on){if(document.body.classList.contains('focus')===on)return;document.body.classList.toggle('focus',on);$('fBtn').innerHTML=on?'<i>↩️</i>退出放大':'<i>🔍</i>放大遊戲';
   if(canFS){try{const d=document;if(on&&!d.fullscreenElement&&!d.webkitFullscreenElement){const el=d.documentElement;(el.requestFullscreen?el.requestFullscreen({navigationUI:'hide'}):el.webkitRequestFullscreen()).catch?.(()=>{});}
     else if(!on&&(d.fullscreenElement||d.webkitFullscreenElement)){(d.exitFullscreen||d.webkitExitFullscreen).call(d).catch?.(()=>{});}}catch(e){}}
   requestAnimationFrame(()=>{relayout();if(on)scrollTo({top:0,behavior:'smooth'});});}
-const autoFocus=()=>setFocus(true),autoUnfocus=()=>setTimeout(()=>setFocus(false),250);
+const autoFocus=()=>{},autoUnfocus=()=>{};/* 不自動放大縮小，只用按鈕切換 */
 $('fBtn').onclick=()=>setFocus(!document.body.classList.contains('focus'));
 LV=Math.min(D.L.length-1,Math.max(0,LS.get('xoxo2-lv',0)|0));state=newState();layout();drawGrid();freshTray=true;render();renderHist();
 say('start',`${lvName(LV)}：${level().w}×${level().h}、${level().p.length} 塊積木。移動第一塊時開始計時！`);
@@ -951,21 +1003,23 @@ SAY.khint=['偷偷告訴你，下一步是這塊','這塊先動，相信我🐑'
 SAY.kwin=['紅色方塊成功逃脫！你是華容道之王！','逃出來了！賞你一個紅包🧧','太神啦，步數都被你算好了！','咩～我要拜你為師！'];
 SAY.kidle=['卡住了嗎？試試把小方塊往角落塞','先想想紅色方塊下面要清出兩格空位','不要怕走遠路，繞一下就通了','提示按鈕在那邊，省著點用喔'];
 SAY.kcheer=CHEER.filter(s=>!/X|O|積木/.test(s)).concat(['方塊們都在等你指揮','紅色方塊：拜託救我出去😭','多繞幾步沒關係，出得去就是贏','你不是在滑方塊，是在滑出好運','走錯可以按上一步，不丟臉']);
-const SUBT={x:'X 對 X、O 對 O，把積木全部塞進去！',k:'滑動方塊，讓紅色大方塊從最下面的出口逃出去！',p:'兩個人輪流玩，一人一步，手機傳來傳去！',s:'長矛對上會閃的羊，旁邊的鍋子已經燒開了！'};
-function setMode(m){setFocus(false);MODE=m;LS.set('game-mode',m);document.body.classList.toggle('mode-k',m==='k');document.body.classList.toggle('mode-p',m==='p');document.body.classList.toggle('mode-s',m==='s');$('tabS').classList.toggle('on',m==='s');
+const SUBT={x:'X 對 X、O 對 O，把積木全部塞進去！',k:'滑動方塊，讓紅色大方塊從最下面的出口逃出去！',p:'兩個人輪流玩，一人一步，手機傳來傳去！',s:'長矛對上會閃的羊，旁邊的鍋子已經燒開了！',t:'7 塊積木拼出各種圖形，古老又好玩的七巧板！',w:'轉動水管，讓水流到每一朵花！'};
+function setMode(m){setFocus(false);MODE=m;LS.set('game-mode',m);document.body.classList.toggle('mode-k',m==='k');document.body.classList.toggle('mode-p',m==='p');document.body.classList.toggle('mode-s',m==='s');$('tabS').classList.toggle('on',m==='s');document.body.classList.toggle('mode-t',m==='t');$('tabT').classList.toggle('on',m==='t');document.body.classList.toggle('mode-w',m==='w');$('tabW').classList.toggle('on',m==='w');
   $('tabX').classList.toggle('on',m==='x');$('tabK').classList.toggle('on',m==='k');$('tabP').classList.toggle('on',m==='p');$('subT').textContent=SUBT[m];
   if(m==='k'){if(!K.ps.length)kLoad(LS.get('hrd-lv',0));else{kLayout();kRender(true);say('kstart');}kRenderHist();}
   else if(m==='p'){pEnter();}
   else if(m==='s'){sEnter();}
+  else if(m==='t'){tEnter();}
+  else if(m==='w'){wEnter();}
   else{layout();drawGrid();render();say('start');}}
-$('tabX').onclick=()=>{if(MODE!=='x')setMode('x');};$('tabK').onclick=()=>{if(MODE!=='k')setMode('k');};$('tabP').onclick=()=>{if(MODE!=='p')setMode('p');};$('tabS').onclick=()=>{if(MODE!=='s')setMode('s');};
+$('tabX').onclick=()=>{if(MODE!=='x')setMode('x');};$('tabK').onclick=()=>{if(MODE!=='k')setMode('k');};$('tabP').onclick=()=>{if(MODE!=='p')setMode('p');};$('tabS').onclick=()=>{if(MODE!=='s')setMode('s');};$('tabT').onclick=()=>{if(MODE!=='t')setMode('t');};$('tabW').onclick=()=>{if(MODE!=='w')setMode('w');};
 addEventListener('resize',()=>{if(MODE==='k'){kLayout();kRender(true);}});
 
 /* ================= 雙人對戰 ================= */
 const PC=[{n:'紅隊',c:'#ff5a78',d:'#d9365a',e:'🔴'},{n:'藍隊',c:'#3d8bff',d:'#2266d6',e:'🔵'}];
-const DG={ttt:{t:'⭕❌ 圈圈叉叉',h:'三個連成一線就贏！'},mem:{t:'🃏 翻牌配對',h:'一次翻兩張，一樣就得 1 分還能再翻；不一樣就換人。記性好的贏！'},c4:{t:'🔻 四子棋',h:'點一排讓棋子掉下去，四顆連成一線就贏！'},oth:{t:'⚪ 黑白棋',h:'夾住對方的棋子就能翻過來，最後顏色多的贏！'}};
+const DG={ttt:{t:'⭕❌ 圈圈叉叉',h:'三個連成一線就贏！'},mem:{t:'🃏 翻牌配對',h:'一次翻兩張，一樣就得 1 分還能再翻；不一樣就換人。記性好的贏！'},dab:{t:'🔲 點格棋',h:'輪流畫一條線，圍成格子的人得分還能再畫一次！格子多的贏。'},c4:{t:'🔻 四子棋',h:'點一排讓棋子掉下去，四顆連成一線就贏！'},oth:{t:'⚪ 黑白棋',h:'夾住對方的棋子就能翻過來，最後顏色多的贏！'}};
 const P={g:(g=>DG[g]?g:'ttt')(LS.get('duo-g','ttt')),turn:0,first:0,b:null,hist:[],over:false,pre:null,last:null,win:null,face:LS.get('duo-face',false),started:false};
-const sKey=()=>P.g==='ttt'&&TTM!=='n'?'ttt'+TTM:P.g==='c4'&&(C4O.f||C4O.b||C4O.r)?'c4'+(C4O.f?'f':'')+(C4O.b?'b':'')+(C4O.r?'r':''):P.g;const pScore=()=>{const s=LS.get('duo-score',{});return s[sKey()]||[0,0,0];};
+const sKey=()=>P.g==='dab'?'dab'+DABN+(DABO.g?'g':'')+(DABO.b?'b':''):P.g==='ttt'&&TTM!=='n'?'ttt'+TTM:P.g==='c4'&&(C4O.f||C4O.b||C4O.r)?'c4'+(C4O.f?'f':'')+(C4O.b?'b':'')+(C4O.r?'r':''):P.g;const pScore=()=>{const s=LS.get('duo-score',{});return s[sKey()]||[0,0,0];};
 function pSetScore(a){const s=LS.get('duo-score',{});s[sKey()]=a;LS.set('duo-score',s);}
 const TTMS={n:{t:'一般',h:'三個連成一線就贏！'},v:{t:'♾️ 消失版',h:'每人場上最多 3 個！下第 4 個時，自己最舊的那個會消失（閃爍的那個）。'},g:{t:'🍔 大吃小',h:'每人有大中小杯子各 2 個：大杯可以蓋掉小杯，也能移動場上自己的杯子。先點杯子、再點格子。'}};
 let TTM=(k=>TTMS[k]?k:'n')(LS.get('duo-tttm','n'));
@@ -1002,14 +1056,40 @@ function c4Boom(i,me){const W=P.w,H=P.h,x0=i%W,y0=i/W|0;const L=$('pBoard').getB
   sNoise&&sNoise(.5,.5,300,60);tone(70,.35,'sine',.35);buzz([60,40,80]);say('pboom');c4Redraw();$('pBoard').classList.add('shake');
   setTimeout(()=>{$('pBoard').classList.remove('shake');c4Grav();c4Redraw();P.lock=false;c4After(me);c4Act();},380);}
 document.addEventListener('click',e=>{if(MODE!=='p'||P.g!=='c4')return;if(e.target.closest('#c4Flip'))c4Flip();else if(e.target.closest('#c4Bomb')){if(P.over||P.lock||!P.bombs[P.turn])return;P.arm=!P.arm;tone(P.arm?880:440,.08,'square',.1);c4Act();}});
-const GN={ttt:[3,3],mem:[4,5],c4:[7,6],oth:[8,8]};
+let DABN=(n=>[3,4,5,6].includes(n)?n:4)(LS.get('duo-dabn',4));let DABO=Object.assign({g:0,b:0},LS.get('duo-dabo',{}));
+function dabNew(){const n=DABN;P.d={n,H:Array((n+1)*n).fill(-1),V:Array(n*(n+1)).fill(-1),B:Array(n*n).fill(-1),sp:{},sc:[0,0]};
+  const cells=[...Array(n*n).keys()].sort(()=>Math.random()-.5);let k=0;if(DABO.g)for(let i=0;i<Math.max(2,Math.round(n*n/6));i++)P.d.sp[cells[k++]]='g';if(DABO.b)for(let i=0;i<Math.max(1,Math.round(n*n/8));i++)P.d.sp[cells[k++]]='b';}
+function dabBuild(){const el=$('pBoard'),n=P.d.n,aw=Math.min($('pWrap').clientWidth||360,760)-16,foc=document.body.classList.contains('focus'),u=Math.max(40,Math.min((aw)/(n+.6),(innerHeight-(foc?250:360))/(n+.6)));
+  el.className='pboard g-dab';el.style.gridTemplateColumns='';el.style.gridTemplateRows='';el.innerHTML=`<svg id="dabSvg" viewBox="-.3 -.3 ${n+.6} ${n+.6}" style="width:${u*(n+.6)}px;height:${u*(n+.6)}px;display:block"></svg>`;P.cs=u;dabDraw();}
+function dabDraw(anim){const sv=$('dabSvg');if(!sv)return;const d=P.d,n=d.n;let h='';
+  for(let y=0;y<n;y++)for(let x=0;x<n;x++){const i=y*n+x,o=d.B[i],sp=d.sp[i];h+=`<rect x="${x+.06}" y="${y+.06}" width=".88" height=".88" rx=".12" class="dbx${o>=0?' own':''}" style="${o>=0?'fill:'+PC[o].c:''}"/>`;
+    if(sp&&o<0)h+=`<text x="${x+.5}" y="${y+.62}" class="dsp">${sp==='g'?'🎁':'💣'}</text>`;
+    if(o>=0)h+=`<text x="${x+.5}" y="${y+.66}" class="dow">${sp==='g'?'+2':sp==='b'?'-1':P.g==='dab'?(o?'❌':'⭕'):''}</text>`;}
+  const ln=(x1,y1,x2,y2,o,k,id)=>{h+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" class="dl${o>=0?' on':''}${id===anim?' pop':''}" style="${o>=0?'stroke:'+PC[o].c:''}"/>`;if(o<0)h+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" class="dhit" data-k="${k}"/>`;};
+  for(let y=0;y<=n;y++)for(let x=0;x<n;x++){const i=y*n+x;ln(x+.14,y,x+.86,y,d.H[i],'h'+i,'h'+i);}
+  for(let y=0;y<n;y++)for(let x=0;x<=n;x++){const i=y*(n+1)+x;ln(x,y+.14,x,y+.86,d.V[i],'v'+i,'v'+i);}
+  for(let y=0;y<=n;y++)for(let x=0;x<=n;x++)h+=`<circle cx="${x}" cy="${y}" r=".1" class="ddot"/>`;
+  sv.innerHTML=h;$('pBoard').style.setProperty('--tc',PC[P.turn].c);$('pUndo').disabled=!P.hist.length||P.over;}
+function dabBoxDone(i){const d=P.d,n=d.n,x=i%n,y=i/n|0;return d.H[y*n+x]>=0&&d.H[(y+1)*n+x]>=0&&d.V[y*(n+1)+x]>=0&&d.V[y*(n+1)+x+1]>=0;}
+function dabTap(k){if(P.over||P.lock||MODE!=='p')return;ac();autoFocus();const d=P.d,n=d.n,me=P.turn,isH=k[0]==='h',i=+k.slice(1);const arr=isH?d.H:d.V;if(arr[i]>=0)return;
+  P.hist.push({d:JSON.parse(JSON.stringify(d)),turn:P.turn});arr[i]=me;tone(1100+Math.random()*200,.04,'triangle',.18);buzz(8);
+  const boxes=[];if(isH){const x=i%n,y=i/n|0;if(y>0)boxes.push((y-1)*n+x);if(y<n)boxes.push(y*n+x);}else{const x=i%(n+1),y=i/(n+1)|0;if(x>0)boxes.push(y*n+x-1);if(x<n)boxes.push(y*n+x);}
+  let got=0,bomb=false;for(const b of boxes)if(d.B[b]<0&&dabBoxDone(b)){d.B[b]=me;const sp=d.sp[b];d.sc[me]+=sp==='g'?2:sp==='b'?-1:1;got++;if(sp==='b')bomb=true;}
+  dabDraw(k);pPanels();
+  if(got){if(bomb){sNoise&&sNoise(.45,.45,300,60);tone(80,.3,'sine',.3);say('pbomb');buzz([60,40,60]);}else{tone(1318,.1,'sine',.14);tone(1760,.12,'sine',.12,.08);say('pbox',rl(SAY.pbox).replace('@',PC[me].n));}
+    const L=$('dabSvg').getBoundingClientRect();}
+  if(d.B.every(v=>v>=0)){const [a,b]=d.sc;return pEnd(a===b?-1:a>b?0:1);}
+  if(!got||bomb)pSwitch();else{pDraw();pToast(me,`${PC[me].n}得分！再畫一條`);}}
+document.addEventListener('click',e=>{const l=e.target.closest('.dhit');if(!l||MODE!=='p'||P.g!=='dab')return;dabTap(l.dataset.k);});
+const GN={dab:[1,1],ttt:[3,3],mem:[4,5],c4:[7,6],oth:[8,8]};
 const MEMJ=['🐑','🐤','🐶','🐱','🐼','🦊','🐸','🐰','🐯','🐨','🐷','🐵','🦁','🐮','🐙','🦄','🐧','🐹','🦉','🐢','🐳','🦋','🐞','🐝','🦀','🐠','🦩','🐻','🐺','🦒','🐘','🦔','🐴','🦝','🐌','🦜'];
 const MEMSZ={s4:{w:4,h:4,b:[],t:'4×4'},s24:{w:4,h:6,b:[],t:'24 張'},s6:{w:6,h:6,b:[],t:'6×6'},s7:{w:7,h:7,b:[24],t:'7×7'},s8:{w:8,h:8,b:[],t:'8×8'}};
 let MEMK=(k=>MEMSZ[k]?k:'s4')(LS.get('duo-memsz','s4'));
-function pNew(keepFirst){GN.c4=[7,6];$('tttM').style.display=P.g==='ttt'?'':'none';document.querySelectorAll('#tttM button').forEach(b=>b.classList.toggle('on',b.dataset.m===TTM));if(P.g==='mem')GN.mem=[MEMSZ[MEMK].w,MEMSZ[MEMK].h];$('memSz').style.display=P.g==='mem'?'':'none';const [w,h]=GN[P.g];P.w=w;P.h=h;P.b=Array(w*h).fill(-1);P.hist=[];P.over=false;P.pre=null;P.last=null;P.win=null;P.wl=null;
+function pNew(keepFirst){$('dabO').style.display=P.g==='dab'?'':'none';document.querySelectorAll('#dabO [data-n]').forEach(b=>b.classList.toggle('on',+b.dataset.n===DABN));document.querySelectorAll('#dabO [data-o]').forEach(b=>b.classList.toggle('on',!!DABO[b.dataset.o]));GN.c4=[7,6];$('tttM').style.display=P.g==='ttt'?'':'none';document.querySelectorAll('#tttM button').forEach(b=>b.classList.toggle('on',b.dataset.m===TTM));if(P.g==='mem')GN.mem=[MEMSZ[MEMK].w,MEMSZ[MEMK].h];$('memSz').style.display=P.g==='mem'?'':'none';const [w,h]=GN[P.g];P.w=w;P.h=h;P.b=Array(w*h).fill(-1);P.hist=[];P.over=false;P.pre=null;P.last=null;P.win=null;P.wl=null;
   if(!keepFirst)P.first=1-P.first;P.turn=P.first;
   if(P.g==='mem'){const B=MEMSZ[MEMK].b,np=(w*h-B.length)/2;const e=MEMJ.slice().sort(()=>Math.random()-.5).slice(0,np);const cards=e.concat(e).map(x=>({e:x,s:0,o:-1}));for(let i=cards.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[cards[i],cards[j]]=[cards[j],cards[i]];}for(const bi of B)cards.splice(bi,0,{blank:true,s:0,o:-1});P.m=cards;P.open=[];P.pairs=[0,0];P.lock=false;
     document.querySelectorAll('#memSz button').forEach(b=>b.classList.toggle('on',b.dataset.s===MEMK));}
+  if(P.g==='dab')dabNew();
   P.q=[[],[]];P.sel=null;P.gm=0;P.t=Array(w*h).fill(0);P.flips=[2,2];P.bombs=[1,1];P.arm=false;P.cnt=0;P.dropAt=0;P.lock=false;
   $('c4O').style.display=P.g==='c4'?'':'none';document.querySelectorAll('#c4O button').forEach(b=>b.classList.toggle('on',!!C4O[b.dataset.o]));
   if(P.g==='ttt'&&TTM==='g'){P.b=Array(9).fill(0).map(()=>[]);P.res=[[3,3,2,2,1,1],[3,3,2,2,1,1]];}
@@ -1020,14 +1100,14 @@ function pNew(keepFirst){GN.c4=[7,6];$('tttM').style.display=P.g==='ttt'?'':'non
 function pPanels(){const sc=pScore();
   for(const k of [0,1]){const el=$('pp'+k);el.style.setProperty('--pc',PC[k].c);el.style.setProperty('--pd',PC[k].d);
     el.classList.toggle('on',!P.over&&P.turn===k);el.classList.toggle('win',P.over&&P.win===k);
-    let extra='';if(P.g==='oth'){const n=P.b.filter(v=>v===k).length;extra=`・${n} 顆`;}if(P.g==='mem')extra=`・${P.pairs[k]} 對`;
+    let extra='';if(P.g==='oth'){const n=P.b.filter(v=>v===k).length;extra=`・${n} 顆`;}if(P.g==='mem')extra=`・${P.pairs[k]} 對`;if(P.g==='dab'&&P.d)extra=`・${P.d.sc[k]} 分`;
     el.querySelector('.pn').innerHTML=`${pIcon(k)} ${PC[k].n}${extra}`;el.querySelector('.pw').textContent=`贏 ${sc[k]} 場`;
     el.querySelector('.pt').textContent=P.over?(P.win===k?'🏆 獲勝！':P.win===-1?'平手':'下次加油'):P.turn===k?'👉 輪到你！':'等待中…';}
   $('pp1').classList.toggle('face',P.face);$('pFace').classList.toggle('on',P.face);$('pDraw').textContent=`平手 ${sc[2]}`;}
 function pIcon(k){return P.g==='ttt'?(k===0?'⭕':'❌'):PC[k].e;}
 /* ---------- 棋盤 ---------- */
 function pCell(){const aw=Math.min($('pWrap').clientWidth||360,780),foc=document.body.classList.contains('focus');return Math.max(24,Math.min(Math.floor((aw-16)/P.w),Math.floor((innerHeight-(foc?260:360))/P.h)));}
-function pBuild(){const el=$('pBoard'),cs=pCell();P.cs=cs;el.className='pboard g-'+P.g;el.style.setProperty('--pc',cs+'px');el.style.setProperty('--w',P.w);el.style.setProperty('--h',P.h);
+function pBuild(){if(P.g==='dab')return dabBuild();const el=$('pBoard'),cs=pCell();P.cs=cs;el.className='pboard g-'+P.g;el.style.setProperty('--pc',cs+'px');el.style.setProperty('--w',P.w);el.style.setProperty('--h',P.h);
   let ph=cs;if(P.g==='mem'&&P.w>=6){const tgt=Math.min(innerHeight-(document.body.classList.contains('focus')?250:330),Math.max(cs*P.h,innerHeight*.66));ph=Math.floor(Math.min(cs*1.6,Math.max(cs,tgt/P.h)));}el.style.setProperty('--ph',ph+'px');
   el.innerHTML='';for(let i=0;i<P.w*P.h;i++){const c=document.createElement('button');c.type='button';c.className='pcell';c.dataset.i=i;c.setAttribute('aria-label','第 '+(i%P.w+1)+' 行第 '+((i/P.w|0)+1)+' 列');el.appendChild(c);}
   el.onclick=e=>{const c=e.target.closest('.pcell');if(c)pTap(+c.dataset.i);};pDraw();}
@@ -1057,7 +1137,7 @@ function gTap(i){const me=P.turn,t=gTop(i);
   if(P.sel){SFX.bad();say('pgno');return;}
   SFX.bad();say('pgpick');}
 document.addEventListener('click',e=>{const b=e.target.closest('.gr');if(!b||MODE!=='p'||P.over)return;const k=+b.dataset.k,j=+b.dataset.j;if(k!==P.turn)return;P.sel=P.sel&&P.sel.res===j?null:{res:j};SFX.pick();gDraw();});
-function pDraw(anim){if(P.g==='mem')return memDraw();if(P.g==='ttt'&&TTM==='g')return gDraw(anim);const cells=$('pBoard').children,moves=P.g==='oth'&&!P.over?othMoves(P.turn):null;
+function pDraw(anim){if(P.g==='dab')return dabDraw();if(P.g==='mem')return memDraw();if(P.g==='ttt'&&TTM==='g')return gDraw(anim);const cells=$('pBoard').children,moves=P.g==='oth'&&!P.over?othMoves(P.turn):null;
   for(let i=0;i<cells.length;i++){const c=cells[i],v=P.b[i];let h='';
     if(v===2)h=`<i class="rock"><b>${P.t[i]}</b></i>`;
     else if(v>=0)h=P.g==='ttt'?`<i class="pm ${v?'px':'po'}"></i>`:`<i class="ps" style="--sc:${PC[v].c};--sd:${PC[v].d}"></i>`;
@@ -1105,7 +1185,7 @@ function pEnd(w,line){P.over=true;autoUnfocus();P.win=w;P.wl=line||null;const sc
   if(w<0){say('pdraw');tone(440,.2,'triangle',.12);tone(392,.3,'triangle',.12,.18);}
   else{say('pwin',rl(SAY.pwin).replace('@',PC[w].e+PC[w].n));SFX.win();buzz([40,60,40]);setTimeout(fireworks,300);}
   setTimeout(()=>{$('pResT').textContent=w<0?'🤝 平手！':`🎉 ${PC[w].n}獲勝！`;$('pResT').style.color=w<0?'#8a7560':PC[w].c;
-    let extra='';if(P.g==='oth'){extra=`紅隊 ${P.b.filter(v=>v===0).length} 顆 ： 藍隊 ${P.b.filter(v=>v===1).length} 顆<br>`;}if(P.g==='mem')extra=`紅隊 ${P.pairs[0]} 對 ： 藍隊 ${P.pairs[1]} 對<br>`;
+    let extra='';if(P.g==='oth'){extra=`紅隊 ${P.b.filter(v=>v===0).length} 顆 ： 藍隊 ${P.b.filter(v=>v===1).length} 顆<br>`;}if(P.g==='mem')extra=`紅隊 ${P.pairs[0]} 對 ： 藍隊 ${P.pairs[1]} 對<br>`;if(P.g==='dab')extra=`紅隊 ${P.d.sc[0]} 分 ： 藍隊 ${P.d.sc[1]} 分<br>`;
     const s=pScore();$('pResN').innerHTML=extra+`比分　${PC[0].e} ${s[0]} ： ${s[1]} ${PC[1].e}　（平手 ${s[2]}）<br><small>下一局換 ${PC[1-P.first].n} 先下</small>`;
     $('pResM').querySelector('.box').classList.toggle('face',P.face&&w===1);openM('pResM');},w<0?700:1300);}
 P.wl=null;
@@ -1119,16 +1199,18 @@ function othMoves(k){const s=new Set();for(let i=0;i<P.b.length;i++)if(P.b[i]<0&
 document.querySelectorAll('#memSz button').forEach(b=>b.onclick=()=>{if(MEMK===b.dataset.s)return;const busy=P.g==='mem'&&!P.over&&P.m&&P.m.some(c=>c.s===2);MEMK=b.dataset.s;LS.set('duo-memsz',MEMK);P.first=1;pNew();if(busy)say('pstart','換成 '+MEMSZ[MEMK].t+'，重新洗牌！');});
 document.querySelectorAll('#tttM button').forEach(b=>b.onclick=()=>{if(TTM===b.dataset.m)return;TTM=b.dataset.m;LS.set('duo-tttm',TTM);P.first=1;pNew();});
 document.querySelectorAll('#c4O button').forEach(b=>b.onclick=()=>{C4O[b.dataset.o]=C4O[b.dataset.o]?0:1;LS.set('duo-c4o',C4O);P.first=1;pNew();});
+document.querySelectorAll('#dabO [data-n]').forEach(b=>b.onclick=()=>{DABN=+b.dataset.n;LS.set('duo-dabn',DABN);P.first=1;pNew();});
+document.querySelectorAll('#dabO [data-o]').forEach(b=>b.onclick=()=>{DABO[b.dataset.o]=DABO[b.dataset.o]?0:1;LS.set('duo-dabo',DABO);P.first=1;pNew();});
 function pSetGame(g){P.g=g;LS.set('duo-g',g);document.querySelectorAll('#pTabs button').forEach(b=>b.classList.toggle('on',b.dataset.g===g));P.first=1;pNew();}
 document.querySelectorAll('#pTabs button').forEach(b=>b.onclick=()=>{if(P.g!==b.dataset.g)pSetGame(b.dataset.g);});
-$('pUndo').onclick=()=>{if(P.over||!P.hist.length)return;const h=P.hist.pop();P.b=h.b;P.turn=h.turn;P.last=h.last;P.pre=null;if(h.q)P.q=h.q;if(h.res)P.res=h.res;if(h.t){P.t=h.t;P.flips=h.flips;P.bombs=h.bombs;P.cnt=h.cnt;P.dropAt=h.dropAt;P.arm=false;if(h.w!==P.w){P.w=h.w;P.h=h.h;pBuild();}}P.sel=null;for(const c of $('pBoard').children)c._h=null;SFX.rot();pDraw();pPanels();say('pundo',rl(SAY.pundo).replace('@',PC[P.turn].n));};
-$('pAgain').onclick=()=>{(P.hist.length||(P.g==='mem'&&P.m&&P.m.some(c=>c.s===2)))&&!P.over?openM('pAskM'):pNew();};
+$('pUndo').onclick=()=>{if(P.over||!P.hist.length)return;const h=P.hist.pop();P.b=h.b;P.turn=h.turn;P.last=h.last;P.pre=null;if(h.d){P.d=h.d;}if(h.q)P.q=h.q;if(h.res)P.res=h.res;if(h.t){P.t=h.t;P.flips=h.flips;P.bombs=h.bombs;P.cnt=h.cnt;P.dropAt=h.dropAt;P.arm=false;if(h.w!==P.w){P.w=h.w;P.h=h.h;pBuild();}}P.sel=null;for(const c of $('pBoard').children)c._h=null;SFX.rot();pDraw();pPanels();say('pundo',rl(SAY.pundo).replace('@',PC[P.turn].n));};
+$('pAgain').onclick=()=>{(P.hist.length&&P.g!=='dab'||P.g==='dab'&&P.hist.length||(P.g==='mem'&&P.m&&P.m.some(c=>c.s===2)))&&!P.over?openM('pAskM'):pNew();};
 $('pAskNo').onclick=closeAll;$('pAskYes').onclick=()=>{closeAll();pNew();};
 $('pResGo').onclick=()=>{closeAll();pNew();};
 $('pFace').onclick=()=>{P.face=!P.face;LS.set('duo-face',P.face);pPanels();say('pface',P.face?'面對面模式：上面的字轉過來給對面的人看👀':'並排模式：兩個人坐同一邊一起看');};
 $('pZero').onclick=()=>{pSetScore([0,0,0]);pPanels();SFX.rot();say('pzero','這個遊戲的比分歸零，重新開打！');};
 addEventListener('resize',()=>{if(MODE==='p'){pBuild();}});
-function pEnter(){$('c4O').style.display=P.g==='c4'?'':'none';$('tttM').style.display=P.g==='ttt'?'':'none';$('pRes0').style.display=$('pRes1').style.display=(P.g==='ttt'&&TTM==='g')?'':'none';$('memSz').style.display=P.g==='mem'?'':'none';document.querySelectorAll('#pTabs button').forEach(b=>b.classList.toggle('on',b.dataset.g===P.g));if(!P.b){P.first=1;pNew();}else{pBuild();pPanels();say('pstart',`${DG[P.g].t}，${PC[P.turn].e}${PC[P.turn].n}的回合`);}}
+function pEnter(){$('dabO').style.display=P.g==='dab'?'':'none';$('c4O').style.display=P.g==='c4'?'':'none';$('tttM').style.display=P.g==='ttt'?'':'none';$('pRes0').style.display=$('pRes1').style.display=(P.g==='ttt'&&TTM==='g')?'':'none';$('memSz').style.display=P.g==='mem'?'':'none';document.querySelectorAll('#pTabs button').forEach(b=>b.classList.toggle('on',b.dataset.g===P.g));if(!P.b){P.first=1;pNew();}else{pBuild();pPanels();say('pstart',`${DG[P.g].t}，${PC[P.turn].e}${PC[P.turn].n}的回合`);}}
 SAY.pturn=['換@囉！手機交出去📱','@上場！讓對手看看你的厲害','輪到@，慢慢想不要急','@：「換我了吧！」','@加油！我偷偷支持你（噓）','換@出招！','@的回合，眼睛睜大一點👀'];
 SAY.pwin=['@贏啦！太強了！🎉','恭喜@！輸的人請喝飲料🧋','@獲勝！對手表示不服，再來一局！','@勝利！咩～我就知道'];
 SAY.pdraw=['平手！你們兩個心有靈犀喔','不分勝負！再來一局決勝負','平手～都很強，羊咩咩感動'];
@@ -1141,6 +1223,8 @@ SAY.pflip=['翻轉重力！整個世界都倒過來了～','天旋地轉！棋�
 SAY.pboom=['碰！炸得乾乾淨淨💥','炸彈爆炸！周圍全部清空','轟～棋子都飛走了'];
 SAY.prock=['咚！天上掉下一顆石頭🪨','落石注意！擋住一格了','石頭來亂了，10 回合後消失'];
 SAY.prockgo=['石頭消失了，上面的棋子掉下來！','石頭碎掉囉～棋子往下掉'];
+SAY.pbox=['@圍到一格！再畫一條','@得分！繼續','@收格子囉～'];
+SAY.pbomb=['踩到地雷！扣 1 分還要換人💣','碰！地雷格，扣分換人'];
 SAY.pfull=['這排滿了啦，換一排','塞不下了，換別排'];
 SAY.poth=['這格夾不到對方的棋子，換一格','有小點點的地方才能下喔'];
 SAY.pstart=['準備好了嗎？開打！'];
@@ -1458,6 +1542,216 @@ SAY.sclone=['分身術！哪一隻才是真的？','羊召喚分身了！長得�
 SAY.sdecoy=['射到分身了，真的羊在偷笑','噗！那只是分身','被騙了吧～是假的'];
 SAY.sani=['那不是羊啦！','射錯動物了，牠很生氣','無辜的路人被你嚇到了'];
 SAY.sblock=['那邊有障礙物，跳不過去','前面被擋住了，換個方向'];
+
+/* ================= 七巧板 ================= */
+const TGD={"named":[{"n":"正方形","q":[[0,1,1],[0,1,2],[0,2,0],[0,2,1],[1,0,1],[1,0,2],[1,1,0],[1,1,1],[1,1,2],[1,1,3],[1,2,0],[1,2,1],[1,2,2],[1,2,3],[1,3,0],[1,3,1],[2,0,2],[2,0,3],[2,1,0],[2,1,1],[2,1,2],[2,1,3],[2,2,0],[2,2,1],[2,2,2],[2,2,3],[2,3,0],[2,3,3],[3,1,2],[3,1,3],[3,2,0],[3,2,3]],"s":[["LT",2,0,0,0],["LT",1,0,0,2],["ST",3,0,2,0],["SQ",0,0,2,1],["ST",0,0,2,2],["PA",1,0,2,2],["MT",3,0,3,1]],"k":8},{"n":"長方形","q":[[0,0,0],[0,0,1],[0,0,2],[0,0,3],[0,1,0],[0,1,1],[0,1,2],[0,1,3],[1,0,0],[1,0,1],[1,0,2],[1,0,3],[1,1,0],[1,1,1],[1,1,2],[1,1,3],[2,0,0],[2,0,1],[2,0,2],[2,0,3],[2,1,0],[2,1,1],[2,1,2],[2,1,3],[3,0,0],[3,0,1],[3,0,2],[3,0,3],[3,1,0],[3,1,1],[3,1,2],[3,1,3]],"s":[["LT",0,0,0,0],["LT",2,0,0,0],["MT",0,0,2,0],["ST",3,0,2,0],["SQ",0,0,2,1],["PA",1,0,3,0],["ST",2,0,3,1]],"k":36},{"n":"大三角形","q":[[0,0,0],[0,0,1],[0,0,2],[0,0,3],[0,1,0],[0,1,1],[0,1,2],[0,1,3],[0,2,0],[0,2,1],[0,2,2],[0,2,3],[0,3,0],[0,3,3],[1,0,0],[1,0,1],[1,0,2],[1,0,3],[1,1,0],[1,1,1],[1,1,2],[1,1,3],[1,2,0],[1,2,3],[2,0,0],[2,0,1],[2,0,2],[2,0,3],[2,1,0],[2,1,3],[3,0,0],[3,0,3]],"s":[["LT",1,0,0,0],["ST",3,0,0,0],["SQ",0,0,0,1],["ST",0,0,0,2],["PA",1,0,0,2],["MT",3,0,1,1],["LT",0,0,2,0]],"k":12},{"n":"房子","q":[[0,1,1],[0,1,2],[1,0,1],[1,0,2],[1,1,0],[1,1,1],[1,1,2],[1,1,3],[1,2,0],[1,2,1],[1,2,2],[1,2,3],[1,3,0],[1,3,1],[1,3,2],[1,3,3],[2,0,2],[2,0,3],[2,1,0],[2,1,1],[2,1,2],[2,1,3],[2,2,0],[2,2,1],[2,2,2],[2,2,3],[2,3,0],[2,3,1],[2,3,2],[2,3,3],[3,1,2],[3,1,3]],"s":[["LT",2,0,0,0],["MT",0,0,1,2],["ST",3,0,1,2],["SQ",0,0,1,3],["LT",3,0,2,0],["PA",1,0,2,2],["ST",2,0,2,3]],"k":18},{"n":"箭頭","q":[[0,1,1],[0,1,2],[0,2,0],[0,2,1],[1,0,1],[1,0,2],[1,1,0],[1,1,1],[1,1,2],[1,1,3],[1,2,0],[1,2,1],[1,2,2],[1,2,3],[1,3,0],[1,3,1],[2,1,0],[2,1,1],[2,1,2],[2,1,3],[2,2,0],[2,2,1],[2,2,2],[2,2,3],[3,1,0],[3,1,1],[3,1,2],[3,1,3],[3,2,0],[3,2,1],[3,2,2],[3,2,3]],"s":[["LT",2,0,0,0],["LT",1,0,0,2],["MT",0,0,2,1],["ST",3,0,2,1],["SQ",0,0,2,2],["PA",1,0,3,1],["ST",2,0,3,2]],"k":18},{"n":"T 字","q":[[0,0,0],[0,0,1],[0,0,2],[0,0,3],[1,0,0],[1,0,1],[1,0,2],[1,0,3],[1,1,0],[1,1,1],[1,1,2],[1,1,3],[1,2,0],[1,2,1],[1,2,2],[1,2,3],[2,0,0],[2,0,1],[2,0,2],[2,0,3],[2,1,0],[2,1,1],[2,1,2],[2,1,3],[2,2,0],[2,2,1],[2,2,2],[2,2,3],[3,0,0],[3,0,1],[3,0,2],[3,0,3]],"s":[["LT",1,0,0,0],["ST",3,0,0,0],["LT",3,0,1,1],["ST",0,0,2,0],["MT",1,0,2,0],["PA",1,1,2,1],["SQ",0,0,3,0]],"k":26},{"n":"L 形","q":[[0,0,0],[0,0,1],[0,0,2],[0,0,3],[0,1,0],[0,1,1],[0,1,2],[0,1,3],[0,2,0],[0,2,1],[0,2,2],[0,2,3],[1,0,0],[1,0,1],[1,0,2],[1,0,3],[1,1,0],[1,1,1],[1,1,2],[1,1,3],[1,2,0],[1,2,1],[1,2,2],[1,2,3],[2,2,0],[2,2,1],[2,2,2],[2,2,3],[3,2,0],[3,2,1],[3,2,2],[3,2,3]],"s":[["LT",0,0,0,0],["LT",2,0,0,0],["MT",0,0,0,2],["ST",3,0,0,2],["PA",0,1,1,2],["ST",2,0,2,2],["SQ",0,0,3,2]],"k":24},{"n":"梯形","q":[[0,1,1],[0,1,2],[1,0,1],[1,0,2],[1,1,0],[1,1,1],[1,1,2],[1,1,3],[2,0,0],[2,0,1],[2,0,2],[2,0,3],[2,1,0],[2,1,1],[2,1,2],[2,1,3],[3,0,0],[3,0,1],[3,0,2],[3,0,3],[3,1,0],[3,1,1],[3,1,2],[3,1,3],[4,0,2],[4,0,3],[4,1,0],[4,1,1],[4,1,2],[4,1,3],[5,1,2],[5,1,3]],"s":[["LT",2,0,0,0],["LT",0,0,2,0],["ST",2,0,2,1],["MT",2,0,3,0],["SQ",0,0,3,1],["PA",0,0,4,1],["ST",3,0,4,1]],"k":12},{"n":"平行四邊形","q":[[0,0,0],[0,0,1],[1,0,0],[1,0,1],[1,0,2],[1,0,3],[1,1,0],[1,1,1],[2,0,0],[2,0,1],[2,0,2],[2,0,3],[2,1,0],[2,1,1],[2,1,2],[2,1,3],[3,0,0],[3,0,1],[3,0,2],[3,0,3],[3,1,0],[3,1,1],[3,1,2],[3,1,3],[4,0,2],[4,0,3],[4,1,0],[4,1,1],[4,1,2],[4,1,3],[5,1,2],[5,1,3]],"s":[["LT",1,0,0,0],["LT",0,0,2,0],["ST",2,0,2,1],["MT",2,0,3,0],["SQ",0,0,3,1],["PA",0,0,4,1],["ST",3,0,4,1]],"k":12},{"n":"杯子","q":[[0,0,0],[0,0,1],[0,2,1],[0,2,2],[1,0,0],[1,0,1],[1,0,2],[1,0,3],[1,1,0],[1,1,1],[1,1,2],[1,1,3],[1,2,0],[1,2,1],[1,2,2],[1,2,3],[2,0,0],[2,0,1],[2,0,2],[2,0,3],[2,1,0],[2,1,1],[2,1,2],[2,1,3],[2,2,0],[2,2,1],[2,2,2],[2,2,3],[3,0,0],[3,0,3],[3,2,2],[3,2,3]],"s":[["LT",1,0,0,0],["MT",2,0,0,2],["PA",1,1,1,1],["LT",0,0,2,0],["ST",2,0,2,1],["SQ",0,0,2,2],["ST",3,0,3,2]],"k":12},{"n":"帆船","q":[[0,1,1],[0,1,2],[0,2,0],[0,2,1],[0,2,2],[0,2,3],[1,0,1],[1,0,2],[1,1,0],[1,1,1],[1,1,2],[1,1,3],[1,2,0],[1,2,1],[1,2,2],[1,2,3],[2,0,2],[2,0,3],[2,1,0],[2,1,1],[2,1,2],[2,1,3],[2,2,0],[2,2,1],[2,2,2],[2,2,3],[3,1,2],[3,1,3],[3,2,0],[3,2,1],[3,2,2],[3,2,3]],"s":[["LT",2,0,0,0],["MT",0,0,0,2],["ST",3,0,0,2],["PA",0,1,1,2],["LT",3,0,2,0],["ST",2,0,2,2],["SQ",0,0,3,2]],"k":16},{"n":"樹","q":[[0,1,1],[0,1,2],[1,0,1],[1,0,2],[1,1,0],[1,1,1],[1,1,2],[1,1,3],[1,2,0],[1,2,1],[1,2,2],[1,2,3],[1,3,0],[1,3,1],[1,3,2],[1,3,3],[2,0,2],[2,0,3],[2,1,0],[2,1,1],[2,1,2],[2,1,3],[2,2,0],[2,2,1],[2,2,2],[2,2,3],[2,3,0],[2,3,1],[2,3,2],[2,3,3],[3,1,2],[3,1,3]],"s":[["LT",2,0,0,0],["MT",0,0,1,2],["ST",3,0,1,2],["SQ",0,0,1,3],["LT",3,0,2,0],["PA",1,0,2,2],["ST",2,0,2,3]],"k":18},{"n":"火箭","q":[[0,3,1],[0,3,2],[1,0,1],[1,0,2],[1,1,0],[1,1,1],[1,1,2],[1,1,3],[1,2,0],[1,2,1],[1,2,2],[1,2,3],[1,3,0],[1,3,1],[1,3,2],[1,3,3],[2,0,2],[2,0,3],[2,1,0],[2,1,1],[2,1,2],[2,1,3],[2,2,0],[2,2,1],[2,2,2],[2,2,3],[2,3,0],[2,3,1],[2,3,2],[2,3,3],[3,3,2],[3,3,3]],"s":[["LT",2,0,0,2],["MT",2,0,1,0],["LT",0,0,1,1],["ST",2,0,2,1],["SQ",0,0,2,2],["PA",0,0,2,3],["ST",3,0,2,3]],"k":10},{"n":"魚","q":[[0,1,2],[0,1,3],[0,2,0],[0,2,3],[1,1,1],[1,1,2],[1,2,0],[1,2,1],[2,0,1],[2,0,2],[2,1,0],[2,1,1],[2,1,2],[2,1,3],[2,2,0],[2,2,1],[2,2,2],[2,2,3],[3,0,2],[3,0,3],[3,1,0],[3,1,1],[3,1,2],[3,1,3],[3,2,0],[3,2,1],[3,2,2],[3,2,3],[4,1,2],[4,1,3],[4,2,0],[4,2,3]],"s":[["MT",3,0,0,1],["LT",2,0,1,0],["ST",1,0,1,2],["SQ",0,0,2,2],["LT",3,0,3,0],["ST",0,0,3,2],["PA",0,1,3,2]],"k":2},{"n":"鑽石","q":[[0,1,1],[0,1,2],[0,2,0],[0,2,1],[1,0,1],[1,0,2],[1,1,0],[1,1,1],[1,1,2],[1,1,3],[1,2,0],[1,2,1],[1,2,2],[1,2,3],[1,3,0],[1,3,1],[2,0,2],[2,0,3],[2,1,0],[2,1,1],[2,1,2],[2,1,3],[2,2,0],[2,2,1],[2,2,2],[2,2,3],[2,3,0],[2,3,3],[3,1,2],[3,1,3],[3,2,0],[3,2,3]],"s":[["LT",2,0,0,0],["LT",1,0,0,2],["ST",3,0,2,0],["SQ",0,0,2,1],["ST",0,0,2,2],["PA",1,0,2,2],["MT",3,0,3,1]],"k":8},{"n":"蝴蝶結","q":[[0,0,2],[0,0,3],[0,1,0],[0,1,1],[0,1,2],[0,1,3],[0,2,0],[0,2,1],[0,2,2],[0,2,3],[0,3,0],[0,3,3],[1,1,2],[1,1,3],[1,2,0],[1,2,3],[2,1,1],[2,1,2],[2,2,0],[2,2,1],[3,0,1],[3,0,2],[3,1,0],[3,1,1],[3,1,2],[3,1,3],[3,2,0],[3,2,1],[3,2,2],[3,2,3],[3,3,0],[3,3,1]],"s":[["LT",3,0,0,0],["LT",0,0,0,2],["MT",1,0,2,1],["ST",2,0,3,0],["SQ",0,0,3,1],["ST",1,0,3,2],["PA",1,1,3,2]],"k":4},{"n":"沙漏","q":[[0,0,0],[0,0,1],[0,3,1],[0,3,2],[1,0,0],[1,0,1],[1,0,2],[1,0,3],[1,1,0],[1,1,1],[1,2,1],[1,2,2],[1,3,0],[1,3,1],[1,3,2],[1,3,3],[2,0,0],[2,0,1],[2,0,2],[2,0,3],[2,1,0],[2,1,3],[2,2,2],[2,2,3],[2,3,0],[2,3,1],[2,3,2],[2,3,3],[3,0,0],[3,0,3],[3,3,2],[3,3,3]],"s":[["LT",1,0,0,0],["ST",2,0,0,3],["MT",2,0,1,2],["SQ",0,0,1,3],["LT",0,0,2,0],["PA",0,0,2,3],["ST",3,0,2,3]],"k":4},{"n":"貓咪","q":[[0,0,2],[0,0,3],[0,1,0],[0,1,1],[0,1,2],[0,1,3],[0,2,0],[0,2,1],[0,2,2],[0,2,3],[0,3,0],[0,3,1],[0,3,2],[0,3,3],[1,0,1],[1,0,2],[1,1,0],[1,1,1],[1,1,2],[1,1,3],[1,2,0],[1,2,3],[1,3,0],[1,3,1],[1,3,2],[1,3,3],[2,3,0],[2,3,1],[2,3,2],[2,3,3],[3,3,2],[3,3,3]],"s":[["LT",3,0,0,0],["LT",0,0,0,2],["ST",2,0,0,3],["MT",1,0,1,0],["SQ",0,0,1,3],["PA",0,0,2,3],["ST",3,0,2,3]],"k":4},{"n":"天鵝","q":[[0,0,0],[0,0,1],[0,0,2],[0,0,3],[0,1,0],[0,1,1],[1,1,1],[1,1,2],[1,2,0],[1,2,1],[1,2,2],[1,2,3],[2,1,0],[2,1,1],[2,1,2],[2,1,3],[2,2,0],[2,2,1],[2,2,2],[2,2,3],[3,1,0],[3,1,1],[3,1,2],[3,1,3],[3,2,0],[3,2,1],[3,2,2],[3,2,3],[4,1,2],[4,1,3],[4,2,0],[4,2,3]],"s":[["ST",1,0,0,0],["PA",1,1,0,0],["ST",2,0,1,1],["SQ",0,0,1,2],["LT",0,0,2,1],["LT",2,0,2,1],["MT",3,0,4,1]],"k":4},{"n":"神秘圖形","q":[[0,0,0],[0,0,1],[1,0,0],[1,0,1],[1,0,2],[1,0,3],[1,1,0],[1,1,3],[2,0,0],[2,0,1],[2,0,2],[2,0,3],[2,1,0],[2,1,1],[2,1,2],[2,1,3],[2,2,0],[2,2,1],[2,2,2],[2,2,3],[3,0,0],[3,0,1],[3,0,2],[3,0,3],[3,1,0],[3,1,1],[3,1,2],[3,1,3],[3,2,0],[3,2,1],[3,2,2],[3,2,3]],"s":[["PA",1,0,1,0],["ST",3,0,2,0],["MT",0,0,0,0],["LT",0,0,2,1],["ST",1,0,2,0],["LT",2,0,2,1],["SQ",0,0,3,0]],"k":26,"p":12},{"n":"神秘圖形","q":[[0,2,1],[0,2,2],[0,3,0],[0,3,1],[0,3,2],[0,3,3],[1,2,0],[1,2,1],[1,2,2],[1,2,3],[1,3,0],[1,3,1],[1,3,2],[1,3,3],[1,4,0],[1,4,3],[2,1,1],[2,1,2],[2,2,0],[2,2,1],[2,2,2],[2,2,3],[2,3,0],[2,3,3],[3,0,1],[3,0,2],[3,1,0],[3,1,1],[3,1,2],[3,1,3],[3,2,0],[3,2,3]],"s":[["LT",2,0,2,0],["LT",0,0,2,2],["ST",1,0,1,2],["MT",3,0,1,2],["PA",1,0,1,3],["ST",2,0,0,2],["SQ",0,0,0,3]],"k":19,"p":6},{"n":"神秘圖形","q":[[0,1,1],[0,1,2],[1,0,1],[1,0,2],[1,1,0],[1,1,1],[1,1,2],[1,1,3],[1,2,0],[1,2,1],[1,2,2],[1,2,3],[2,1,0],[2,1,1],[2,1,2],[2,1,3],[2,2,0],[2,2,1],[2,2,2],[2,2,3],[2,3,0],[2,3,1],[3,1,0],[3,1,1],[3,1,2],[3,1,3],[3,2,0],[3,2,1],[3,2,2],[3,2,3],[3,3,0],[3,3,3]],"s":[["MT",3,0,3,2],["ST",1,0,2,3],["PA",1,1,2,1],["LT",2,0,0,0],["LT",1,0,2,1],["SQ",0,0,1,2],["ST",3,0,2,2]],"k":19,"p":8},{"n":"神秘圖形","q":[[0,0,1],[0,0,2],[0,1,0],[0,1,1],[0,2,0],[0,2,1],[0,2,2],[0,2,3],[0,3,0],[0,3,3],[1,0,0],[1,0,1],[1,0,2],[1,0,3],[1,1,0],[1,1,1],[1,1,2],[1,1,3],[1,2,0],[1,2,3],[2,0,0],[2,0,1],[2,0,2],[2,0,3],[2,1,0],[2,1,1],[2,1,2],[2,1,3],[2,2,0],[2,2,1],[2,2,2],[2,2,3]],"s":[["PA",1,1,2,0],["ST",1,0,2,0],["LT",3,0,1,0],["SQ",0,0,2,2],["MT",1,0,0,0],["LT",0,0,0,2],["ST",1,0,1,0]],"k":19,"p":10},{"n":"神秘圖形","q":[[0,2,0],[0,2,1],[0,2,2],[0,2,3],[0,3,0],[0,3,3],[1,0,2],[1,0,3],[1,1,0],[1,1,1],[1,1,2],[1,1,3],[1,2,0],[1,2,1],[1,2,2],[1,2,3],[1,3,0],[1,3,1],[2,1,2],[2,1,3],[2,2,0],[2,2,1],[2,2,2],[2,2,3],[2,3,0],[2,3,1],[3,2,2],[3,2,3],[3,3,0],[3,3,1],[3,3,2],[3,3,3]],"s":[["ST",3,0,3,3],["ST",1,0,2,3],["SQ",0,0,2,2],["LT",3,0,1,0],["MT",1,0,1,2],["PA",1,1,3,2],["LT",0,0,0,2]],"k":18,"p":8},{"n":"神秘圖形","q":[[0,1,0],[0,1,1],[1,0,0],[1,0,1],[1,0,2],[1,0,3],[1,1,0],[1,1,1],[1,1,2],[1,1,3],[1,2,0],[1,2,1],[2,0,0],[2,0,1],[2,0,2],[2,0,3],[2,1,0],[2,1,1],[2,1,2],[2,1,3],[2,2,0],[2,2,1],[3,0,0],[3,0,3],[3,1,2],[3,1,3],[3,2,0],[3,2,1],[3,2,2],[3,2,3],[4,2,2],[4,2,3]],"s":[["PA",0,0,1,0],["SQ",0,0,2,1],["ST",3,0,1,0],["ST",1,0,2,2],["LT",3,0,3,1],["MT",0,0,2,0],["LT",1,0,0,1]],"k":18,"p":8},{"n":"神秘圖形","q":[[0,0,2],[0,0,3],[0,1,0],[0,1,1],[0,1,2],[0,1,3],[0,2,0],[0,2,1],[0,3,1],[0,3,2],[0,4,0],[0,4,1],[0,4,2],[0,4,3],[0,5,0],[0,5,1],[0,5,2],[0,5,3],[1,1,2],[1,1,3],[1,2,0],[1,2,1],[1,2,2],[1,2,3],[1,3,0],[1,3,1],[1,3,2],[1,3,3],[1,4,0],[1,4,1],[1,4,2],[1,4,3]],"s":[["LT",3,0,0,0],["MT",0,0,0,2],["LT",2,0,0,2],["SQ",0,0,1,4],["ST",1,0,0,4],["PA",1,1,0,4],["ST",3,0,0,5]],"k":18,"p":10},{"n":"神秘圖形","q":[[0,1,1],[0,1,2],[1,0,1],[1,0,2],[1,1,0],[1,1,1],[1,1,2],[1,1,3],[1,2,0],[1,2,1],[1,2,2],[1,2,3],[1,3,0],[1,3,3],[2,0,0],[2,0,1],[2,0,2],[2,0,3],[2,1,0],[2,1,1],[2,1,2],[2,1,3],[2,2,0],[2,2,3],[3,0,0],[3,0,1],[3,0,2],[3,0,3],[3,1,0],[3,1,3],[4,0,2],[4,0,3]],"s":[["ST",2,0,2,1],["MT",3,0,3,0],["SQ",0,0,2,0],["PA",0,0,3,0],["LT",2,0,0,0],["LT",0,0,1,2],["ST",0,0,2,1]],"k":17,"p":6},{"n":"神秘圖形","q":[[0,0,0],[0,0,1],[0,0,2],[0,0,3],[0,1,0],[0,1,1],[0,2,1],[0,2,2],[1,0,2],[1,0,3],[1,1,0],[1,1,1],[1,1,2],[1,1,3],[1,2,0],[1,2,3],[2,1,0],[2,1,1],[2,1,2],[2,1,3],[2,2,0],[2,2,1],[2,2,2],[2,2,3],[3,1,0],[3,1,1],[3,1,2],[3,1,3],[3,2,0],[3,2,1],[3,2,2],[3,2,3]],"s":[["PA",1,0,1,1],["MT",0,0,0,1],["LT",3,0,2,1],["LT",1,0,2,1],["ST",2,0,0,2],["SQ",0,0,0,0],["ST",3,0,1,0]],"k":17,"p":10},{"n":"神秘圖形","q":[[0,0,2],[0,0,3],[0,1,0],[0,1,1],[0,1,2],[0,1,3],[1,0,0],[1,0,1],[1,0,2],[1,0,3],[1,1,2],[1,1,3],[1,2,0],[1,2,1],[2,0,0],[2,0,1],[2,0,2],[2,0,3],[2,1,0],[2,1,1],[2,1,2],[2,1,3],[2,2,0],[2,2,1],[2,2,2],[2,2,3],[2,3,0],[2,3,1],[3,0,0],[3,0,3],[3,1,2],[3,1,3]],"s":[["PA",0,1,2,0],["SQ",0,0,2,1],["MT",0,0,1,0],["LT",1,0,1,2],["ST",3,0,1,0],["ST",3,0,3,1],["LT",3,0,0,0]],"k":17,"p":12},{"n":"神秘圖形","q":[[0,1,1],[0,1,2],[1,0,1],[1,0,2],[1,1,0],[1,1,1],[1,1,2],[1,1,3],[2,0,1],[2,0,2],[2,1,0],[2,1,1],[2,1,2],[2,1,3],[2,2,0],[2,2,1],[3,0,2],[3,0,3],[3,1,0],[3,1,1],[3,1,2],[3,1,3],[3,2,0],[3,2,3],[4,1,2],[4,1,3],[4,2,0],[4,2,1],[4,2,2],[4,2,3],[5,2,2],[5,2,3]],"s":[["ST",2,0,2,1],["PA",1,0,2,0],["LT",2,0,0,0],["ST",3,0,3,0],["MT",0,0,2,2],["SQ",0,0,3,1],["LT",3,0,4,1]],"k":16,"p":6},{"n":"神秘圖形","q":[[0,1,0],[0,1,1],[0,1,2],[0,1,3],[0,2,0],[0,2,1],[0,2,2],[0,2,3],[1,0,2],[1,0,3],[1,1,0],[1,1,3],[1,2,0],[1,2,1],[1,2,2],[1,2,3],[1,3,0],[1,3,1],[1,3,2],[1,3,3],[2,2,0],[2,2,1],[2,2,2],[2,2,3],[2,3,0],[2,3,1],[2,3,2],[2,3,3],[2,4,0],[2,4,1],[3,4,2],[3,4,3]],"s":[["LT",3,0,1,2],["SQ",0,0,0,2],["ST",2,0,0,1],["ST",0,0,0,1],["MT",3,0,1,0],["LT",1,0,1,2],["PA",0,0,2,4]],"k":16,"p":12},{"n":"神秘圖形","q":[[0,1,0],[0,1,1],[0,1,2],[0,1,3],[0,2,0],[0,2,3],[1,1,0],[1,1,1],[1,1,2],[1,1,3],[2,0,0],[2,0,1],[2,0,2],[2,0,3],[2,1,0],[2,1,1],[2,1,2],[2,1,3],[3,0,0],[3,0,1],[3,0,2],[3,0,3],[3,1,0],[3,1,1],[3,1,2],[3,1,3],[4,0,2],[4,0,3],[4,1,0],[4,1,1],[4,1,2],[4,1,3]],"s":[["ST",1,0,2,1],["LT",3,0,3,0],["PA",0,0,3,0],["SQ",0,0,2,0],["MT",2,0,1,1],["ST",1,0,4,1],["LT",0,0,0,1]],"k":16,"p":12},{"n":"神秘圖形","q":[[0,0,0],[0,0,1],[0,0,2],[0,0,3],[0,1,0],[0,1,1],[0,1,2],[0,1,3],[1,0,0],[1,0,1],[1,0,2],[1,0,3],[1,1,0],[1,1,1],[1,1,2],[1,1,3],[1,2,0],[1,2,1],[1,2,2],[1,2,3],[2,0,0],[2,0,3],[2,1,2],[2,1,3],[2,2,0],[2,2,1],[3,2,0],[3,2,1],[3,2,2],[3,2,3],[3,3,0],[3,3,1]],"s":[["PA",0,0,1,1],["LT",1,0,2,2],["ST",2,0,1,0],["MT",2,0,0,1],["ST",0,0,2,0],["LT",0,0,0,0],["SQ",0,0,1,2]],"k":16,"p":12},{"n":"神秘圖形","q":[[0,1,1],[0,1,2],[1,0,1],[1,0,2],[1,1,0],[1,1,1],[1,1,2],[1,1,3],[1,2,0],[1,2,1],[1,3,0],[1,3,1],[1,3,2],[1,3,3],[1,4,0],[1,4,3],[2,0,2],[2,0,3],[2,1,0],[2,1,1],[2,1,2],[2,1,3],[2,2,0],[2,2,1],[2,2,2],[2,2,3],[2,3,0],[2,3,3],[3,1,2],[3,1,3],[3,2,0],[3,2,3]],"s":[["SQ",0,0,2,1],["MT",0,0,1,2],["PA",0,1,2,2],["ST",3,0,2,0],["ST",3,0,3,1],["LT",0,0,1,3],["LT",2,0,0,0]],"k":15,"p":4},{"n":"神秘圖形","q":[[0,0,0],[0,0,1],[0,0,2],[0,0,3],[0,1,0],[0,1,1],[0,1,2],[0,1,3],[0,2,0],[0,2,1],[0,2,2],[0,2,3],[1,0,0],[1,0,1],[1,0,2],[1,0,3],[1,1,0],[1,1,1],[1,1,2],[1,1,3],[1,2,1],[1,2,2],[1,3,0],[1,3,3],[2,1,0],[2,1,1],[2,1,2],[2,1,3],[2,2,0],[2,2,3],[3,1,0],[3,1,3]],"s":[["ST",0,0,0,1],["ST",3,0,0,0],["LT",2,0,0,0],["SQ",0,0,0,2],["MT",0,0,0,0],["LT",0,0,2,1],["PA",1,0,1,2]],"k":15,"p":12},{"n":"神秘圖形","q":[[0,1,1],[0,1,2],[0,2,0],[0,2,1],[1,0,1],[1,0,2],[1,1,0],[1,1,1],[1,1,2],[1,1,3],[1,2,0],[1,2,1],[1,2,2],[1,2,3],[1,3,0],[1,3,1],[2,0,1],[2,0,2],[2,1,0],[2,1,1],[2,1,2],[2,1,3],[2,2,0],[2,2,1],[3,0,0],[3,0,1],[3,0,2],[3,0,3],[3,1,0],[3,1,1],[3,1,2],[3,1,3]],"s":[["LT",2,0,0,0],["PA",1,1,2,1],["MT",1,0,2,0],["ST",0,0,3,1],["SQ",0,0,3,0],["ST",2,0,3,1],["LT",1,0,0,2]],"k":14,"p":8},{"n":"神秘圖形","q":[[0,0,1],[0,0,2],[0,1,0],[0,1,1],[0,1,2],[0,1,3],[0,2,0],[0,2,1],[0,3,1],[0,3,2],[1,0,0],[1,0,3],[1,1,0],[1,1,1],[1,1,2],[1,1,3],[1,2,0],[1,2,1],[1,2,2],[1,2,3],[1,3,0],[1,3,1],[1,3,2],[1,3,3],[1,4,0],[1,4,1],[1,4,2],[1,4,3],[1,5,0],[1,5,3],[2,4,0],[2,4,3]],"s":[["SQ",0,0,0,1],["ST",0,0,1,1],["ST",2,0,1,1],["LT",1,0,0,2],["MT",2,0,0,3],["LT",0,0,1,4],["PA",0,1,0,0]],"k":14,"p":10},{"n":"神秘圖形","q":[[0,1,1],[0,1,2],[1,0,1],[1,0,2],[1,1,0],[1,1,1],[1,1,2],[1,1,3],[1,2,0],[1,2,1],[2,0,2],[2,0,3],[2,1,0],[2,1,1],[2,1,2],[2,1,3],[2,2,0],[2,2,3],[3,1,2],[3,1,3],[3,2,0],[3,2,1],[3,2,2],[3,2,3],[3,3,0],[3,3,3],[4,1,0],[4,1,1],[4,1,2],[4,1,3],[4,2,0],[4,2,3]],"s":[["LT",3,0,2,0],["MT",0,0,1,2],["ST",2,0,1,1],["ST",2,0,1,0],["LT",0,0,3,2],["SQ",0,0,4,1],["PA",0,1,0,1]],"k":13,"p":6},{"n":"神秘圖形","q":[[0,3,1],[0,3,2],[0,4,0],[0,4,1],[0,4,2],[0,4,3],[0,5,0],[0,5,3],[1,1,1],[1,1,2],[1,2,0],[1,2,1],[1,3,0],[1,3,1],[1,3,2],[1,3,3],[1,4,0],[1,4,3],[2,0,1],[2,0,2],[2,1,0],[2,1,1],[2,1,2],[2,1,3],[2,2,0],[2,2,1],[2,2,2],[2,2,3],[2,3,0],[2,3,1],[2,3,2],[2,3,3]],"s":[["LT",1,0,1,2],["MT",2,0,1,3],["ST",0,0,1,4],["LT",2,0,1,0],["SQ",0,0,0,4],["ST",0,0,0,5],["PA",0,1,0,3]],"k":13,"p":8},{"n":"神秘圖形","q":[[0,0,1],[0,0,2],[0,1,0],[0,1,1],[0,1,2],[0,1,3],[0,2,0],[0,2,1],[1,0,2],[1,0,3],[1,1,0],[1,1,1],[1,1,2],[1,1,3],[1,2,0],[1,2,1],[1,2,2],[1,2,3],[1,3,0],[1,3,1],[1,3,2],[1,3,3],[2,1,0],[2,1,3],[2,2,0],[2,2,1],[2,2,2],[2,2,3],[2,3,0],[2,3,1],[2,3,2],[2,3,3]],"s":[["ST",1,0,0,1],["MT",2,0,0,0],["PA",1,1,0,1],["SQ",0,0,1,1],["LT",0,0,1,2],["ST",0,0,2,1],["LT",2,0,1,2]],"k":13,"p":8},{"n":"神秘圖形","q":[[0,3,1],[0,3,2],[1,1,0],[1,1,1],[1,1,2],[1,1,3],[1,2,0],[1,2,1],[1,2,2],[1,2,3],[1,3,0],[1,3,1],[1,3,2],[1,3,3],[1,4,0],[1,4,1],[2,0,0],[2,0,1],[2,0,2],[2,0,3],[2,1,0],[2,1,3],[2,2,2],[2,2,3],[2,3,0],[2,3,1],[2,3,2],[2,3,3],[2,4,0],[2,4,3],[3,3,2],[3,3,3]],"s":[["MT",0,0,1,4],["ST",3,0,2,3],["LT",2,0,0,2],["LT",0,0,1,1],["PA",0,0,2,3],["ST",3,0,2,2],["SQ",0,0,2,0]],"k":13,"p":8},{"n":"神秘圖形","q":[[0,0,1],[0,0,2],[0,1,0],[0,1,3],[1,0,0],[1,0,1],[1,0,2],[1,0,3],[1,1,0],[1,1,1],[1,1,2],[1,1,3],[1,2,0],[1,2,1],[2,0,0],[2,0,1],[2,0,2],[2,0,3],[2,1,0],[2,1,1],[2,1,2],[2,1,3],[2,2,0],[2,2,1],[2,2,2],[2,2,3],[2,3,0],[2,3,1],[3,2,0],[3,2,1],[3,2,2],[3,2,3]],"s":[["MT",3,0,1,0],["ST",1,0,1,0],["ST",0,0,2,0],["LT",2,0,1,0],["PA",1,0,0,0],["LT",1,0,1,2],["SQ",0,0,3,2]],"k":13,"p":10},{"n":"神秘圖形","q":[[0,1,2],[0,1,3],[0,2,0],[0,2,1],[0,2,2],[0,2,3],[1,0,1],[1,0,2],[1,1,0],[1,1,1],[1,1,2],[1,1,3],[1,2,0],[1,2,1],[1,2,2],[1,2,3],[2,0,2],[2,0,3],[2,1,0],[2,1,3],[2,2,0],[2,2,1],[2,2,2],[2,2,3],[3,2,0],[3,2,1],[3,2,2],[3,2,3],[3,3,0],[3,3,3],[4,2,0],[4,2,3]],"s":[["MT",3,0,2,0],["ST",1,0,1,1],["ST",2,0,1,0],["PA",1,1,1,1],["SQ",0,0,2,2],["LT",0,0,3,2],["LT",3,0,0,1]],"k":13,"p":10},{"n":"神秘圖形","q":[[0,4,0],[0,4,1],[1,2,1],[1,2,2],[1,3,0],[1,3,1],[1,3,2],[1,3,3],[1,4,0],[1,4,1],[1,4,2],[1,4,3],[1,5,0],[1,5,1],[2,1,0],[2,1,1],[2,1,2],[2,1,3],[2,2,0],[2,2,3],[3,0,2],[3,0,3],[3,1,0],[3,1,1],[3,1,2],[3,1,3],[4,0,1],[4,0,2],[4,1,0],[4,1,1],[4,1,2],[4,1,3]],"s":[["SQ",0,0,2,1],["MT",3,0,3,0],["PA",0,1,1,2],["LT",2,0,3,0],["ST",1,0,1,3],["ST",3,0,1,3],["LT",1,0,0,4]],"k":13,"p":12},{"n":"神秘圖形","q":[[0,0,0],[0,0,1],[0,0,2],[0,0,3],[0,1,0],[0,1,1],[0,1,2],[0,1,3],[0,2,0],[0,2,3],[1,1,0],[1,1,1],[1,1,2],[1,1,3],[1,2,0],[1,2,1],[2,1,0],[2,1,3],[2,2,0],[2,2,1],[2,2,2],[2,2,3],[2,3,0],[2,3,1],[3,3,2],[3,3,3],[3,4,0],[3,4,1],[3,4,2],[3,4,3],[4,4,2],[4,4,3]],"s":[["ST",0,0,0,1],["SQ",0,0,0,0],["PA",1,0,0,1],["ST",3,0,1,1],["LT",1,0,1,2],["LT",3,0,3,3],["MT",0,0,1,1]],"k":13,"p":12},{"n":"神秘圖形","q":[[0,0,0],[0,0,1],[0,0,2],[0,0,3],[0,1,0],[0,1,1],[0,1,2],[0,1,3],[1,0,0],[1,0,1],[1,0,2],[1,0,3],[1,1,0],[1,1,1],[1,1,2],[1,1,3],[1,2,0],[1,2,1],[1,2,2],[1,2,3],[1,3,0],[1,3,1],[1,3,2],[1,3,3],[2,0,0],[2,0,3],[2,2,1],[2,2,2],[2,3,0],[2,3,1],[2,3,2],[2,3,3]],"s":[["PA",0,0,0,0],["LT",3,0,0,0],["SQ",0,0,1,2],["ST",1,0,1,1],["ST",0,0,1,3],["LT",2,0,1,2],["MT",0,0,1,0]],"k":13,"p":14},{"n":"神秘圖形","q":[[0,0,0],[0,0,1],[1,0,0],[1,0,1],[1,0,2],[1,0,3],[1,1,0],[1,1,1],[2,0,0],[2,0,1],[2,0,2],[2,0,3],[2,1,0],[2,1,3],[3,0,0],[3,0,1],[3,0,2],[3,0,3],[3,1,0],[3,1,1],[4,0,0],[4,0,1],[4,0,2],[4,0,3],[4,1,0],[4,1,1],[4,1,2],[4,1,3],[5,0,2],[5,0,3],[5,1,0],[5,1,3]],"s":[["LT",1,0,2,0],["SQ",0,0,4,1],["ST",3,0,4,0],["MT",3,0,2,0],["PA",0,0,4,0],["LT",1,0,0,0],["ST",0,0,5,1]],"k":12,"p":6},{"n":"神秘圖形","q":[[0,1,1],[0,1,2],[0,2,0],[0,2,1],[0,2,2],[0,2,3],[0,3,0],[0,3,3],[1,0,1],[1,0,2],[1,1,0],[1,1,1],[1,1,2],[1,1,3],[1,2,0],[1,2,1],[1,2,2],[1,2,3],[2,0,2],[2,0,3],[2,1,0],[2,1,1],[2,1,2],[2,1,3],[2,2,0],[2,2,3],[3,0,1],[3,0,2],[3,1,0],[3,1,1],[3,1,2],[3,1,3]],"s":[["LT",2,0,0,0],["ST",0,0,1,2],["LT",3,0,2,0],["SQ",0,0,0,2],["ST",0,0,0,3],["PA",0,1,1,2],["MT",1,0,3,0]],"k":12,"p":6},{"n":"神秘圖形","q":[[0,0,0],[0,0,1],[1,0,0],[1,0,1],[1,0,2],[1,0,3],[1,1,0],[1,1,1],[2,1,0],[2,1,1],[2,1,2],[2,1,3],[2,2,0],[2,2,1],[2,2,2],[2,2,3],[2,3,0],[2,3,3],[3,2,2],[3,2,3],[3,3,0],[3,3,1],[3,3,2],[3,3,3],[4,3,0],[4,3,1],[4,3,2],[4,3,3],[4,4,0],[4,4,3],[5,3,0],[5,3,3]],"s":[["PA",1,0,2,2],["ST",3,0,3,2],["SQ",0,0,3,3],["MT",3,0,2,1],["LT",0,0,4,3],["LT",1,0,0,0],["ST",1,0,2,1]],"k":12,"p":12},{"n":"神秘圖形","q":[[0,0,2],[0,0,3],[0,1,0],[0,1,1],[0,1,2],[0,1,3],[1,1,0],[1,1,1],[1,1,2],[1,1,3],[1,2,0],[1,2,1],[1,2,2],[1,2,3],[1,3,0],[1,3,3],[2,0,1],[2,0,2],[2,1,0],[2,1,1],[2,1,2],[2,1,3],[2,2,0],[2,2,1],[2,2,2],[2,2,3],[2,3,0],[2,3,1],[2,3,2],[2,3,3],[3,3,2],[3,3,3]],"s":[["LT",1,0,1,1],["PA",1,1,1,1],["SQ",0,0,0,1],["ST",3,0,0,0],["MT",3,0,1,2],["ST",2,0,2,0],["LT",3,0,2,2]],"k":12,"p":12}],"rnd":[{"n":"神秘圖形","q":[[0,0,1],[0,0,2],[0,1,0],[0,1,1],[0,2,1],[0,2,2],[0,3,0],[0,3,1],[0,3,2],[0,3,3],[0,4,0],[0,4,3],[1,0,1],[1,0,2],[1,1,0],[1,1,1],[1,1,2],[1,1,3],[1,2,0],[1,2,1],[1,2,2],[1,2,3],[1,3,0],[1,3,3],[2,0,2],[2,0,3],[2,1,0],[2,1,1],[2,1,2],[2,1,3],[2,2,2],[2,2,3]],"s":[["ST",3,0,2,2],["LT",2,0,0,1],["LT",0,0,0,3],["PA",1,0,1,0],["MT",1,0,0,0],["ST",3,0,2,0],["SQ",0,0,2,1]],"k":1,"p":6},{"n":"神秘圖形","q":[[0,0,1],[0,0,2],[0,1,0],[0,1,1],[1,0,2],[1,0,3],[1,1,0],[1,1,1],[1,1,2],[1,1,3],[1,2,0],[1,2,1],[2,0,2],[2,0,3],[2,1,0],[2,1,1],[2,1,2],[2,1,3],[2,2,0],[2,2,1],[2,2,2],[2,2,3],[2,3,0],[2,3,3],[3,1,0],[3,1,1],[3,1,2],[3,1,3],[3,2,2],[3,2,3],[3,3,0],[3,3,3]],"s":[["LT",3,0,2,1],["LT",1,0,0,1],["MT",2,0,0,0],["PA",1,1,2,0],["ST",0,0,3,3],["SQ",0,0,3,1],["ST",0,0,2,3]],"k":1,"p":6},{"n":"神秘圖形","q":[[0,0,1],[0,0,2],[1,0,2],[1,0,3],[1,1,0],[1,1,1],[2,1,2],[2,1,3],[2,2,0],[2,2,1],[2,2,2],[2,2,3],[2,3,0],[2,3,1],[2,3,2],[2,3,3],[2,4,0],[2,4,1],[2,5,1],[2,5,2],[3,2,2],[3,2,3],[3,4,2],[3,4,3],[3,5,0],[3,5,1],[3,5,2],[3,5,3],[3,6,0],[3,6,3],[4,5,0],[4,5,3]],"s":[["LT",0,0,3,5],["PA",0,0,2,4],["SQ",0,0,2,3],["LT",3,0,2,1],["ST",1,0,1,1],["ST",2,0,2,5],["MT",2,0,0,0]],"k":1,"p":8},{"n":"神秘圖形","q":[[0,1,0],[0,1,1],[0,2,1],[0,2,2],[0,3,0],[0,3,1],[0,3,2],[0,3,3],[0,4,0],[0,4,3],[1,0,1],[1,0,2],[1,1,0],[1,1,1],[1,1,2],[1,1,3],[1,2,0],[1,2,3],[1,3,0],[1,3,3],[2,0,2],[2,0,3],[2,1,0],[2,1,1],[2,1,2],[2,1,3],[3,1,0],[3,1,1],[3,1,2],[3,1,3],[3,2,0],[3,2,1]],"s":[["SQ",0,0,1,1],["ST",1,0,0,1],["PA",0,1,0,2],["MT",2,0,1,0],["ST",3,0,2,1],["LT",1,0,2,1],["LT",0,0,0,3]],"k":1,"p":8},{"n":"神秘圖形","q":[[0,4,0],[0,4,1],[1,3,1],[1,3,2],[1,4,0],[1,4,1],[1,4,2],[1,4,3],[2,0,1],[2,0,2],[2,1,1],[2,1,2],[2,2,0],[2,2,1],[2,2,2],[2,2,3],[2,3,0],[2,3,3],[2,4,2],[2,4,3],[2,5,0],[2,5,1],[2,5,2],[2,5,3],[3,0,2],[3,0,3],[3,1,0],[3,1,3],[3,2,0],[3,2,3],[3,5,2],[3,5,3]],"s":[["SQ",0,0,1,4],["LT",3,0,2,4],["ST",2,0,1,3],["LT",0,0,2,2],["PA",0,1,2,1],["MT",2,0,2,0],["ST",1,0,0,4]],"k":1,"p":8},{"n":"神秘圖形","q":[[0,1,2],[0,1,3],[0,2,0],[0,2,1],[0,2,2],[0,2,3],[1,1,1],[1,1,2],[1,2,0],[1,2,1],[1,2,2],[1,2,3],[2,0,1],[2,0,2],[2,1,0],[2,1,1],[2,1,2],[2,1,3],[2,2,0],[2,2,1],[3,0,2],[3,0,3],[3,1,0],[3,1,3],[3,2,2],[3,2,3],[3,3,0],[3,3,1],[3,3,2],[3,3,3],[3,4,0],[3,4,1]],"s":[["MT",3,0,3,0],["LT",2,0,1,0],["ST",1,0,1,2],["PA",0,0,2,2],["SQ",0,0,3,3],["LT",3,0,0,1],["ST",1,0,3,4]],"k":1,"p":8},{"n":"神秘圖形","q":[[0,1,1],[0,1,2],[0,2,0],[0,2,1],[0,2,2],[0,2,3],[1,1,1],[1,1,2],[1,2,0],[1,2,1],[1,2,2],[1,2,3],[1,3,0],[1,3,1],[2,0,2],[2,0,3],[2,1,0],[2,1,1],[2,1,2],[2,1,3],[2,2,0],[2,2,1],[2,2,2],[2,2,3],[2,3,0],[2,3,1],[3,1,2],[3,1,3],[3,2,0],[3,2,1],[3,3,0],[3,3,3]],"s":[["LT",2,0,0,1],["LT",3,0,2,0],["SQ",0,0,2,2],["ST",1,0,1,3],["ST",1,0,3,2],["MT",0,0,2,3],["PA",1,0,0,1]],"k":1,"p":8},{"n":"神秘圖形","q":[[0,0,0],[0,0,1],[1,0,0],[1,0,1],[1,0,2],[1,0,3],[1,1,0],[1,1,1],[1,2,0],[1,2,1],[2,0,0],[2,0,1],[2,0,2],[2,0,3],[2,1,0],[2,1,1],[2,1,2],[2,1,3],[2,2,0],[2,2,3],[3,1,2],[3,1,3],[3,2,0],[3,2,1],[4,1,1],[4,1,2],[4,2,0],[4,2,1],[4,2,2],[4,2,3],[5,1,0],[5,1,3]],"s":[["LT",3,0,2,0],["ST",1,0,3,2],["ST",1,0,2,0],["MT",0,0,1,2],["SQ",0,0,4,2],["PA",0,1,4,1],["LT",1,0,0,0]],"k":1,"p":8},{"n":"神秘圖形","q":[[0,0,0],[0,0,1],[1,0,0],[1,0,1],[1,0,2],[1,0,3],[1,1,0],[1,1,1],[2,0,2],[2,0,3],[2,1,0],[2,1,1],[2,1,2],[2,1,3],[3,1,0],[3,1,1],[3,1,2],[3,1,3],[4,0,1],[4,0,2],[4,1,0],[4,1,3],[5,0,0],[5,0,1],[5,0,2],[5,0,3],[5,1,0],[5,1,1],[6,0,0],[6,0,3],[6,1,0],[6,1,3]],"s":[["SQ",0,0,5,0],["MT",0,0,5,1],["ST",0,0,6,0],["PA",1,0,4,0],["ST",1,0,3,1],["LT",3,0,2,0],["LT",1,0,0,0]],"k":1,"p":8},{"n":"神秘圖形","q":[[0,0,0],[0,0,1],[1,0,2],[1,0,3],[1,1,0],[1,1,1],[1,1,2],[1,1,3],[1,2,0],[1,2,1],[2,0,2],[2,0,3],[2,1,0],[2,1,1],[2,1,2],[2,1,3],[2,2,0],[2,2,3],[3,1,0],[3,1,1],[3,1,2],[3,1,3],[4,0,2],[4,0,3],[4,1,0],[4,1,1],[4,1,2],[4,1,3],[4,2,0],[4,2,1],[5,1,0],[5,1,3]],"s":[["LT",1,0,3,1],["LT",3,0,2,0],["ST",3,0,4,0],["SQ",0,0,1,1],["MT",0,0,1,2],["ST",0,0,5,1],["PA",0,0,0,0]],"k":1,"p":8},{"n":"神秘圖形","q":[[0,0,0],[0,0,1],[1,0,2],[1,0,3],[1,1,0],[1,1,1],[2,1,0],[2,1,1],[2,1,2],[2,1,3],[2,2,0],[2,2,1],[3,1,2],[3,1,3],[3,2,0],[3,2,1],[3,2,2],[3,2,3],[4,2,2],[4,2,3],[4,3,0],[4,3,1],[4,3,2],[4,3,3],[4,4,0],[4,4,1],[4,4,2],[4,4,3],[5,3,1],[5,3,2],[5,4,0],[5,4,3]],"s":[["MT",0,0,4,4],["ST",2,0,5,3],["ST",3,0,4,4],["SQ",0,0,4,3],["LT",3,0,3,1],["LT",1,0,1,1],["PA",0,0,0,0]],"k":1,"p":8},{"n":"神秘圖形","q":[[0,0,2],[0,0,3],[0,1,0],[0,1,1],[0,1,2],[0,1,3],[0,2,0],[0,2,1],[0,2,2],[0,2,3],[0,3,1],[0,3,2],[0,4,0],[0,4,1],[1,1,2],[1,1,3],[1,2,0],[1,2,1],[1,2,2],[1,2,3],[1,3,0],[1,3,1],[1,3,2],[1,3,3],[2,2,1],[2,2,2],[2,3,0],[2,3,3],[3,1,2],[3,1,3],[3,2,0],[3,2,3]],"s":[["SQ",0,0,0,2],["LT",3,0,0,0],["ST",0,0,1,2],["LT",2,0,0,2],["PA",1,0,2,2],["ST",1,0,0,4],["MT",3,0,3,1]],"k":1,"p":8},{"n":"神秘圖形","q":[[0,1,1],[0,1,2],[0,2,0],[0,2,1],[1,1,2],[1,1,3],[1,2,0],[1,2,1],[1,2,2],[1,2,3],[1,3,0],[1,3,1],[2,0,0],[2,0,1],[2,0,2],[2,0,3],[2,1,1],[2,1,2],[2,2,0],[2,2,3],[3,0,2],[3,0,3],[3,1,0],[3,1,1],[3,1,2],[3,1,3],[4,1,0],[4,1,1],[4,1,2],[4,1,3],[4,2,0],[4,2,3]],"s":[["MT",2,0,0,1],["LT",1,0,0,2],["PA",1,0,2,1],["LT",3,0,3,0],["SQ",0,0,2,0],["ST",0,0,4,2],["ST",1,0,4,1]],"k":1,"p":8},{"n":"神秘圖形","q":[[0,3,1],[0,3,2],[0,4,0],[0,4,3],[1,2,1],[1,2,2],[1,3,0],[1,3,1],[1,3,2],[1,3,3],[2,2,0],[2,2,1],[2,2,2],[2,2,3],[2,3,0],[2,3,3],[3,1,1],[3,1,2],[3,2,0],[3,2,1],[3,2,2],[3,2,3],[3,3,0],[3,3,3],[4,0,0],[4,0,1],[4,0,2],[4,0,3],[4,1,0],[4,1,3],[4,2,2],[4,2,3]],"s":[["LT",0,0,2,2],["LT",2,0,0,2],["ST",0,0,0,4],["MT",2,0,3,2],["PA",0,1,3,1],["ST",0,0,3,3],["SQ",0,0,4,0]],"k":1,"p":8},{"n":"神秘圖形","q":[[0,0,0],[0,0,1],[0,0,2],[0,0,3],[1,0,2],[1,0,3],[1,1,0],[1,1,1],[2,1,0],[2,1,1],[2,1,2],[2,1,3],[2,2,0],[2,2,1],[2,3,1],[2,3,2],[3,2,2],[3,2,3],[3,3,0],[3,3,1],[3,3,2],[3,3,3],[3,4,0],[3,4,1],[3,4,2],[3,4,3],[3,5,0],[3,5,1],[4,3,2],[4,3,3],[4,4,0],[4,4,3]],"s":[["MT",0,0,3,4],["PA",1,1,3,4],["LT",3,0,3,2],["LT",1,0,1,1],["ST",2,0,2,3],["ST",3,0,1,0],["SQ",0,0,0,0]],"k":1,"p":8},{"n":"神秘圖形","q":[[0,1,1],[0,1,2],[0,2,0],[0,2,1],[0,2,2],[0,2,3],[0,3,0],[0,3,3],[1,0,0],[1,0,1],[1,0,2],[1,0,3],[1,1,0],[1,1,1],[1,1,2],[1,1,3],[1,2,0],[1,2,1],[1,2,2],[1,2,3],[2,0,0],[2,0,1],[2,0,2],[2,0,3],[2,1,0],[2,1,1],[2,2,2],[2,2,3],[3,0,2],[3,0,3],[3,1,0],[3,1,3]],"s":[["LT",3,0,1,1],["SQ",0,0,0,2],["PA",1,1,1,0],["LT",1,0,1,0],["ST",2,0,0,1],["ST",0,0,0,3],["MT",3,0,3,0]],"k":1,"p":8},{"n":"神秘圖形","q":[[0,2,1],[0,2,2],[1,1,1],[1,1,2],[1,2,0],[1,2,1],[1,2,2],[1,2,3],[2,1,2],[2,1,3],[2,2,0],[2,2,1],[2,2,2],[2,2,3],[3,0,1],[3,0,2],[3,1,1],[3,1,2],[3,2,0],[3,2,3],[4,0,0],[4,0,1],[4,0,2],[4,0,3],[4,1,0],[4,1,1],[4,1,2],[4,1,3],[5,1,2],[5,1,3],[5,2,0],[5,2,3]],"s":[["LT",2,0,3,0],["ST",0,0,3,2],["SQ",0,0,2,2],["PA",0,1,3,0],["ST",3,0,2,1],["MT",3,0,5,1],["LT",2,0,0,1]],"k":1,"p":8},{"n":"神秘圖形","q":[[0,0,0],[0,0,1],[1,0,0],[1,0,1],[1,0,2],[1,0,3],[1,1,0],[1,1,1],[1,2,1],[1,2,2],[1,3,0],[1,3,1],[2,1,2],[2,1,3],[2,2,0],[2,2,1],[2,2,2],[2,2,3],[2,3,1],[2,3,2],[3,2,2],[3,2,3],[3,3,0],[3,3,1],[3,3,2],[3,3,3],[3,4,0],[3,4,1],[4,4,2],[4,4,3],[4,5,0],[4,5,3]],"s":[["SQ",0,0,3,3],["ST",2,0,2,3],["PA",0,0,3,4],["ST",0,0,4,5],["LT",3,0,2,1],["MT",1,0,1,2],["LT",1,0,0,0]],"k":1,"p":8},{"n":"神秘圖形","q":[[0,1,0],[0,1,1],[0,1,2],[0,1,3],[0,2,1],[0,2,2],[0,3,0],[0,3,1],[1,0,1],[1,0,2],[1,1,0],[1,1,1],[1,1,2],[1,1,3],[1,2,0],[1,2,1],[1,2,2],[1,2,3],[1,3,0],[1,3,1],[1,3,2],[1,3,3],[1,4,0],[1,4,3],[2,0,0],[2,0,3],[2,1,2],[2,1,3],[2,2,0],[2,2,1],[2,3,0],[2,3,3]],"s":[["LT",2,0,0,0],["ST",0,0,2,0],["PA",1,1,2,1],["ST",0,0,0,1],["SQ",0,0,1,2],["LT",0,0,1,3],["MT",1,0,0,2]],"k":1,"p":8},{"n":"神秘圖形","q":[[0,1,0],[0,1,1],[0,1,2],[0,1,3],[1,1,0],[1,1,1],[1,1,2],[1,1,3],[1,2,0],[1,2,1],[2,1,0],[2,1,1],[2,1,2],[2,1,3],[2,2,0],[2,2,1],[2,2,2],[2,2,3],[3,0,1],[3,0,2],[3,1,0],[3,1,3],[3,2,0],[3,2,3],[4,0,2],[4,0,3],[4,1,0],[4,1,1],[5,1,0],[5,1,1],[5,1,2],[5,1,3]],"s":[["MT",2,0,3,0],["ST",1,0,4,1],["LT",0,0,2,1],["PA",0,1,2,2],["LT",1,0,0,1],["ST",3,0,0,1],["SQ",0,0,5,1]],"k":1,"p":10},{"n":"神秘圖形","q":[[0,0,0],[0,0,1],[0,0,2],[0,0,3],[0,1,0],[0,1,1],[1,0,0],[1,0,1],[1,0,2],[1,0,3],[1,1,0],[1,1,1],[1,1,2],[1,1,3],[1,2,1],[1,2,2],[1,3,0],[1,3,1],[2,0,0],[2,0,1],[2,0,2],[2,0,3],[2,1,2],[2,1,3],[2,2,0],[2,2,3],[3,0,0],[3,0,1],[3,0,2],[3,0,3],[3,1,0],[3,1,1]],"s":[["LT",3,0,1,0],["ST",0,0,2,2],["ST",1,0,0,1],["PA",0,0,1,0],["SQ",0,0,0,0],["MT",1,0,1,2],["LT",1,0,2,0]],"k":1,"p":10},{"n":"神秘圖形","q":[[0,0,0],[0,0,1],[0,0,2],[0,0,3],[0,1,0],[0,1,1],[0,1,2],[0,1,3],[0,2,0],[0,2,1],[0,2,2],[0,2,3],[1,0,2],[1,0,3],[1,2,2],[1,2,3],[1,3,0],[1,3,1],[2,2,1],[2,2,2],[2,3,0],[2,3,1],[2,3,2],[2,3,3],[2,4,0],[2,4,1],[3,2,2],[3,2,3],[3,3,1],[3,3,2],[3,4,0],[3,4,3]],"s":[["ST",1,0,0,1],["SQ",0,0,0,0],["LT",3,0,0,1],["LT",1,0,1,3],["PA",1,0,3,3],["MT",2,0,2,2],["ST",3,0,1,0]],"k":1,"p":10},{"n":"神秘圖形","q":[[0,1,0],[0,1,1],[1,0,1],[1,0,2],[1,1,0],[1,1,3],[1,2,0],[1,2,1],[1,3,0],[1,3,1],[1,3,2],[1,3,3],[1,4,0],[1,4,3],[2,0,0],[2,0,1],[2,0,2],[2,0,3],[2,1,0],[2,1,1],[2,1,2],[2,1,3],[2,2,0],[2,2,1],[2,2,2],[2,2,3],[2,3,0],[2,3,3],[3,1,0],[3,1,3],[3,2,0],[3,2,3]],"s":[["LT",0,0,2,1],["PA",0,1,2,2],["SQ",0,0,2,0],["ST",2,0,1,0],["MT",0,0,0,1],["ST",1,0,1,2],["LT",0,0,1,3]],"k":1,"p":10},{"n":"神秘圖形","q":[[0,0,1],[0,0,2],[0,1,0],[0,1,1],[0,1,2],[0,1,3],[0,2,0],[0,2,1],[1,1,0],[1,1,1],[1,1,2],[1,1,3],[1,2,0],[1,2,1],[1,2,2],[1,2,3],[1,3,0],[1,3,1],[2,3,0],[2,3,1],[2,3,2],[2,3,3],[3,1,2],[3,1,3],[3,2,0],[3,2,1],[3,2,2],[3,2,3],[3,3,0],[3,3,3],[4,2,0],[4,2,3]],"s":[["MT",2,0,0,1],["LT",1,0,0,2],["SQ",0,0,2,3],["ST",1,0,1,1],["PA",1,0,0,0],["LT",0,0,3,2],["ST",3,0,3,1]],"k":1,"p":10},{"n":"神秘圖形","q":[[0,0,2],[0,0,3],[0,1,0],[0,1,1],[0,1,2],[0,1,3],[1,1,2],[1,1,3],[1,2,0],[1,2,1],[2,0,1],[2,0,2],[2,1,0],[2,1,1],[2,1,2],[2,1,3],[2,2,0],[2,2,1],[2,2,2],[2,2,3],[2,3,1],[2,3,2],[3,1,2],[3,1,3],[3,2,2],[3,2,3],[3,3,0],[3,3,1],[3,3,2],[3,3,3],[4,3,2],[4,3,3]],"s":[["SQ",0,0,2,2],["ST",1,0,1,2],["LT",3,0,3,2],["MT",2,0,2,1],["ST",2,0,2,3],["LT",3,0,0,0],["PA",1,0,2,0]],"k":1,"p":10},{"n":"神秘圖形","q":[[0,1,0],[0,1,1],[0,1,2],[0,1,3],[0,2,0],[0,2,1],[0,2,2],[0,2,3],[0,3,0],[0,3,1],[0,4,0],[0,4,1],[1,0,2],[1,0,3],[1,1,0],[1,1,3],[1,2,0],[1,2,1],[1,2,2],[1,2,3],[1,3,2],[1,3,3],[1,4,0],[1,4,1],[1,4,2],[1,4,3],[1,5,0],[1,5,1],[2,4,1],[2,4,2],[2,5,0],[2,5,3]],"s":[["ST",3,0,1,3],["LT",1,0,0,4],["MT",1,0,0,2],["PA",1,0,2,4],["SQ",0,0,1,2],["LT",0,0,0,1],["ST",3,0,1,0]],"k":1,"p":10},{"n":"神秘圖形","q":[[0,1,1],[0,1,2],[1,0,1],[1,0,2],[1,1,0],[1,1,1],[1,1,2],[1,1,3],[2,1,2],[2,1,3],[2,2,0],[2,2,1],[2,3,0],[2,3,1],[3,2,2],[3,2,3],[3,3,0],[3,3,1],[3,3,2],[3,3,3],[3,4,0],[3,4,1],[3,4,2],[3,4,3],[4,2,2],[4,2,3],[4,3,0],[4,3,1],[4,3,2],[4,3,3],[5,3,0],[5,3,3]],"s":[["MT",0,0,4,3],["LT",3,0,3,2],["ST",1,0,2,3],["PA",1,1,2,1],["SQ",0,0,3,4],["ST",3,0,4,2],["LT",2,0,0,0]],"k":1,"p":10},{"n":"神秘圖形","q":[[0,2,1],[0,2,2],[1,0,0],[1,0,1],[1,0,2],[1,0,3],[1,1,0],[1,1,1],[1,2,0],[1,2,1],[1,2,2],[1,2,3],[1,3,0],[1,3,1],[2,1,0],[2,1,1],[2,1,2],[2,1,3],[2,2,0],[2,2,1],[2,2,2],[2,2,3],[2,3,0],[2,3,1],[2,3,2],[2,3,3],[3,1,2],[3,1,3],[3,2,2],[3,2,3],[3,3,2],[3,3,3]],"s":[["LT",3,0,2,2],["MT",1,0,1,2],["PA",0,1,0,2],["LT",1,0,1,1],["ST",3,0,3,2],["ST",3,0,3,1],["SQ",0,0,1,0]],"k":1,"p":10},{"n":"神秘圖形","q":[[0,3,1],[0,3,2],[0,4,0],[0,4,1],[0,4,2],[0,4,3],[1,1,2],[1,1,3],[1,2,0],[1,2,1],[1,2,2],[1,2,3],[1,3,0],[1,3,1],[1,3,2],[1,3,3],[1,4,2],[1,4,3],[2,2,1],[2,2,2],[2,3,0],[2,3,3],[3,1,0],[3,1,1],[3,1,2],[3,1,3],[3,2,0],[3,2,3],[4,0,2],[4,0,3],[4,1,0],[4,1,3]],"s":[["LT",2,0,0,2],["PA",1,0,2,2],["SQ",0,0,0,4],["LT",0,0,3,1],["ST",3,0,1,4],["ST",3,0,4,0],["MT",3,0,1,1]],"k":1,"p":10},{"n":"神秘圖形","q":[[0,3,1],[0,3,2],[1,1,1],[1,1,2],[1,2,1],[1,2,2],[1,3,0],[1,3,1],[1,3,2],[1,3,3],[2,0,2],[2,0,3],[2,1,0],[2,1,1],[2,1,2],[2,1,3],[2,2,0],[2,2,1],[2,2,2],[2,2,3],[2,3,2],[2,3,3],[2,4,0],[2,4,1],[2,4,2],[2,4,3],[3,2,2],[3,2,3],[3,3,0],[3,3,1],[4,3,0],[4,3,3]],"s":[["LT",2,0,0,2],["LT",3,0,2,1],["ST",2,0,1,1],["MT",0,0,3,3],["ST",3,0,2,3],["PA",1,1,2,0],["SQ",0,0,2,4]],"k":1,"p":10},{"n":"神秘圖形","q":[[0,3,1],[0,3,2],[1,1,0],[1,1,1],[1,1,2],[1,1,3],[1,2,0],[1,2,1],[1,2,2],[1,2,3],[1,3,0],[1,3,1],[1,3,2],[1,3,3],[1,4,0],[1,4,1],[2,0,1],[2,0,2],[2,1,0],[2,1,1],[2,1,2],[2,1,3],[2,2,1],[2,2,2],[2,3,0],[2,3,1],[2,3,2],[2,3,3],[2,4,2],[2,4,3],[3,1,2],[3,1,3]],"s":[["LT",2,0,0,2],["PA",0,0,1,4],["LT",0,0,1,1],["ST",2,0,2,0],["SQ",0,0,2,3],["MT",2,0,2,1],["ST",2,0,2,2]],"k":1,"p":12},{"n":"神秘圖形","q":[[0,2,1],[0,2,2],[1,2,0],[1,2,1],[1,2,2],[1,2,3],[2,2,0],[2,2,1],[2,2,2],[2,2,3],[2,3,0],[2,3,3],[3,1,0],[3,1,1],[3,1,2],[3,1,3],[3,2,0],[3,2,1],[3,2,2],[3,2,3],[3,3,0],[3,3,1],[3,3,2],[3,3,3],[4,0,1],[4,0,2],[4,1,0],[4,1,1],[4,1,2],[4,1,3],[4,2,0],[4,2,3]],"s":[["PA",0,1,3,2],["LT",0,0,2,2],["SQ",0,0,3,3],["LT",2,0,3,0],["ST",0,0,3,1],["ST",1,0,1,2],["MT",2,0,0,2]],"k":1,"p":12},{"n":"神秘圖形","q":[[0,1,0],[0,1,1],[1,1,0],[1,1,1],[1,1,2],[1,1,3],[2,0,1],[2,0,2],[2,1,0],[2,1,1],[2,1,2],[2,1,3],[3,1,2],[3,1,3],[3,2,0],[3,2,1],[3,2,2],[3,2,3],[3,3,0],[3,3,1],[3,3,2],[3,3,3],[3,4,0],[3,4,1],[4,2,1],[4,2,2],[4,3,0],[4,3,1],[4,3,2],[4,3,3],[4,4,2],[4,4,3]],"s":[["ST",3,0,3,1],["SQ",0,0,3,2],["ST",0,0,3,3],["LT",2,0,3,2],["LT",2,0,1,0],["MT",0,0,0,1],["PA",0,0,3,4]],"k":1,"p":12},{"n":"神秘圖形","q":[[0,2,2],[0,2,3],[0,3,0],[0,3,1],[1,0,2],[1,0,3],[1,1,0],[1,1,1],[1,1,2],[1,1,3],[1,2,0],[1,2,1],[1,2,2],[1,2,3],[1,3,0],[1,3,1],[1,3,2],[1,3,3],[2,1,2],[2,1,3],[2,2,0],[2,2,1],[2,3,0],[2,3,1],[2,3,2],[2,3,3],[3,1,0],[3,1,1],[3,1,2],[3,1,3],[3,2,0],[3,2,3]],"s":[["ST",1,0,1,2],["LT",3,0,1,2],["PA",1,1,0,2],["LT",3,0,1,0],["MT",0,0,2,2],["SQ",0,0,3,1],["ST",1,0,2,3]],"k":1,"p":12},{"n":"神秘圖形","q":[[0,2,2],[0,2,3],[0,3,0],[0,3,1],[0,3,2],[0,3,3],[1,3,0],[1,3,1],[1,3,2],[1,3,3],[1,4,0],[1,4,1],[1,4,2],[1,4,3],[2,1,0],[2,1,1],[2,2,1],[2,2,2],[2,3,0],[2,3,3],[3,0,1],[3,0,2],[3,1,0],[3,1,1],[3,1,2],[3,1,3],[3,2,0],[3,2,1],[3,2,2],[3,2,3],[4,1,2],[4,1,3]],"s":[["LT",2,0,2,1],["MT",0,0,1,3],["LT",3,0,0,2],["PA",1,0,3,0],["ST",3,0,4,1],["ST",1,0,2,1],["SQ",0,0,1,4]],"k":1,"p":12},{"n":"神秘圖形","q":[[0,0,1],[0,0,2],[1,0,0],[1,0,1],[1,0,2],[1,0,3],[1,1,0],[1,1,1],[1,1,2],[1,1,3],[2,0,1],[2,0,2],[2,1,0],[2,1,1],[2,1,2],[2,1,3],[2,2,0],[2,2,1],[2,2,2],[2,2,3],[2,3,0],[2,3,1],[2,3,2],[2,3,3],[2,4,0],[2,4,3],[3,0,2],[3,0,3],[3,1,2],[3,1,3],[3,3,0],[3,3,3]],"s":[["PA",0,0,2,1],["LT",3,0,1,0],["MT",2,0,2,0],["SQ",0,0,2,2],["ST",1,0,1,0],["ST",2,0,0,0],["LT",0,0,2,3]],"k":1,"p":12},{"n":"神秘圖形","q":[[0,4,1],[0,4,2],[1,3,0],[1,3,1],[1,3,2],[1,3,3],[1,4,0],[1,4,1],[1,4,2],[1,4,3],[1,5,0],[1,5,1],[1,5,2],[1,5,3],[2,2,1],[2,2,2],[2,3,0],[2,3,3],[2,5,0],[2,5,3],[3,0,2],[3,0,3],[3,1,0],[3,1,1],[3,1,2],[3,1,3],[3,2,0],[3,2,1],[3,2,2],[3,2,3],[4,1,2],[4,1,3]],"s":[["LT",2,0,0,3],["MT",0,0,1,5],["PA",1,0,2,2],["ST",3,0,1,5],["ST",0,0,1,3],["SQ",0,0,3,2],["LT",3,0,3,0]],"k":1,"p":12},{"n":"神秘圖形","q":[[0,1,0],[0,1,1],[0,4,0],[0,4,1],[1,1,0],[1,1,1],[1,1,2],[1,1,3],[1,2,0],[1,2,3],[1,3,1],[1,3,2],[1,4,0],[1,4,3],[2,0,1],[2,0,2],[2,1,0],[2,1,1],[2,1,2],[2,1,3],[2,2,0],[2,2,1],[2,2,2],[2,2,3],[2,3,0],[2,3,1],[2,3,2],[2,3,3],[3,1,0],[3,1,1],[3,1,2],[3,1,3]],"s":[["LT",0,0,1,1],["ST",2,0,2,0],["PA",1,0,2,1],["ST",1,0,0,1],["LT",2,0,1,2],["SQ",0,0,3,1],["MT",0,0,0,4]],"k":1,"p":12},{"n":"神秘圖形","q":[[0,0,0],[0,0,1],[0,0,2],[0,0,3],[0,2,0],[0,2,1],[0,2,2],[0,2,3],[1,0,0],[1,0,1],[1,0,2],[1,0,3],[1,1,0],[1,1,1],[1,1,2],[1,1,3],[1,2,0],[1,2,1],[1,2,2],[1,2,3],[2,0,1],[2,0,2],[2,1,0],[2,1,3],[2,2,0],[2,2,1],[2,2,2],[2,2,3],[3,0,2],[3,0,3],[3,1,0],[3,1,3]],"s":[["LT",3,0,1,1],["SQ",0,0,0,2],["LT",1,0,0,0],["ST",1,0,2,2],["PA",1,0,2,0],["MT",3,0,3,0],["ST",3,0,0,0]],"k":1,"p":14},{"n":"神秘圖形","q":[[0,2,1],[0,2,2],[0,3,0],[0,3,1],[1,2,0],[1,2,1],[1,2,2],[1,2,3],[2,2,0],[2,2,1],[2,2,2],[2,2,3],[2,3,0],[2,3,3],[3,0,2],[3,0,3],[3,1,0],[3,1,1],[3,1,2],[3,1,3],[3,2,0],[3,2,1],[3,2,2],[3,2,3],[4,1,0],[4,1,1],[4,1,2],[4,1,3],[5,1,0],[5,1,1],[5,1,2],[5,1,3]],"s":[["PA",0,0,4,1],["LT",3,0,3,0],["ST",1,0,5,1],["LT",0,0,2,2],["SQ",0,0,1,2],["MT",1,0,0,2],["ST",2,0,3,2]],"k":1,"p":14}]};
+const TGB={LT:[[0,0],[2,0],[0,2]],MT:[[0,0],[2,0],[1,1]],ST:[[0,0],[1,0],[0,1]],SQ:[[0,0],[1,0],[1,1],[0,1]],PA:[[0,0],[1,0],[2,1],[1,1]]};
+const TGK=['LT','LT','MT','ST','ST','SQ','PA'];
+const TGC=[['#ff6b6b','#d94848'],['#4dabf7','#2b84cf'],['#ffd43b','#e0b000'],['#69db7c','#3fb356'],['#b197fc','#8a6fe0'],['#ff922b','#e0700a'],['#f783ac','#d95a88']];
+let TGN=7;const TGS=.55;/* board size (changes per level), tray scale */
+function tgOrient(k,r,f){let p=TGB[k].map(a=>a.slice());if(f){p=p.map(([x,y])=>[-x,y]);}for(let i=0;i<r;i++)p=p.map(([x,y])=>[-y,x]);const mx=Math.min(...p.map(a=>a[0])),my=Math.min(...p.map(a=>a[1]));return p.map(([x,y])=>[x-mx,y-my]);}
+function tgInPoly(P,x,y){let c=false;for(let i=0,j=P.length-1;i<P.length;j=i++){const [x1,y1]=P[i],[x2,y2]=P[j];if((y1>y)!==(y2>y)&&x<x1+(y-y1)*(x2-x1)/(y2-y1))c=!c;}return c;}
+const QC=[[.5,.17],[.83,.5],[.5,.83],[.17,.5]];
+function tgQuarters(P){const out=[];const xs=P.map(a=>a[0]),ys=P.map(a=>a[1]);for(let x=Math.floor(Math.min(...xs));x<Math.max(...xs);x++)for(let y=Math.floor(Math.min(...ys));y<Math.max(...ys);y++)for(let q=0;q<4;q++)if(tgInPoly(P,x+QC[q][0],y+QC[q][1]))out.push([x,y,q]);return out;}
+const TGO={};for(const k in TGB){const seen=new Set();TGO[k]=[];for(const f of (k==='PA'?[0,1]:[0]))for(let r=0;r<4;r++){const P=tgOrient(k,r,f),Q=tgQuarters(P),key=Q.map(a=>a.join(',')).sort().join('|');if(seen.has(key))continue;seen.add(key);TGO[k].push({r,f,P,Q});}}
+const qk=(x,y,q)=>x+','+y+','+q;
+const T={mode:LS.get('tg-mode','n'),lv:{k:0,n:0,c:0},L:null,pcs:[],sel:-1,ox:0,oy:0,tq:null,started:false,done:false,t0:0,final:0,pen:0,hints:0,u:50};
+function tgList(){return T.mode==='c'?TGD.rnd:TGD.named;}
+function tgSet(){return T.mode==='k'?'k':T.mode==='c'?'c':'n';}
+function tgPieceQ(p){const o=TGO[TGK[p.i]].find(o=>o.r===p.r&&o.f===p.f)||{Q:tgQuarters(tgOrient(TGK[p.i],p.r,p.f))};return o.Q.map(([x,y,q])=>[x+p.x,y+p.y,q]);}
+function tgTray(i){const H=TGN,o=(TGN-5)/2;const pos=[[.25,H+.4],[1.6,H+.4],[2.95,H+.4],[.3,H+1.75],[1.1,H+1.75],[4.3,H+.4],[1.9,H+1.75]];return [pos[i][0]+o,pos[i][1]];}
+const TGVH=()=>TGN+2.55;
+function tgSvg(){return $('tgSvg');}
+function tgLoad(i){const set=tgSet(),list=tgList();i=Math.max(0,Math.min(list.length-1,i));T.lv[set]=i;LS.set('tg-lv-'+set,i);T.L=list[i];
+  const xs=T.L.q.map(a=>a[0]),ys=T.L.q.map(a=>a[1]),w=Math.max(...xs)+1,h=Math.max(...ys)+1;TGN=Math.max(5,Math.min(7,Math.max(w,h)+1));T.ox=Math.floor((TGN-w)/2);T.oy=Math.floor((TGN-h)/2);
+  T.tq=new Set(T.L.q.map(([x,y,q])=>qk(x+T.ox,y+T.oy,q)));
+  T.pcs=TGK.map((k,i)=>{const [x,y]=tgTray(i);return {i,r:0,f:0,x,y,on:false};});T.sel=-1;T.started=false;T.done=false;T.final=0;T.pen=0;T.hints=0;
+  tgBuild();tgHud();const best=(LS.get('tg-best',{})[set]||{})[i];$('tgBest').textContent='最佳：'+(best?fmt(best.ms):'—');
+  say('tstart',T.mode==='k'?`拼出「${T.L.n}」！照著虛線放積木就對了👶`:T.mode==='c'?`挑戰第 ${i+1} 題：神秘圖形，沒有名字也沒有線索！`:`第 ${i+1} 關：把 7 塊積木拼成「${T.L.n}」！`);}
+const TGHM=()=>T.mode==='k'?Infinity:T.mode==='c'?2:3;
+function tgHud(){const set=tgSet(),i=T.lv[set];$('tgLvBtn').textContent=(T.mode==='k'?'👶 ':T.mode==='c'?'🧠 ':'')+'第 '+(i+1)+' 關';
+  $('tgInfo').innerHTML=(T.mode==='c'?'神秘圖形':'「'+T.L.n+'」')+`<br>放好 ${T.pcs.filter(p=>p.on).length}/7 塊`;
+  const h=$('tgHint'),left=TGHM()-T.hints;h.innerHTML='💡 提示 <small style="font-size:12px;opacity:.75">'+(left===Infinity?'∞':Math.max(0,left)+'/'+TGHM())+'</small>';h.classList.toggle('off',T.done||left<=0);
+  document.querySelectorAll('#tgModes button').forEach(b=>b.classList.toggle('on',b.dataset.m===T.mode));}
+function tgLayout(){const wrap=$('tgWrap'),foc=document.body.classList.contains('focus');const aw=Math.min(wrap.clientWidth||360,760),ah=innerHeight-(foc?230:330);T.u=Math.max(30,Math.min(aw/TGN,ah/TGVH()));const sv=tgSvg();sv.setAttribute('viewBox',`0 0 ${TGN} ${TGVH()}`);sv.style.width=T.u*TGN+'px';sv.style.height=T.u*TGVH()+'px';}
+function tgPts(P){return P.map(a=>a.join(',')).join(' ');}
+function tgBuild(){tgLayout();const sv=tgSvg();let h=`<rect x="0" y="0" width="${TGN}" height="${TGN}" rx=".35" class="tgbd"/>`;
+  if(T.mode!=='c')for(let i=1;i<TGN;i++)h+=`<line x1="${i}" y1="0" x2="${i}" y2="${TGN}" class="tggl"/><line x1="0" y1="${i}" x2="${TGN}" y2="${i}" class="tggl"/>`;
+  h+=`<rect x="0" y="${TGN+.2}" width="${TGN}" height="2.25" rx=".3" class="tgtr"/>`;
+  /* 剪影：把每個四分之一三角形畫出來 */
+  h+='<g class="tgsil">';for(const [x,y,q] of T.L.q){const X=x+T.ox,Y=y+T.oy,c=[X+.5,Y+.5],P=[[[X,Y],[X+1,Y]],[[X+1,Y],[X+1,Y+1]],[[X+1,Y+1],[X,Y+1]],[[X,Y+1],[X,Y]]][q];h+=`<polygon points="${tgPts([P[0],P[1],c])}"/>`;}h+='</g>';
+  if(T.mode==='k'){h+='<g class="tgguide">';for(const [k,r,f,dx,dy] of T.L.s){const P=tgOrient(k,r,f).map(([x,y])=>[x+dx+T.ox,y+dy+T.oy]);h+=`<polygon points="${tgPts(P)}"/>`;}h+='</g>';}
+  h+='<g id="tgPieces"></g><g id="tgFx"></g>';sv.innerHTML=h;
+  const G=$('tgPieces');T.pcs.forEach(p=>{const g=document.createElementNS('http://www.w3.org/2000/svg','g');g.dataset.i=p.i;g.innerHTML=`<polygon/>`;G.appendChild(g);tgBindPiece(g,p);});tgDrawPieces();}
+function tgDrawPieces(){const G=$('tgPieces');if(!G)return;for(const p of T.pcs){const g=G.querySelector(`[data-i="${p.i}"]`),P=tgOrient(TGK[p.i],p.r,p.f),pl=g.firstChild;pl.setAttribute('points',tgPts(P));pl.setAttribute('fill',TGC[p.i][0]);pl.setAttribute('stroke',p.i===T.sel?'#fff':TGC[p.i][1]);
+    g.setAttribute('transform',`translate(${p.x},${p.y}) scale(${p.on||p.drg?1:TGS})`);g.classList.toggle('sel',p.i===T.sel);g.classList.toggle('on',p.on);g.classList.toggle('drg',!!p.drg);}
+  $('tgFlip').disabled=T.sel!==6;}
+function tgOcc(skip){const s=new Set();for(const p of T.pcs)if(p.on&&p.i!==skip)for(const [x,y,q] of tgPieceQ(p))s.add(qk(x,y,q));return s;}
+function tgFits(p){const Q=tgPieceQ(p),occ=tgOcc(p.i);return Q.every(([x,y,q])=>T.tq.has(qk(x,y,q))&&!occ.has(qk(x,y,q)));}
+/* 精確覆蓋解題（給提示、小孩版用） */
+function tgSolve(){const rem=new Set(T.tq);for(const p of T.pcs)if(p.on)for(const [x,y,q] of tgPieceQ(p))rem.delete(qk(x,y,q));
+  const left=T.pcs.filter(p=>!p.on).map(p=>p.i),used=new Set(),out=[];let steps=0;
+  const keyToArr=k=>k.split(',').map(Number);const cmp=(a,b)=>a[0]-b[0]||a[1]-b[1]||a[2]-b[2];
+  function rec(){if(++steps>40000)return false;if(!rem.size)return true;let c=null;for(const k of rem){const a=keyToArr(k);if(!c||cmp(a,c)<0)c=a;}
+    const tried=new Set();for(const i of left){if(used.has(i))continue;const K=TGK[i];if(tried.has(K))continue;tried.add(K);
+      for(const o of TGO[K])for(const [qx,qy,qq] of o.Q){if(qq!==c[2])continue;const dx=c[0]-qx,dy=c[1]-qy,T2=o.Q.map(([x,y,q])=>qk(x+dx,y+dy,q));if(!T2.every(k=>rem.has(k)))continue;
+        let mn=null;for(const k of T2){const a=keyToArr(k);if(!mn||cmp(a,mn)<0)mn=a;}if(cmp(mn,c)!==0)continue;
+        used.add(i);T2.forEach(k=>rem.delete(k));out.push({i,r:o.r,f:o.f,x:dx,y:dy});if(rec())return true;out.pop();T2.forEach(k=>rem.add(k));used.delete(i);}}
+    return false;}
+  return rec()?out:null;}
+function tgStart(){ac();if(!T.started){T.started=true;T.t0=performance.now();}}
+function tgCheck(){if(T.done)return;if(T.pcs.some(p=>!p.on))return;T.done=true;T.final=performance.now()-T.t0+T.pen;autoUnfocus();T.sel=-1;tgDrawPieces();tgHud();
+  const set=tgSet(),i=T.lv[set],ms=T.final,tgt=set==='c'?[150,360]:[75,180],st=set==='k'?3:ms<=tgt[0]*1000?3:ms<=tgt[1]*1000?2:1;let note='';
+  if(set==='k')note='<div class="newrec">👶 好棒棒！拼出「'+T.L.n+'」了！</div>';
+  else{const b=LS.get('tg-best',{});b[set]=b[set]||{};const o=b[set][i];if(!o||ms<o.ms){note=o?'<div class="newrec">🏆 新紀錄！</div>':'<div class="newrec">🏆 第一次過關！</div>';b[set][i]={ms,st:Math.max(st,o?o.st:0)};}else{if(st>o.st)o.st=st;note=`<div>最佳紀錄：${fmt(o.ms)}</div>`;}LS.set('tg-best',b);
+    note+=`<div style="font-size:13px;color:#8a7560;margin-top:4px">⭐⭐⭐ ${tgt[0]} 秒內　⭐⭐ ${tgt[1]} 秒內</div>`+(T.pen?`<div style="font-size:13px;color:#8a7560">（含提示加時 ${T.pen/1000} 秒）</div>`:'');}
+  $('winTime').textContent=fmt(ms);$('winNote').innerHTML=note;$('winT').textContent=set==='c'?'神秘圖形破解！':'拼出「'+T.L.n+'」了！';$('next').style.display=i>=tgList().length-1?'none':'';$('next').textContent='下一關 ➜';
+  say('twin');SFX.win();buzz([40,60,40]);setTimeout(fireworks,300);$('tgSvg').classList.add('tgwin');setTimeout(()=>$('tgSvg').classList.remove('tgwin'),1600);
+  const spans=[...$('stars3').children];spans.forEach(s=>s.classList.remove('on'));
+  setTimeout(()=>{$('winModal').classList.add('on');spans.forEach((s,k)=>{if(k<st)setTimeout(()=>{s.classList.add('on');tone(880+k*220,.18,'triangle',.14);},400+k*350);});},1100);}
+function tgX(p){const Q=tgPieceQ(p),xs=Q.map(a=>a[0]),ys=Q.map(a=>a[1]),x0=Math.min(...xs),y0=Math.min(...ys),x1=Math.max(...xs)+1,y1=Math.max(...ys)+1,s=Math.max(x1-x0,y1-y0),cx=(x0+x1)/2,cy=(y0+y1)/2;
+  const g=$('tgFx');const e=document.createElementNS('http://www.w3.org/2000/svg','g');e.setAttribute('class','tgx');e.innerHTML=`<line x1="${cx-s*.4}" y1="${cy-s*.4}" x2="${cx+s*.4}" y2="${cy+s*.4}"/><line x1="${cx+s*.4}" y1="${cy-s*.4}" x2="${cx-s*.4}" y2="${cy+s*.4}"/>`;g.appendChild(e);setTimeout(()=>e.remove(),1000);
+  tone(330,.12,'sine',.18);tone(247,.18,'sine',.16,.1);buzz(40);}
+function tgHome(p){const [x,y]=tgTray(p.i);p.x=x;p.y=y;p.on=false;}
+function tgPlaced(p,wasOn){p.on=true;SFX.place();buzz(15);tgStart();autoFocus();
+  if(T.mode==='k'&&!tgSolve()){tgX(p);say('kidno');tgDrawPieces();setTimeout(()=>{tgHome(p);tgDrawPieces();tgHud();},650);return;}
+  if(T.mode!=='k'&&T.pcs.filter(q=>q.on).length>=3&&!tgSolve())say('tdoubt');else say('tgood');
+  tgDrawPieces();tgHud();tgCheck();}
+function tgSvgPt(e){const sv=tgSvg(),pt=sv.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;return pt.matrixTransform(sv.getScreenCTM().inverse());}
+function tgBindPiece(g,p){let d=null;
+  ptrDrag(g,e=>{if(T.done||MODE!=='t')return false;const pt=tgSvgPt(e);d={sx:pt.x,sy:pt.y,px:p.x,py:p.y,moved:false,wasOn:p.on,touch:e.pointerType==='touch'};T.sel=p.i;g.parentNode.appendChild(g);tgDrawPieces();},
+  e=>{if(!d)return;const pt=tgSvgPt(e),dx=pt.x-d.sx,dy=pt.y-d.sy;if(!d.moved&&Math.hypot(dx,dy)<.22)return;
+    if(!d.moved){d.moved=true;SFX.pick();p.drg=true;
+      if(!d.wasOn){/* 從托盤拿起：放大成正常大小，中心對準手指 */const P=tgOrient(TGK[p.i],p.r,p.f),cx=P.reduce((s,a)=>s+a[0],0)/P.length,cy=P.reduce((s,a)=>s+a[1],0)/P.length;d.px=d.sx-cx;d.py=d.sy-cy-(d.touch?.35:0);}
+      p.on=false;}
+    p.x=d.px+dx;p.y=d.py+dy;g.setAttribute('transform',`translate(${p.x},${p.y})`);g.classList.add('drg');},
+  e=>{if(!d)return;const s=d;d=null;p.drg=false;
+    if(!s.moved){tgRotate(p);return;}
+    const nx=Math.round(p.x),ny=Math.round(p.y),test={i:p.i,r:p.r,f:p.f,x:nx,y:ny,on:true},Q=tgPieceQ(test);
+    if(Q.every(([x,y])=>x>=0&&y>=0&&x<TGN&&y<TGN)&&tgFits(test)){p.x=nx;p.y=ny;tgPlaced(p,s.wasOn);return;}
+    if(Q.some(([x,y])=>y<TGN)){if(T.mode==='k')tgX(test);SFX.bad();say('tbad');}
+    tgHome(p);tgDrawPieces();tgHud();},
+  e=>{if(d){d=null;p.drg=false;if(!p.on)tgHome(p);tgDrawPieces();}});}
+function tgRotate(p,flip){if(T.done)return;const old={r:p.r,f:p.f};if(flip){if(TGK[p.i]!=='PA')return;p.f=1-p.f;}else p.r=(p.r+1)%4;SFX.rot();
+  if(p.on&&!tgFits(p)){p.r=old.r;p.f=old.f;const g=$('tgPieces').querySelector(`[data-i="${p.i}"]`);g.classList.remove('shakeg');void g.getBBox();g.classList.add('shakeg');setTimeout(()=>g.classList.remove('shakeg'),400);SFX.bad();say('trotno');}
+  T.sel=p.i;tgDrawPieces();if(p.on)tgCheck();}
+$('tgRot').onclick=()=>{const p=T.pcs[T.sel];if(p)tgRotate(p);else say('tpick');};
+$('tgFlip').onclick=()=>{const p=T.pcs[T.sel];if(p)tgRotate(p,true);};
+$('tgReset').onclick=()=>{tgLoad(T.lv[tgSet()]);};
+let tgHB=false;
+$('tgHint').onclick=()=>{if(T.done||tgHB)return;if(T.hints>=TGHM()){say('used');SFX.bad();return;}tgHB=true;setTimeout(()=>tgHB=false,500);tgStart();
+  let sol=tgSolve(),pl=null;
+  if(sol&&sol.length)pl=sol[0];
+  else{/* 目前擺法走不通：照標準答案放一塊，擋路的放回托盤 */const key=Q=>Q.map(q=>q.join(',')).sort().join('|');
+    const slotQ=([k,r,f,dx,dy])=>TGO[k].find(o=>o.r===r&&o.f===f).Q.map(([x,y,q])=>[x+dx+T.ox,y+dy+T.oy,q]);
+    const okPiece=p=>p.on&&T.L.s.some(sl=>sl[0]===TGK[p.i]&&key(slotQ(sl))===key(tgPieceQ(p)));
+    for(const sl of T.L.s){const want=key(slotQ(sl));if(T.pcs.some(p=>p.on&&key(tgPieceQ(p))===want))continue;
+      const cand=T.pcs.filter(p=>TGK[p.i]===sl[0]&&!okPiece(p)).sort((a,b)=>a.on-b.on)[0];if(!cand)continue;
+      const W=new Set(want.split('|'));for(const p of T.pcs)if(p.on&&p!==cand&&tgPieceQ(p).some(q=>W.has(q.join(','))))tgHome(p);
+      pl={i:cand.i,r:sl[1],f:sl[2],x:sl[3]+T.ox,y:sl[4]+T.oy};break;}}
+  if(!pl)return;const p=T.pcs[pl.i];p.r=pl.r;p.f=pl.f;p.x=pl.x;p.y=pl.y;p.on=true;T.hints++;if(T.mode!=='k')T.pen+=15000;T.sel=p.i;SFX.hint();
+  say('hint',T.mode==='k'?'這一塊放這裡！👍':rl(SAY.thint)+(TGHM()-T.hints>0&&TGHM()!==Infinity?`（還剩 ${TGHM()-T.hints} 次）`:''));tgDrawPieces();tgHud();tgCheck();};
+document.querySelectorAll('#tgModes button').forEach(b=>b.onclick=()=>{if(T.mode===b.dataset.m)return;T.mode=b.dataset.m;LS.set('tg-mode',T.mode);tgLoad(LS.get('tg-lv-'+tgSet(),0));});
+$('tgLvBtn').onclick=()=>{const set=tgSet(),b=LS.get('tg-best',{})[set]||{},el=$('tgLevels');el.innerHTML='';let tot=0;
+  tgList().forEach((L,i)=>{const r=b[i];if(r)tot+=r.st||1;const bt=document.createElement('button');bt.type='button';if(i===T.lv[set])bt.className='cur';
+    bt.innerHTML=`<b>${i+1}</b><small>${set==='c'?'神秘圖形':L.n}</small><span class="st">${set==='k'?'':r?'⭐'.repeat(r.st||1):'<small>未挑戰</small>'}</span>`;bt.onclick=()=>{closeAll();tgLoad(i);};el.appendChild(bt);});
+  $('tgLvT').textContent=(set==='k'?'👶 小孩版':set==='c'?'🧠 挑戰版':'🔷 七巧板')+'選關'+(set==='k'?'':`　⭐ ${tot}/${tgList().length*3}`);openM('tgLvModal');};
+$('tgLvClose').onclick=closeAll;
+(function tgTick(){if(MODE==='t')$('tgClock').textContent=fmt(T.started?(T.done?T.final:performance.now()-T.t0+T.pen):0);requestAnimationFrame(tgTick);})();
+function tEnter(){if(!T.L)tgLoad(LS.get('tg-lv-'+tgSet(),0));else{tgBuild();tgHud();}}
+SAY.tstart=['準備好了嗎？開始拼！'];
+SAY.tgood=['放得好！','對對對～','這塊放得很漂亮','越來越像了！','好眼力！'];
+SAY.tbad=['這裡放不下喔，要放在剪影裡面','放出去了～換個位置','跟別塊重疊了，換個地方'];
+SAY.trotno=['轉了會超出去，先拿起來再轉','這裡轉不過來喔'];
+SAY.tdoubt=['嗯…這樣擺，後面的積木可能放不下','我覺得有一塊放錯位置了','剩下的洞，好像塞不進剩下的積木'];
+SAY.thint=['偷偷幫你放一塊🤫','這塊應該在這裡～'];
+SAY.tpick=['先點一塊積木再轉喔'];
+SAY.twin=['拼出來了！你是七巧板大師！🎉','太厲害了！完美拼好！','咩～好漂亮的圖形！'];
+SAY.tidle=['點一下積木可以旋轉喔','菱形的那塊可以按「翻面」','先放大三角形比較好拼'];
+SAY.tcheer=['慢慢拼，不用急','七巧板是古人的智慧喔','換個角度想想看'];
+
+/* ================= 接水管 ================= */
+const mkSizes=(list)=>list.flatMap(([w,h,n])=>Array(n).fill([w,h]));
+const WN={n:mkSizes([[3,3,2],[3,4,2],[4,4,3],[4,5,3],[5,5,4],[5,6,4],[6,6,4],[6,7,4],[7,7,4],[7,8,4],[8,8,3],[8,10,3]]),
+  o:mkSizes([[4,4,3],[4,5,3],[5,5,3],[5,6,3],[6,6,3],[6,7,3],[7,7,3],[7,8,3],[8,8,3],[8,10,3]]),
+  a:mkSizes([[4,4,3],[4,5,3],[5,5,3],[5,6,3],[6,6,3],[6,7,3],[7,7,3],[7,8,3],[8,8,3],[8,10,3]])};
+const FLW=['🌸','🌷','🌻','🌼','🌺','💐'];
+const WDIR=[[0,-1,1,4],[1,0,2,8],[0,1,4,1],[-1,0,8,2]];/* dx,dy,bit,oppositeBit: N=1 E=2 S=4 W=8 */
+const rotB=(m,n)=>{for(let i=0;i<n;i++)m=((m<<1)|(m>>3))&15;return m;};
+function mulberry(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+const Wst={set:(k=>WN[k]?k:'n')(LS.get('wp-set','n')),lv:{n:LS.get('wp-lv-n',0),o:LS.get('wp-lv-o',0),a:LS.get('wp-lv-a',0)},rock:new Set(),lock:new Set(),w:3,h:3,sol:[],cur:[],src:0,wrap:false,taps:0,min:0,started:false,done:false,t0:0,final:0,pen:0,hints:0,cs:60,wet:new Set()};
+function wNb(i,d){const W=Wst.w,H=Wst.h;let x=i%W+WDIR[d][0],y=(i/W|0)+WDIR[d][1];if(Wst.wrap){x=(x+W)%W;y=(y+H)%H;}else if(x<0||y<0||x>=W||y>=H)return -1;return y*W+x;}
+function wGen(set,lv){const [w,h]=WN[set][lv];Wst.w=w;Wst.h=h;Wst.wrap=set==='a';const R=mulberry(lv*7919+(set==='a'?99991:set==='o'?55511:17)+w*31),N=w*h,m=Array(N).fill(0);
+  const src=Math.floor(h/2)*w+Math.floor(w/2);Wst.rock=new Set();Wst.lock=new Set();
+  if(set==='o'){const want=Math.round(N*.14);for(let tries=0;tries<400&&Wst.rock.size<want;tries++){const c=(R()*N)|0;if(c===src||Wst.rock.has(c))continue;Wst.rock.add(c);
+      const seen=new Set([src]),q=[src];while(q.length){const i=q.pop();for(let d=0;d<4;d++){const j=wNb(i,d);if(j>=0&&!seen.has(j)&&!Wst.rock.has(j)){seen.add(j);q.push(j);}}}if(seen.size!==N-Wst.rock.size)Wst.rock.delete(c);}}
+  const inT=new Set([src,...Wst.rock]);const front=[];const push=i=>{for(let d=0;d<4;d++){const j=wNb(i,d);if(j>=0&&!inT.has(j))front.push([i,d,j]);}};push(src);
+  while(inT.size<N){const k=(R()*front.length)|0,[i,d,j]=front.splice(k,1)[0];if(inT.has(j))continue;/* 避免太多十字路口 */const deg=[1,2,4,8].filter(b=>m[i]&b).length;if(deg>=3&&R()<.75&&front.length>1){front.push([i,d,j]);continue;}
+    m[i]|=WDIR[d][2];m[j]|=WDIR[d][3];inT.add(j);push(j);}
+  Wst.sol=m;Wst.src=src;Wst.cur=m.map(v=>rotB(v,(R()*4)|0));Wst.flw={};let fi=0;for(let i=0;i<N;i++)if([1,2,4,8].includes(m[i])&&i!==src)Wst.flw[i]=FLW[((R()*FLW.length)|0)];
+  if(set==='o'){for(let i=0;i<N;i++)if(!Wst.rock.has(i)&&i!==src&&R()<.12){Wst.lock.add(i);}}
+  /* 保證一開始不是已完成 */let minT=0;for(let i=0;i<N;i++){if(Wst.rock.has(i))continue;let best=9;for(let r=0;r<4;r++)if(rotB(Wst.cur[i],r)===m[i]){best=Math.min(best,r);}minT+=best;}
+  if(minT<Math.ceil(N*.6)){for(let i=0;i<N;i++){if(R()<.5)Wst.cur[i]=rotB(Wst.cur[i],1);}}
+  for(const i of Wst.lock)Wst.cur[i]=m[i];
+  Wst.min=0;for(let i=0;i<N;i++){if(Wst.rock.has(i))continue;let best=9;for(let r=0;r<4;r++)if(rotB(Wst.cur[i],r)===m[i])best=Math.min(best,r);Wst.min+=best;}}
+function wLoad(lv){const set=Wst.set;lv=Math.max(0,Math.min(WN[set].length-1,lv));Wst.lv[set]=lv;LS.set('wp-lv-'+set,lv);wGen(set,lv);Wst.taps=0;Wst.started=false;Wst.done=false;Wst.final=0;Wst.pen=0;Wst.hints=0;
+  wBuild();wFlow(true);for(let g=0;g<6&&wSolved();g++){const ks=Object.keys(Wst.flw).map(Number).filter(i=>!Wst.lock.has(i));if(!ks.length)break;const i=ks[g%ks.length];Wst.cur[i]=rotB(Wst.cur[i],2);$('wpGrid').children[i].firstChild.innerHTML=wTileHTML(i);wFlow(true);}
+  Wst.min=0;for(let i=0;i<Wst.cur.length;i++){if(Wst.rock.has(i))continue;let best=9;for(let r=0;r<4;r++)if(rotB(Wst.cur[i],r)===Wst.sol[i])best=Math.min(best,r);Wst.min+=best;}wHud();const b=(LS.get('wp-best',{})[set]||{})[lv];$('wpBest').textContent='最佳：'+(b?b.taps+' 下・'+fmt(b.ms):'—');
+  say('wstart',set==='a'?`穿牆第 ${lv+1} 關：${Wst.w}×${Wst.h}，水管可以從邊邊穿到另一邊喔！`:set==='o'?`障礙第 ${lv+1} 關：有石頭擋路，🔒 的水管轉不動！`:`第 ${lv+1} 關：轉動水管，讓水流到每一朵花🌷`);}
+function wHud(){const set=Wst.set,lv=Wst.lv[set];$('wpLvBtn').textContent=(set==='a'?'🌀 ':set==='o'?'🪨 ':'')+'第 '+(lv+1)+' 關';
+  const fk=Object.keys(Wst.flw),flowers=fk.length,ok=fk.filter(i=>Wst.wet.has(+i)).length;
+  $('wpInfo').innerHTML=`${Wst.w}×${Wst.h}・轉了 ${Wst.taps} 下<br>開花 ${ok}/${flowers} 🌸`;
+  const h=$('wpHint'),left=3-Wst.hints;h.innerHTML='💡 提示 <small style="font-size:12px;opacity:.75">'+Math.max(0,left)+'/3</small>';h.classList.toggle('off',Wst.done||left<=0);
+  document.querySelectorAll('#wpModes button').forEach(b=>b.classList.toggle('on',b.dataset.m===set));}
+function wLayout(){setTimeout(()=>{if(MODE==='w')wLabels();},0);const wrap=$('wpWrap'),foc=document.body.classList.contains('focus'),aw=Math.min(wrap.clientWidth||360,760)-12,ah=innerHeight-(foc?220:320)-(Wst.wrap?60:0);Wst.cs=Math.max(32,Math.min(96,Math.floor((aw-(Wst.wrap?56:0))/Wst.w),Math.floor(ah/Wst.h)));
+  const g=$('wpGrid');g.style.setProperty('--wc',Wst.cs+'px');g.style.gridTemplateColumns=`repeat(${Wst.w},${Wst.cs}px)`;}
+function wTileHTML(i){if(Wst.rock.has(i))return '<b class="wrock">🪨</b>';const v=Wst.cur[i],deg=[1,2,4,8].filter(b=>v&b).length;let h='<i class="wh"></i>';for(let d=0;d<4;d++)if(v&WDIR[d][2])h+=`<i class="wa w${d}"></i>`;
+  if(i===Wst.src)h+='<b class="wsrc">🚰</b>';else if(deg===1)h+=`<b class="wfl" data-f="${Wst.flw[i]||'🌸'}"></b>`;if(Wst.lock.has(i))h+='<em class="wlk">🔒</em>';return h;}
+function wBuild(){wLayout();const g=$('wpGrid');g.innerHTML='';g.classList.toggle('wrap',Wst.wrap);for(let i=0;i<Wst.w*Wst.h;i++){const c=document.createElement('button');c.type='button';c.className='wt'+(Wst.rock.has(i)?' rk':'')+(Wst.lock.has(i)?' lk':'');c.dataset.i=i;c._r=0;c.innerHTML=`<span class="wr">${wTileHTML(i)}</span>`;g.appendChild(c);}
+  g.onclick=e=>{const c=e.target.closest('.wt');if(c)wTap(+c.dataset.i);};wLabels();}
+function wLabels(){const box=$('wpBox');box.querySelectorAll('.wlab').forEach(e=>e.remove());box.classList.toggle('wrapmode',Wst.wrap);if(!Wst.wrap)return;
+  const cs=Wst.cs,pos=i=>8+i*(cs+3)+cs/2,L='ABCDEFGHIJ';
+  for(const side of ['top','bottom']){const d=document.createElement('div');d.className='wlab '+side;for(let x=0;x<Wst.w;x++){const b=document.createElement('b');b.textContent=(side==='top'?'⇡':'⇣')+L[x];b.style.left=pos(x)+'px';d.appendChild(b);}box.appendChild(d);}
+  for(const side of ['left','right']){const d=document.createElement('div');d.className='wlab '+side;for(let y=0;y<Wst.h;y++){const b=document.createElement('b');b.textContent=(side==='left'?'⇠':'⇢')+(y+1);b.style.top=pos(y)+'px';d.appendChild(b);}box.appendChild(d);}
+  const n=document.createElement('div');n.className='wlab note';n.textContent='🌀 同字母上下相通、同數字左右相通';box.appendChild(n);}
+function wFlow(silent){const W=Wst.cur,wet=new Set([Wst.src]),q=[Wst.src],dist={[Wst.src]:0};
+  while(q.length){const i=q.shift();for(let d=0;d<4;d++){if(!(W[i]&WDIR[d][2]))continue;const j=wNb(i,d);if(j<0||wet.has(j))continue;if(W[j]&WDIR[d][3]){wet.add(j);dist[j]=dist[i]+1;q.push(j);}}}
+  const newly=[...wet].filter(i=>!Wst.wet.has(i));Wst.wet=wet;const cells=$('wpGrid').children;
+  for(let i=0;i<cells.length;i++){const c=cells[i],isWet=wet.has(i);if(c.classList.contains('wet')!==isWet){c.style.transitionDelay=isWet?Math.min(.5,(dist[i]||0)*.04)+'s':'0s';c.classList.toggle('wet',isWet);}}
+  if(!silent&&newly.length){const fl=newly.filter(i=>[1,2,4,8].includes(W[i])&&i!==Wst.src);sNoise&&sNoise(.25,.12,900,500);if(fl.length){tone(1320,.08,'sine',.12,.15);tone(1760,.1,'sine',.1,.25);}}
+  wHud();}
+function wSolved(){/* 所有的花都喝到水就過關 */for(const i in Wst.flw)if(!Wst.wet.has(+i))return false;return true;}
+function wTap(i){if(Wst.done||MODE!=='w')return;ac();if(Wst.rock.has(i))return;if(Wst.lock.has(i)){const c=$('wpGrid').children[i];c.classList.remove('shakex');void c.offsetWidth;c.classList.add('shakex');tone(300,.06,'square',.08);say('wlock');return;}if(!Wst.started){Wst.started=true;Wst.t0=performance.now();}autoFocus();
+  Wst.cur[i]=rotB(Wst.cur[i],1);Wst.taps++;const c=$('wpGrid').children[i];c._r=(c._r||0)+1;const sp=c.firstChild;sp.style.transform=`rotate(${c._r*90}deg)`;
+  tone(900+Math.random()*200,.03,'square',.08);buzz(6);
+  clearTimeout(c._t);c._t=setTimeout(()=>{c._r=0;sp.style.transition='none';sp.style.transform='';sp.innerHTML=wTileHTML(i);void sp.offsetWidth;sp.style.transition='';},260);
+  setTimeout(()=>{wFlow();if(wSolved())wWin();else if(Wst.taps%9===0&&Math.random()<.5)say('wmove');},200);}
+function wWin(){Wst.done=true;Wst.final=performance.now()-Wst.t0+Wst.pen;autoUnfocus();const set=Wst.set,lv=Wst.lv[set],ms=Wst.final,t=Wst.taps,mn=Wst.min,st=t<=mn+2?3:t<=Math.ceil(mn*1.6)+4?2:1;
+  let note=`<div style="font-weight:900">轉了 ${t} 下（最少 ${mn} 下）</div>`;const b=LS.get('wp-best',{});b[set]=b[set]||{};const o=b[set][lv];
+  if(!o||t<o.taps||(t===o.taps&&ms<o.ms)){note+=o?'<div class="newrec">🏆 新紀錄！</div>':'<div class="newrec">🏆 第一次過關！</div>';b[set][lv]={taps:t,ms,st:Math.max(st,o?o.st:0)};}else{if(st>o.st)o.st=st;note+=`<div>最佳：${o.taps} 下・${fmt(o.ms)}</div>`;}LS.set('wp-best',b);
+  note+=`<div style="font-size:13px;color:#8a7560;margin-top:4px">⭐⭐⭐ ${mn+2} 下內　⭐⭐ ${Math.ceil(mn*1.6)+4} 下內</div>`;
+  $('wpGrid').classList.add('bloom');setTimeout(()=>$('wpGrid').classList.remove('bloom'),1800);
+  $('winTime').textContent=fmt(ms);$('winNote').innerHTML=note;$('winT').textContent=rl(SAY.wwin);$('next').style.display=lv>=WN[set].length-1?'none':'';$('next').textContent='下一關 ➜';
+  say('wwin');SFX.win();buzz([40,60,40]);setTimeout(fireworks,400);const spans=[...$('stars3').children];spans.forEach(s=>s.classList.remove('on'));
+  setTimeout(()=>{$('winModal').classList.add('on');spans.forEach((s,k)=>{if(k<st)setTimeout(()=>{s.classList.add('on');tone(880+k*220,.18,'triangle',.14);},400+k*350);});},1300);}
+$('wpHint').onclick=()=>{if(Wst.done)return;if(Wst.hints>=3){say('used');SFX.bad();return;}
+  const bad=[];for(let i=0;i<Wst.cur.length;i++)if(Wst.cur[i]!==Wst.sol[i]&&!Wst.rock.has(i))bad.push(i);if(!bad.length)return;
+  const i=bad.sort((a,b)=>(Wst.wet.has(b)?1:0)-(Wst.wet.has(a)?1:0))[0];Wst.hints++;Wst.pen+=15000;if(!Wst.started){Wst.started=true;Wst.t0=performance.now();}
+  Wst.cur[i]=Wst.sol[i];const c=$('wpGrid').children[i];c.firstChild.innerHTML=wTileHTML(i);c.classList.add('whl');setTimeout(()=>c.classList.remove('whl'),1200);SFX.hint();say('hint',rl(SAY.whint));wFlow();if(wSolved())wWin();};
+$('wpReset').onclick=()=>wLoad(Wst.lv[Wst.set]);
+document.querySelectorAll('#wpModes button').forEach(b=>b.onclick=()=>{if(Wst.set===b.dataset.m)return;Wst.set=b.dataset.m;LS.set('wp-set',Wst.set);wLoad(Wst.lv[Wst.set]);});
+$('wpLvBtn').onclick=()=>{const set=Wst.set,b=LS.get('wp-best',{})[set]||{},el=$('wpLevels');el.innerHTML='';let tot=0;
+  WN[set].forEach((sz,i)=>{const r=b[i];if(r)tot+=r.st||1;const bt=document.createElement('button');bt.type='button';if(i===Wst.lv[set])bt.className='cur';bt.innerHTML=`<b>${i+1}</b><small>${sz[0]}×${sz[1]}</small><span class="st">${r?'⭐'.repeat(r.st||1):'<small>未挑戰</small>'}</span>`;bt.onclick=()=>{closeAll();wLoad(i);};el.appendChild(bt);});
+  $('wpLvT').textContent=(set==='a'?'🌀 穿牆':set==='o'?'🪨 障礙':'🚰 接水管')+`選關　⭐ ${tot}/${WN[set].length*3}`;openM('wpLvModal');};
+$('wpLvClose').onclick=closeAll;
+(function wTick(){if(MODE==='w')$('wpClock').textContent=fmt(Wst.started?(Wst.done?Wst.final:performance.now()-Wst.t0+Wst.pen):0);requestAnimationFrame(wTick);})();
+function wEnter(){if(!Wst.cur.length)wLoad(Wst.lv[Wst.set]);else{wLayout();wHud();}}
+SAY.wlock=['🔒 這根被鎖住了，轉不動','鎖住的水管是正確方向，當作線索吧'];
+SAY.wstart=['點一下水管就會轉 90 度'];
+SAY.wmove=['水快流過去了！','轉轉轉～','花花在等水喝🌱','慢慢轉，看清楚接口'];
+SAY.whint=['這根我幫你轉好了🔧','偷偷幫你接一段～'];
+SAY.wwin=['全部的花都開了！🌸','水管大師出現啦！','咩～花園好漂亮！'];
+SAY.widle=['從水龍頭旁邊開始接比較好','盡頭的小芽需要水才會開花','轉不對就繼續點，轉一圈會回來'];
 
 {const gm=LS.get('game-mode','x');if(gm!=='x')setMode(gm);}
 
