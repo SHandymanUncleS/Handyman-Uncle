@@ -43,7 +43,7 @@ h1{margin:6px 0 0;text-align:center;font:900 clamp(28px,8.5vw,40px)/1.15 "Noto S
 <h1>新年智慧大挑戰</h1>
 <p class="sub" id="subT">X 對 X、O 對 O，把積木全部塞進去！</p>
 <div class="tabs" role="tablist"><button type="button" id="tabX" class="on">🧩 XOXO</button><button type="button" id="tabK">🟥 華容道</button><button type="button" id="tabP">👫 雙人</button><button type="button" id="tabS">🏹 射羊</button></div>
-<div class="xtabs gx"><button type="button" id="xtB" class="on">🧩 基本版</button><button type="button" id="xtA">🔥 進階版（有障礙格）</button></div>
+<div class="xtabs gx"><button type="button" id="xtK">👶 小孩版</button><button type="button" id="xtB" class="on">🧩 基本版</button><button type="button" id="xtA">🔥 進階版</button></div>
 <div class="bar gx"><button class="lv" id="lvBtn" type="button">第 1 關</button><div class="lvinfo" id="lvInfo"></div>
 <div class="time"><b id="clock">00:00.0</b><small id="best">最佳：—</small></div></div>
 <div class="bar gk"><button class="lv" id="kLvBtn" type="button">第 1 關</button><div class="lvinfo" id="kInfo"></div><div class="time"><b id="kClock">00:00.0</b><small id="kBest">最佳：—</small></div></div>
@@ -191,7 +191,7 @@ button:focus-visible{outline:3px solid #ffcf4a;outline-offset:2px}
 .pv i.fx{outline:2px solid #222;outline-offset:-2px}
 .misc{position:absolute;border-radius:8px;background:rgba(255,40,60,.45);box-shadow:inset 0 0 0 3px #ff2a3d;pointer-events:none;animation:misb 1.1s ease-out forwards;z-index:5}@keyframes misb{0%,40%{opacity:1}100%{opacity:0}}
 .hole.blk{background:radial-gradient(circle at 50% 40%,#b8323f,#7a1020)!important;box-shadow:inset 0 -3px 0 rgba(0,0,0,.25)!important}.hole.blk::before{content:'🏮'!important;color:initial!important;opacity:.95;font-size:calc(var(--c)*.5)!important}
-.xtabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:0 0 10px}.xtabs button{height:38px;border:0;border-radius:12px;background:rgba(255,255,255,.9);color:#7a3a1a;font-weight:900;font-size:14.5px;box-shadow:0 3px 0 rgba(0,0,0,.18);cursor:pointer}.xtabs button.on{background:var(--gold);color:var(--deep)}
+.xtabs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin:0 0 10px}.xtabs button{height:38px;border:0;border-radius:12px;background:rgba(255,255,255,.9);color:#7a3a1a;font-weight:900;font-size:14.5px;box-shadow:0 3px 0 rgba(0,0,0,.18);cursor:pointer}.xtabs button.on{background:var(--gold);color:var(--deep)}
 .ghostc{position:absolute;box-sizing:border-box;border-radius:9px;background:var(--gc);opacity:.5;border:3px dashed #fff;display:grid;place-items:center;color:#fff;font:900 18px/1 'Baloo 2',sans-serif;pointer-events:none;animation:ghostp 1.1s ease-in-out infinite alternate;z-index:1}@keyframes ghostp{from{opacity:.3;transform:scale(.92)}to{opacity:.65;transform:scale(1)}}
 .pc,.pc *,.slot,.kp,.kp *,#board,#tray{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
 @media (min-width:700px){.app{max-width:min(920px,100%)}}
@@ -199,7 +199,10 @@ body.focus .app>h1,body.focus .app>.sub,body.focus .tabs,body.focus .xtabs,body.
 body.focus .mascot{margin:2px 2px 4px;min-height:0}body.focus .mwrap{width:54px;height:68px;margin:-6px -4px -4px -6px}body.focus .msay{font-size:13px;padding:6px 10px;margin-bottom:10px}
 body.focus .app{padding-top:max(4px,env(safe-area-inset-top))}
 .fbtn{position:fixed;top:max(8px,env(safe-area-inset-top));right:10px;z-index:70;height:38px;padding:0 12px;border:0;border-radius:99px;background:rgba(255,255,255,.92);color:#8a1020;font-weight:900;font-size:14px;box-shadow:0 3px 8px rgba(0,0,0,.25);cursor:pointer}
-body.focus .fbtn{background:var(--gold)}
+body.focus .fbtn{background:var(--gold);top:auto;bottom:max(12px,env(safe-area-inset-bottom));right:12px;opacity:.92}
+.kidx{position:absolute;pointer-events:none;z-index:8;animation:kidx 1.1s ease-out forwards}.kidx::before,.kidx::after{content:'';position:absolute;left:50%;top:8%;width:18%;height:84%;margin-left:-9%;border-radius:99px;background:rgba(235,30,50,.78);box-shadow:0 0 0 4px rgba(255,255,255,.85);transform:rotate(45deg)}.kidx::after{transform:rotate(-45deg)}
+@keyframes kidx{0%{transform:scale(.3);opacity:0}15%{transform:scale(1.08);opacity:1}30%{transform:scale(1)}75%{opacity:1}100%{opacity:0}}
+body.kid .hole::before{color:rgba(160,110,60,.6)!important}
 body.mode-k .gx,body.mode-p .gx,body.mode-s .gx{display:none!important}body:not(.mode-s) .gs{display:none!important}body:not(.mode-k) .gk{display:none!important}body:not(.mode-p) .gp{display:none!important}
 #kLevels{grid-template-columns:repeat(4,minmax(0,1fr))}
 .a2hs{margin-top:16px;background:var(--cream);border-radius:18px;padding:14px 16px;box-shadow:0 4px 0 rgba(0,0,0,.18);color:#4a3428}
@@ -595,7 +598,7 @@ let LV=0,RAND=null,state=null,sel=null,cs=32,combo=0,lastPlace=0;
 const LS={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d;}catch(e){return d;}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}};
 const level=()=>RAND||D.L[LV];
 const TARGET=k=>({3:[45,100],4:[75,160],5:[120,260],6:[180,400],7:[270,600],8:[380,840],9:[480,1050],10:[660,1400],11:[800,1700],12:[960,2000]})[k]||[k*70,k*150];
-const NB=D.L.filter(l=>!l.a).length;const lvName=i=>i<NB?'第 '+(i+1)+' 關':'進階 '+(i-NB+1);const inAdv=()=>!RAND&&LV>=NB;
+const NB=D.L.filter(l=>!l.a).length;let KID=!!LS.get('xoxo2-kid',false);const lvName=i=>i<NB?(KID?'👶 第 ':'第 ')+(i+1)+' 關':'進階 '+(i-NB+1);const inAdv=()=>!RAND&&LV>=NB;
 function starsFor(ms,k){const [a,b]=TARGET(k);return ms<=a*1000?3:ms<=b*1000?2:1;}
 function fitShape(n,cells){const key=cells.map(c=>c[0]+','+c[1]).sort().join('|'),mx=Math.min(...cells.map(c=>c[0])),my=Math.min(...cells.map(c=>c[1]));
   for(const o of ALLOR[n]){const k=o.map(p=>(p[0]+mx)+','+(p[1]+my)).sort().join('|');if(k===key&&o.every(p=>sym(p[0]+mx,p[1]+my)===(p[2]?'o':'x')))return{shape:o,x:mx,y:my};}
@@ -606,6 +609,10 @@ function newState(){const L=level();W=L.w;H=L.h;const st={placed:{},shape:{},fix
   combo=0;return st;}
 function occ(except){const g=[...Array(H)].map(()=>Array(W).fill(null));for(const b of (level().x||[]))g[b[1]][b[0]]='#';for(const n in state.placed){if(n===except)continue;const p=state.placed[n];for(const c of state.shape[n])g[p.y+c[1]][p.x+c[0]]=n;}return g;}
 function flashMis(n,x,y){const Lr=$('layer'),L=$('board'),ox=Lr.offsetLeft,oy=Lr.offsetTop;for(const c of state.shape[n]){const X=x+c[0],Y=y+c[1];if(sym(X,Y)===(c[2]?'o':'x'))continue;const e=document.createElement('div');e.className='misc';e.style.cssText=`left:${ox+X*cs}px;top:${oy+Y*cs}px;width:${cs}px;height:${cs}px`;L.appendChild(e);setTimeout(()=>e.remove(),1100);}}
+function kidX(cells){const B=$('board'),Lr=$('layer'),ox=Lr.offsetLeft,oy=Lr.offsetTop;let x0,y0,x1,y1;
+  if(cells&&cells.length){x0=Math.min(...cells.map(c=>c[0]));y0=Math.min(...cells.map(c=>c[1]));x1=Math.max(...cells.map(c=>c[0]))+1;y1=Math.max(...cells.map(c=>c[1]))+1;}else{x0=0;y0=0;x1=W;y1=H;}
+  const sz=Math.max(x1-x0,y1-y0)*cs,cx=ox+(x0+x1)/2*cs,cy=oy+(y0+y1)/2*cs,e=document.createElement('div');e.className='kidx';e.style.cssText=`left:${cx-sz/2}px;top:${cy-sz/2}px;width:${sz}px;height:${sz}px`;B.appendChild(e);setTimeout(()=>e.remove(),1100);
+  tone(330,.12,'sine',.18);tone(247,.18,'sine',.16,.1);buzz(40);}
 function canPlace(n,shape,x,y,g){for(const c of shape){const X=x+c[0],Y=y+c[1];if(X<0||Y<0||X>=W||Y>=H||g[Y][X])return false;if(sym(X,Y)!==(c[2]?'o':'x'))return false;}return true;}
 /* ---------- 畫面 ---------- */
 function layout(){const ap=document.querySelector('.app'),st=getComputedStyle(ap),bw=Math.min(ap.clientWidth-parseFloat(st.paddingLeft)-parseFloat(st.paddingRight),880);
@@ -635,7 +642,7 @@ function render(){setTimeout(updHint,0);const ly=$('layer');ly.innerHTML='';
   freshTray=false;
   if(!tr.children.length){const p=document.createElement('p');p.className='none';p.textContent='全部放上去了！';tr.appendChild(p);}
   $('rot').disabled=!sel||!!state.placed[sel];
-  const L=level();$('lvBtn').textContent=RAND?'🎲 隨機':lvName(LV);$('lvInfo').innerHTML=L.a?`🔥 進階 ${L.w}×${L.h}<br>${L.p.length} 塊・🏮 障礙 ${L.x.length} 格`:`${L.w}×${L.h} 盤面<br>${L.p.length} 塊積木`;$('xtB').classList.toggle('on',!inAdv());$('xtA').classList.toggle('on',inAdv());
+  const L=level();$('lvBtn').textContent=RAND?'🎲 隨機':lvName(LV);$('lvInfo').innerHTML=L.a?`🔥 進階 ${L.w}×${L.h}<br>${L.p.length} 塊・🏮 障礙 ${L.x.length} 格`:`${L.w}×${L.h} 盤面<br>${L.p.length} 塊積木`;if(inAdv()&&KID){KID=false;LS.set('xoxo2-kid',false);}$('xtB').classList.toggle('on',!inAdv()&&!KID);$('xtA').classList.toggle('on',inAdv());$('xtK').classList.toggle('on',KID&&!inAdv());document.body.classList.toggle('kid',KID&&!inAdv());
   const b=RAND?null:LS.get('xoxo2-best',{})[LV];$('best').textContent='最佳：'+(b?fmt(b.ms)+' '+'⭐'.repeat(b.st):'—');}
 /* ---------- 計時 ---------- */
 function fmt(ms){const s=ms/1000,m=Math.floor(s/60);return String(m).padStart(2,'0')+':'+(s%60).toFixed(1).padStart(4,'0');}
@@ -674,7 +681,7 @@ function bindDrag(el,n,onBoard,tc){
     if(!d.moved){tap(d.n,d.onBoard);return;}
     const ok=d.target&&d.target.ok;removeFloat(d);
     if(ok){state.placed[d.n]={x:d.target.x,y:d.target.y};sel=null;landN=d.n;placed(d.n);}
-    else{if(d.onBoard)delete state.placed[d.n];if(d.target){$('board').classList.add('shake');setTimeout(()=>$('board').classList.remove('shake'),350);SFX.bad();buzz(60);const {x:tx,y:ty}=d.target,sh=state.shape[d.n],g0=occ(d.n),room=sh.every(c=>{const X=tx+c[0],Y=ty+c[1];return X>=0&&Y>=0&&X<W&&Y<H&&!g0[Y][X];});if(room)flashMis(d.n,tx,ty);say(room?'mis':'bad');combo=0;}}
+    else{if(d.onBoard)delete state.placed[d.n];if(d.target){$('board').classList.add('shake');setTimeout(()=>$('board').classList.remove('shake'),350);SFX.bad();buzz(60);const {x:tx,y:ty}=d.target,sh=state.shape[d.n],g0=occ(d.n),room=sh.every(c=>{const X=tx+c[0],Y=ty+c[1];return X>=0&&Y>=0&&X<W&&Y<H&&!g0[Y][X];});if(room)flashMis(d.n,tx,ty);if(KID&&!inAdv())kidX(sh.map(c=>[tx+c[0],ty+c[1]]).filter(c=>c[0]>=0&&c[1]>=0&&c[0]<W&&c[1]<H));say(room?'mis':'bad');combo=0;}}
     render();checkWin();if(state.started&&!state.done)autoFocus();},
   e=>{if(drag&&drag.pid===e.pointerId){removeFloat(drag);drag=null;render();}});
 }
@@ -698,6 +705,7 @@ function placed(n){SFX.place();buzz(20);const now=performance.now();combo=now-la
   const p=state.placed[n],L=$('layer').getBoundingClientRect();
   for(const c of state.shape[n])sparkle(L.left+(p.x+c[0]+.5)*cs,L.top+(p.y+c[1]+.5)*cs,6);
   if(combo>=2){const e=document.createElement('div');e.className='combo';e.textContent='連擊 ×'+combo+'！';document.body.appendChild(e);setTimeout(()=>e.remove(),950);tone(1046+combo*80,.15,'triangle',.12,.1);}
+  if(KID&&!inAdv()&&level().p.some(m=>!state.placed[m])){const r=solveFrom();if(!r&&!solveFrom.capped){const q=state.placed[n],cells=state.shape[n].map(c=>[q.x+c[0],q.y+c[1]]);kidX(cells);say('kidno');setTimeout(()=>{if(state.placed[n]&&!state.done){delete state.placed[n];render();}},700);return;}}
   const mine=Object.keys(state.placed).filter(m=>!state.fixed.has(m)).length;
   if(mine>=2&&level().p.some(m=>!state.placed[m])){const r=solveFrom();if(!r&&!solveFrom.capped){say('doubt');return;}}
   say('good');}
@@ -717,9 +725,10 @@ const g=occ(null),rest=level().p.filter(n=>!state.placed[n]),res={},P={};
 
 const HINTMAX=()=>{const k=level().p.length;return Math.min(k<=5?3:k<=7?4:5,Math.floor(k*2/3));};
 const mineN=()=>Object.keys(state.placed).filter(m=>!state.fixed.has(m)).length;
-function updHint(){const h=$('hint');if(!h||!state)return;const left=HINTMAX()-(state.hints||0);
+function updHint(){const h=$('hint');if(!h||!state)return;if(KID&&!inAdv()){h.innerHTML='💡 提示 <small style="font-size:12px;opacity:.75">∞</small>';h.classList.toggle('off',state.done);return;}const left=HINTMAX()-(state.hints||0);
   h.innerHTML=`💡 提示 <small style="font-size:12px;opacity:.75">${Math.max(0,left)}/${HINTMAX()}</small>`;
   h.classList.toggle('off',state.done||left<=0||mineN()<2||!level().p.some(n=>!state.placed[n]));}
+SAY.kidno=['這裡不對喔～再試試別的地方','喔喔～換個地方看看','差一點！換一個位置'];
 SAY.early=['自己先放兩塊，提示才會上班','一塊都還沒放好就想偷看？想得美','先努力一下啦，至少放兩塊再說','提示說：你先證明你有在玩','放兩塊給我看看，我再考慮要不要幫你','還沒開始就想作弊，羊咩咩都看在眼裡👀'];
 SAY.used=['提示用完了，剩下靠你自己的腦袋🧠','這關的提示額度花光光囉，加油！','沒提示了啦，再要就只能輸入我很笨了🔰'];
 SAY.nohint=['你放的積木已經錯了，提示也救不了你','先把錯的拿起來，提示不幫人收爛攤子','這盤已經解不出來了，你還想提示什麼？','提示表示：自己放錯的自己處理','錯得很有自信耶，可惜還是錯','醒醒，這樣擺神仙來也解不出來','提示罷工：前面有積木放錯了','你是來考驗提示的極限嗎？','這局已經爛掉了，拿掉幾塊再來求我','不是提示不給力，是你擺得太有個性','放錯還想靠提示？天底下哪有這麼好的事','你已經走進死胡同了，提示不陪你撞牆','提示看完這盤，默默關機了','錯這麼明顯，連羊都看得出來','先承認有塊放錯，提示才會理你','這不是卡關，是你自己把路堵死了','提示：我拒絕為這個擺法負責','拜託，先拿起來一塊再說好嗎','我數到三，你把放錯的那塊拿起來','這樣擺還按提示，臉皮比我的毛還厚'];
@@ -727,6 +736,13 @@ let hintBusy=false;
 $('hint').onclick=()=>{if(state.done||hintBusy)return;if(!level().p.some(n=>!state.placed[n]))return;
   hintBusy=true;setTimeout(()=>{hintBusy=false;},600);
   const nope=k=>{say(k);SFX.bad();const h=$('hint');h.classList.remove('shakex');void h.offsetWidth;h.classList.add('shakex');};
+  if(KID&&!inAdv()){start();let r=solveFrom(),n,o,x,y;
+    if(r){n=Object.keys(r)[0];[o,x,y]=r[n];}
+    else{const L=level(),key=a=>a.map(c=>c[0]+','+c[1]).sort().join('|'),cur=m=>{const q=state.placed[m];return q?key(state.shape[m].map(c=>[q.x+c[0],q.y+c[1]])):'';};
+      n=L.p.find(m=>!state.fixed.has(m)&&cur(m)!==key(L.s[m]));if(!n)return;const S=L.s[n],mx=Math.min(...S.map(c=>c[0])),my=Math.min(...S.map(c=>c[1]));o=ALLOR[n].find(q=>key(q.map(c=>[mx+c[0],my+c[1]]))===key(S));x=mx;y=my;
+      const g=occ(null);for(const c of S){const m=g[c[1]][c[0]];if(m&&m!=='#'&&m!==n&&!state.fixed.has(m))delete state.placed[m];}}
+    state.shape[n]=o;state.placed[n]={x,y};sel=null;landN=n;SFX.hint();say('hint','這一塊放這裡！👍');render();
+    const Lb=$('layer').getBoundingClientRect();for(const c of o)sparkle(Lb.left+(x+c[0]+.5)*cs,Lb.top+(y+c[1]+.5)*cs,5,'#9fd8ff');checkWin();return;}
   if((state.hints||0)>=HINTMAX())return nope('used');
   if(mineN()<2)return nope('early');
   const r=solveFrom();
@@ -739,16 +755,16 @@ $('reset').onclick=()=>{state=newState();sel=null;freshTray=true;render();say('s
 /* ---------- 過關 ---------- */
 function checkWin(){if(state.done)return;const g=occ(null);if(g.some(r=>r.some(v=>!v)))return;
   state.final=performance.now()-state.t0+state.pen;state.done=true;autoUnfocus();const ms=state.final,k=level().p.length,st=starsFor(ms,k);
-  let note='';if(state.peek)note='<div>👀 這局有偷看答案，不列入最佳紀錄</div>';if(!RAND&&!state.peek){const best=LS.get('xoxo2-best',{});const old=best[LV];
+  let note='';const kidW=KID&&!inAdv();if(kidW)note='<div class="newrec">👶 好棒棒！你完成了！</div>';else if(state.peek)note='<div>👀 這局有偷看答案，不列入最佳紀錄</div>';if(!RAND&&!state.peek&&!kidW){const best=LS.get('xoxo2-best',{});const old=best[LV];
     if(!old||ms<old.ms){note=old?'<div class="newrec">🏆 新紀錄！快了 '+fmt(old.ms-ms)+'</div>':'<div class="newrec">🏆 第一次過關！</div>';best[LV]={ms,st:Math.max(st,old?old.st:0)};LS.set('xoxo2-best',best);}
     else{if(st>old.st){old.st=st;LS.set('xoxo2-best',best);}note='<div>最佳紀錄：'+fmt(old.ms)+'</div>';}}
   const [a,b]=TARGET(k);note+=`<div style="font-size:13px;color:#8a7560;margin-top:4px">⭐⭐⭐ ${a} 秒內　⭐⭐ ${b} 秒內</div>`;
-  const h=LS.get('xoxo2-hist',[]);h.unshift({lv:RAND?'隨機':(LV<NB?LV+1:'進階 '+(LV-NB+1)),ms,st,d:Date.now(),pk:state.peek?1:0});LS.set('xoxo2-hist',h.slice(0,10));
+  const h=LS.get('xoxo2-hist',[]);if(!(KID&&!inAdv()))h.unshift({lv:RAND?'隨機':(LV<NB?LV+1:'進階 '+(LV-NB+1)),ms,st,d:Date.now(),pk:state.peek?1:0});LS.set('xoxo2-hist',h.slice(0,10));
   $('winTime').textContent=fmt(ms);$('winNote').innerHTML=note+(state.pen?'<div style="font-size:13px;color:#8a7560">（含提示加時 '+state.pen/1000+' 秒）</div>':'');$('winT').textContent=rl(SAY.win);
   $('next').style.display=RAND||LV>=D.L.length-1?'none':'';if(RAND){$('next').style.display='';$('next').textContent='再來一題 ➜';}else $('next').textContent='下一關 ➜';
   $('board').classList.add('won');setTimeout(()=>$('board').classList.remove('won'),2500);say('win');SFX.win();buzz([40,60,40]);fireworks();
   const spans=[...$('stars3').children];spans.forEach(s=>s.classList.remove('on'));
-  setTimeout(()=>{$('winModal').classList.add('on');spans.forEach((s,i)=>{if(i<(state.peek?0:st))setTimeout(()=>{s.classList.add('on');tone(880+i*220,.18,'triangle',.14);},400+i*350);});},900);
+  setTimeout(()=>{$('winModal').classList.add('on');spans.forEach((s,i)=>{if(i<(KID&&!inAdv()?3:state.peek?0:st))setTimeout(()=>{s.classList.add('on');tone(880+i*220,.18,'triangle',.14);},400+i*350);});},900);
   renderHist();render();}
 $('again').onclick=()=>{closeAll();if(MODE==='k'){kLoad(K.lv);return;}state=newState();sel=null;freshTray=true;render();say('start');};
 $('next').onclick=()=>{closeAll();if(MODE==='k'){kLoad(K.lv+1);return;}if(RAND)randomGame();else go(LV+1);};
@@ -756,7 +772,8 @@ function go(i){RAND=null;LV=i;LS.set('xoxo2-lv',i);state=newState();sel=null;lay
 function randomGame(){RAND=rl(D.R);state=newState();sel=null;layout();drawGrid();freshTray=true;render();say('start',`隨機挑戰：${RAND.w}×${RAND.h}、${RAND.p.length} 塊積木！`);}
 /* ---------- 關卡選單、紀錄 ---------- */
 function pickSet(adv){const best=LS.get('xoxo2-best',{});let first=-1,any=-1;D.L.forEach((L,i)=>{if(!!L.a!==adv)return;if(any<0)any=i;if(first<0&&!best[i])first=i;});go(first>=0?first:any);}
-$('xtB').onclick=()=>{if(inAdv()||RAND)pickSet(false);};$('xtA').onclick=()=>{if(!inAdv())pickSet(true);};
+$('xtB').onclick=()=>{if(inAdv()||RAND||KID){KID=false;LS.set('xoxo2-kid',false);pickSet(false);}};$('xtA').onclick=()=>{if(!inAdv()){KID=false;LS.set('xoxo2-kid',false);pickSet(true);}};
+$('xtK').onclick=()=>{if(KID&&!inAdv())return;KID=true;LS.set('xoxo2-kid',true);go(0);say('start','👶 小孩版！放錯會出現大大的 ✖，提示可以一直按喔～');};
 function renderLevels(){const best=LS.get('xoxo2-best',{});$('levels').innerHTML='';const adv=RAND?false:inAdv();D.L.forEach((L,i)=>{if(!!L.a!==adv)return;const b=document.createElement('button');b.type='button';if(!RAND&&i===LV)b.className='cur';
   const r=best[i],st=r?r.st:0;b.innerHTML=`<b>${adv?'進階 '+(i-NB+1):i+1}</b><span class="st">${'⭐'.repeat(st)}${'☆'.repeat(3-st)}</span><small>${L.w}×${L.h}・${L.p.length} 塊</small><small>${r?fmt(r.ms):'尚未過關'}</small>`;
   b.onclick=()=>{closeAll();go(i);};$('levels').appendChild(b);});
