@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <title>新年智慧大挑戰</title>
-<meta name="claude:search" content="新年智慧大挑戰：網頁版 XOXO 拼圖遊戲。把印著 X 和 O 的彩色五格積木拖進盤面、只能旋轉不能翻面，讓 X 對 X、O 對 O 填滿整個盤面。15 關從 3 塊到 10 塊，有計時、三星評分、最佳紀錄、提示和會吐槽的羊咩咩小幫手，紅金新年主題。類似 IQ XOXO、五格骨牌拼圖。另有華容道滑塊遊戲：39 關，從小方塊到直、橫長條，把紅色大方塊滑到最下面出口過關，含經典橫刀立馬。">
+<meta name="claude:search" content="新年智慧大挑戰：網頁版 XOXO 拼圖遊戲。把印著 X 和 O 的彩色五格積木拖進盤面、只能旋轉不能翻面，讓 X 對 X、O 對 O 填滿整個盤面。15 關從 3 塊到 10 塊，有計時、三星評分、最佳紀錄、提示和會吐槽的羊咩咩小幫手，紅金新年主題。類似 IQ XOXO、五格骨牌拼圖。另有華容道滑塊遊戲：68 關，一開始排滿只留兩格空位，從小方塊到直、橫長條，把紅色大方塊滑到最下面出口過關，含經典橫刀立馬。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Noto+Sans+TC:wght@500;700;900&family=Noto+Serif+TC:wght@900&display=swap" rel="stylesheet">
 <style>
@@ -109,7 +109,7 @@ button:focus-visible{outline:3px solid #ffcf4a;outline-offset:2px}
 <div class="kwrap"><div class="kboard" id="kBoard"><div class="klayer" id="kLayer"></div><div class="ktarget" aria-hidden="true"></div></div><div class="kexit">▼ 出口 ▼</div></div>
 <div class="ctrls"><button id="kUndo" type="button">↶ 上一步</button><button id="kHint" type="button">💡 提示</button><button id="kReset" type="button">↺ 重來</button></div>
 <section class="recs"><h2>🏆 華容道最近成績</h2><div id="kHist"></div><button type="button" class="clr" id="kClr">🗑 清空華容道紀錄，完全重來</button></section>
-<p class="how">用手指把方塊往上下左右滑，一次可以滑好幾格；只能往一個方向走的方塊，點一下也會動。把紅色大方塊滑到最下面中間的出口就過關。步數越少星星越多。</p>
+<p class="how">用手指把方塊往上下左右滑，一次只能移動一格（喀噠！）；只能往一個方向走的方塊，點一下也會動。盤面一開始是滿的，只有兩格空位。把紅色大方塊滑到最下面中間的出口就過關。步數越少星星越多。</p>
 </div>
 </div>
 
@@ -141,6 +141,7 @@ button:focus-visible{outline:3px solid #ffcf4a;outline-offset:2px}
 .pv i.fx{outline:2px solid #222;outline-offset:-2px}
 .misc{position:absolute;border-radius:8px;background:rgba(255,40,60,.45);box-shadow:inset 0 0 0 3px #ff2a3d;pointer-events:none;animation:misb 1.1s ease-out forwards;z-index:5}@keyframes misb{0%,40%{opacity:1}100%{opacity:0}}
 body.mode-k .gx{display:none!important}body:not(.mode-k) .gk{display:none!important}
+#kLevels{grid-template-columns:repeat(4,minmax(0,1fr))}
 .tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:0 0 10px;background:rgba(0,0,0,.18);padding:4px;border-radius:16px}
 .tabs button{height:40px;border:0;border-radius:12px;background:transparent;color:#ffe3b0;font-weight:900;font-size:15px;cursor:pointer}
 .tabs button.on{background:var(--gold);color:var(--deep);box-shadow:0 3px 0 #b8860b}
@@ -587,7 +588,7 @@ fxSize();addEventListener('resize',()=>{fxSize();layout();render();});
 LV=Math.min(D.L.length-1,Math.max(0,LS.get('xoxo2-lv',0)|0));state=newState();layout();drawGrid();freshTray=true;render();renderHist();
 say('start',`第 ${LV+1} 關：${level().w}×${level().h}、${level().p.length} 塊積木。移動第一塊時開始計時！`);
 /* ================= 華容道 ================= */
-const KD=[{"k":"RR.SRR..........S...","o":4},{"k":"RR.SRR......SS......","o":6},{"k":"..RR.SRR..SS...S....","o":7},{"k":"RR..RR.......S.SSSS.","o":9},{"k":".SRRSSRR..SS..S.....","o":10},{"k":"RR..RRSS..S..SSS..SS","o":12},{"k":"..RR.SRRSSSSSSS..SS.","o":18},{"k":"RRSSRRS.SSSSS.SS.SS.","o":23},{"k":"RRS.RRSSSSSSSSSSS..S","o":28},{"k":"RRS.RRSSSSSSSSS.SSSS","o":34},{"k":"..RRSSRR...S...V..SV","o":8},{"k":"RR..RR.....SVVSSVVS.","o":11},{"k":"RRS.RRS.SS..S.VV.SVV","o":14},{"k":"....RRVVRRVVV.SSVSS.","o":16},{"k":".RRVSRRVSSSVS.SV..SS","o":20},{"k":"V.RRVVRRSV.S.VSSSV.S","o":22},{"k":".VRR.VRRSVV.SVVVSS.V","o":25},{"k":".SRR..RRS.SS..HH....","o":13},{"k":"HHRRS.RR.HH.S.SSS.S.","o":14},{"k":"RRS.RRS...SS..HHHHHH","o":20},{"k":"RR.SRR..SVHHVV.SV.S.","o":16},{"k":"RRHHRRVSS.V.SS.VS.SV","o":21},{"k":"VVRRVVRR..VSHHV..SSS","o":25},{"k":"V.SSV.RRHHRRVHH.V.SS","o":27},{"k":".SSVSRRVSRR.S.VVHHVV","o":34},{"k":"SRRS.RR..VV.VVVVVHHV","o":37},{"k":"RRV.RRVVVHHVVHH.SS..","o":39},{"k":"RRVVRRVVVSSVV..VHHS.","o":50},{"k":"RRVVRRVV.HHVVSSVV..S","o":55},{"k":"SVRRVVRRVSHHV.SSVS.S","o":61},{"k":"S.VVRRVVRRVSHHVS.SSS","o":69},{"k":"RRSSRR.SSVHHVVVSV.VS","o":79},{"k":"VSRRVSRRSSHHV.VVV.VV","o":92},{"k":"RRSSRRVV.VVVSVVSHHV.","o":101},{"k":"RRV.RRVV.SVVSVVSSVHH","o":108},{"k":"RRS.RRVVV.VVVSHHHHSS","o":115},{"k":"VRRVVRRVVHHVVSSVS..S","o":116,"nm":"橫刀立馬"},{"k":".SVSRRVSRR.SHHVVHHVV","o":129},{"k":".RRSVRR.VSHHVVHHVVSS","o":141}];
+const KD=[{"k":"SSSSSSSSSRRS.RRSSS.S","o":3},{"k":"SSSSSSSS.SSSRRSSRRS.","o":5},{"k":"SS.SSSSSSSSS.SRRSSRR","o":7},{"k":"SSSSSSSSRRS.RR.SSSSS","o":9},{"k":"SSSSSSSS.SRRSSRRSS.S","o":11},{"k":"SSSSSRRSSRRSS.S.SSSS","o":13},{"k":"SSSSSSRRSSRRSSS.SS.S","o":16},{"k":"SSSSRR.SRR.SSSSSSSSS","o":19},{"k":"SRRSSRRSS..SSSSSSSSS","o":23},{"k":"SSRRSSRRSS..SSSSSSSS","o":26},{"k":"RR.SRR.SSSSSSSSSSSSS","o":30},{"k":".SRRSSRRSSSSSSSS.SSS","o":35},{"k":"SSSSSRRSSRRSSSSV.S.V","o":14},{"k":"S.SVSRRVSRRVSS.VSSSS","o":18},{"k":"SS.SSSRRSSRRSV.SSVSS","o":22},{"k":"SSSSRRVVRRVVSSV.SSV.","o":24},{"k":"SRRSVRR.VSS.VSSSVSSS","o":28},{"k":"SVSS.VRRSSRR.VVVSVVV","o":30},{"k":"VSRRV.RRSSSVS.VVSSVS","o":36},{"k":"RR..RRSSSVVSVVVVVSSV","o":42},{"k":"VSS.VRRVVRRVV.VSSSVS","o":49},{"k":".SV.RRVVRRVVSSVSSSSS","o":52},{"k":"SHHSSRRS.RRSSSSSS.SS","o":16},{"k":"SSSSRRHHRRS..SSSSSHH","o":24},{"k":"SSSSSRRSSRRSS.HHSS.S","o":30},{"k":"SSRRSSRRHHHHSHHSS.S.","o":35},{"k":"RRSSRRSSSSHHSSS.HHS.","o":40},{"k":"SRR..RRSSSHHSSHHHHSS","o":55},{"k":"SHHSRRSSRR.VS.SVSSSS","o":18},{"k":".HHSSSRRSSRRV.SVVSSV","o":22},{"k":"SSV.RRV.RRSSSSHHSSSS","o":26},{"k":"VSSVVRRVSRRV.HHVS.SS","o":30},{"k":"RRHHRRSVSSSVVS.SV.SS","o":32},{"k":"SSSSRRSSRR.V.SSVHHSS","o":34},{"k":"HH.SVRRSVRRSVHHSVSS.","o":35},{"k":"RRSSRRSSS.HHVSSVVS.V","o":40},{"k":"RRSSRRSSSS.S.SSVSHHV","o":42},{"k":".SSSVRR.VRRSVHHVVSSV","o":45},{"k":"SSRRSSRRVSV.VSVSHH.S","o":48},{"k":"S.VSRRVVRRSVSHHSHHS.","o":48},{"k":"SSSSHHRRSSRR.S.VSSSV","o":50},{"k":"RRSSRRSVSVSV.VVSHHV.","o":55},{"k":"VRRVVRRVSHHS.SSSS.SS","o":57},{"k":"SVRRSVRRHHV.HHVSSS.S","o":60},{"k":"HH.VRRVVRRVV.SVVSSVS","o":60},{"k":"SSSVRR.VRRSS.SVVHHVV","o":62},{"k":"SRRSSRRSS.HHSVVSSVV.","o":63},{"k":"VSHHVVRRSVRRHHVS..VS","o":67},{"k":"SRRSSRRVHHSVSV.S.VHH","o":69},{"k":"VRR.VRRVSHHV.SVSSSVS","o":70},{"k":".RRSVRRSVVHHSVV.SSVS","o":77},{"k":".RRVSRRVVVSVVVSV.HHS","o":80},{"k":"S.RR.SRRSHHVSVVVSVVS","o":82},{"k":".VRRSVRRHHSSSHHV.SSV","o":82},{"k":"RR.SRRVSHHVS.SVVSSVV","o":91},{"k":".SHHRRV.RRVSVHHSVSHH","o":91},{"k":".VRRSVRRSVVVSVVV.HHS","o":95},{"k":"RRVSRRV.HHSVV.SVVSHH","o":100},{"k":"RRVSRRV..VHHVVVSVSVS","o":106},{"k":"VVRRVVRRSVSS.VV.HHVS","o":111},{"k":"VRRVVRRVVHHVVSSVS..S","o":116,"nm":"橫刀立馬"},{"k":"VRRVVRRV.VS.VVHHVSSS","o":117},{"k":".RRSSRRVSSVVHHVVHH.V","o":120},{"k":".SSSVRRVVRRV.HHSHHHH","o":131},{"k":"S.VVRRVVRRSVSHHVHHS.","o":138},{"k":"SSVSRRV.RRVVHHVVS.HH","o":154},{"k":"SRRSVRRSVHHSHHV.HHV.","o":163},{"k":"SRRS.RRVHH.VSVHHSVHH","o":168}];
 const KW=4,KH=5,KSZ={R:[2,2],V:[1,2],H:[2,1],S:[1,1]};
 var MODE='x';
 var K={lv:0,ps:[],moves:0,hist:[],t0:0,started:false,done:false,final:0,pen:0,hints:0,cs:64};
@@ -600,6 +601,7 @@ function kFree(p,dx,dy){const g=kOcc(K.ps,p.id),[w,h]=KSZ[p.t];let n=0;
   for(;;){const nx=p.x+dx*(n+1),ny=p.y+dy*(n+1);if(nx<0||ny<0||nx+w>KW||ny+h>KH)break;let ok=true;
     for(let yy=0;yy<h&&ok;yy++)for(let xx=0;xx<w;xx++)if(g[(ny+yy)*KW+nx+xx]!==-1){ok=false;break;}if(!ok)break;n++;}return n;}
 const kGoal=ps=>ps.some(p=>p.t==='R'&&p.x===1&&p.y===3);
+const kClick=()=>{const v=.9+Math.random()*.2;tone(1700*v,.022,'square',.045);tone(2600*v,.035,'triangle',.09,.035,3200*v);};
 /* 提示：從目前盤面 BFS 找最短解的下一步 */
 function kNext(key){const goal=k=>k[13]==='R'&&k[14]==='R'&&k[17]==='R'&&k[18]==='R'&&k[12]!=='R';
   if(goal(key))return null;const prev=new Map([[key,null]]);let q=[key];
@@ -609,7 +611,7 @@ function kNext(key){const goal=k=>k[13]==='R'&&k[14]==='R'&&k[17]==='R'&&k[18]==
         const op=p.x,oq=p.y;p.x=nx;p.y=ny;const v=kKey(ps);p.x=op;p.y=oq;if(prev.has(v))continue;prev.set(v,[u,op,oq,dx,dy,p.t]);
         if(goal(v)){let c=v,st=prev.get(c);while(st[0]!==key){c=st[0];st=prev.get(c);}return {x:st[1],y:st[2],dx:st[3],dy:st[4]};}nq.push(v);}}}
     q=nq;if(prev.size>400000)return undefined;}return undefined;}
-const KHMAX=()=>{const o=KD[K.lv].o;return o<20?3:o<60?4:5;};
+const KHMAX=()=>Math.max(3,Math.ceil(KD[K.lv].o*.15));
 const kStars=(mv,o)=>mv<=Math.ceil(o*1.3)?3:mv<=Math.ceil(o*2.2)?2:1;
 const kElapsed=()=>K.started?(K.done?K.final:performance.now()-K.t0+K.pen):0;
 function kStart(){ac();if(!K.started){K.started=true;K.t0=performance.now();}}
@@ -628,15 +630,15 @@ function kRender(full){const L=$('kLayer');if(full){L.innerHTML='';for(const p o
   const m=$('kMv');if(m)m.textContent=K.moves;}
 function kHintBtn(){const h=$('kHint'),left=KHMAX()-K.hints;h.innerHTML=`💡 提示 <small style="font-size:12px;opacity:.75">${Math.max(0,left)}/${KHMAX()}</small>`;h.classList.toggle('off',K.done||left<=0);}
 let kSayN=0;
-function kMoved(p,n,dx,dy){K.hist.push({id:p.id,x:p.x-dx*n,y:p.y-dy*n,n});K.moves+=n;kStart();SFX.place();buzz(12);kRender(false);
+function kMoved(p,n,dx,dy){K.hist.push({id:p.id,x:p.x-dx*n,y:p.y-dy*n,n});K.moves+=n;kStart();kClick();buzz(8);kRender(false);
   if(kGoal(K.ps)){kWin();return;}
   const r=K.ps.find(q=>q.t==='R');kSayN+=n;
   if(p.t==='R'&&r.y===3&&Math.random()<.7)say('knear');else if(kSayN>=7){kSayN=0;if(Math.random()<.55)say('kmove');}}
 function kBind(el,p){let st=null;
-  el.addEventListener('pointerdown',e=>{if(K.done||MODE!=='k')return;e.preventDefault();el.setPointerCapture(e.pointerId);st={x:e.clientX,y:e.clientY,ax:null,max:{r:kFree(p,1,0),l:kFree(p,-1,0),d:kFree(p,0,1),u:kFree(p,0,-1)},off:0};el.classList.add('drag');SFX.pick();});
+  el.addEventListener('pointerdown',e=>{if(K.done||MODE!=='k')return;e.preventDefault();el.setPointerCapture(e.pointerId);st={x:e.clientX,y:e.clientY,ax:null,max:{r:kFree(p,1,0),l:kFree(p,-1,0),d:kFree(p,0,1),u:kFree(p,0,-1)},off:0};el.classList.add('drag');ac();});
   el.addEventListener('pointermove',e=>{if(!st)return;const ddx=e.clientX-st.x,ddy=e.clientY-st.y;
     if(!st.ax){if(Math.hypot(ddx,ddy)<8)return;st.ax=Math.abs(ddx)>Math.abs(ddy)?'x':'y';}
-    const d=st.ax==='x'?ddx:ddy,lim=st.ax==='x'?(d>0?st.max.r:st.max.l):(d>0?st.max.d:st.max.u);
+    const d=st.ax==='x'?ddx:ddy,lim=Math.min(1,st.ax==='x'?(d>0?st.max.r:st.max.l):(d>0?st.max.d:st.max.u));
     let off=Math.max(-lim*K.cs,Math.min(lim*K.cs,d));if(lim===0)off=Math.sign(d)*Math.min(6,Math.abs(d)*.15);st.off=off;
     el.style.transform=`translate(${p.x*K.cs+(st.ax==='x'?off:0)}px,${p.y*K.cs+(st.ax==='y'?off:0)}px)`;});
   const end=e=>{if(!st)return;el.classList.remove('drag');const s=st;st=null;
@@ -645,7 +647,7 @@ function kBind(el,p){let st=null;
       if(dirs.length===1){const [dx,dy]=dirs[0];p.x+=dx;p.y+=dy;kMoved(p,1,dx,dy);}
       else if(!dirs.length){SFX.bad();el.animate([{translate:'0 0'},{translate:'4px 0'},{translate:'-4px 0'},{translate:'0 0'}],{duration:220});say('kblock');kRender(false);}
       else{say('ktap');kRender(false);}return;}
-    const n=Math.round(s.off/K.cs);
+    const n=Math.abs(s.off)>K.cs*.3?Math.sign(s.off):0;
     if(n===0){if(Math.abs(s.off)<7&&Math.abs(s.ax==='x'?e.clientX-s.x:e.clientY-s.y)>20){SFX.bad();say('kblock');}kRender(false);return;}
     const dx=s.ax==='x'?Math.sign(n):0,dy=s.ax==='y'?Math.sign(n):0;p.x+=dx*Math.abs(n);p.y+=dy*Math.abs(n);kMoved(p,Math.abs(n),dx,dy);};
   el.addEventListener('pointerup',end);el.addEventListener('pointercancel',end);}
@@ -676,7 +678,7 @@ let kHintBusy=false;
 $('kHint').onclick=()=>{if(K.done||kHintBusy)return;
   const nope=k=>{say(k);SFX.bad();const b=$('kHint');b.classList.remove('shakex');void b.offsetWidth;b.classList.add('shakex');};
   if(K.hints>=KHMAX())return nope('kused');
-  kHintBusy=true;$('kHint').classList.add('off');
+  kHintBusy=true;$('kHint').classList.add('off');$('kHint').innerHTML='🤔 想一下…';
   setTimeout(()=>{const m=kNext(kKey(K.ps));kHintBusy=false;
     if(!m){kHintBtn();return nope('stuck');}
     const p=K.ps.find(q=>q.x===m.x&&q.y===m.y);if(!p){kHintBtn();return;}
