@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <title>新年智慧大挑戰</title>
-<meta name="claude:search" content="新年智慧大挑戰：網頁版 XOXO 拼圖遊戲。把印著 X 和 O 的彩色五格積木拖進盤面、只能旋轉不能翻面，讓 X 對 X、O 對 O 填滿整個盤面。15 關從 3 塊到 10 塊，有計時、三星評分、最佳紀錄、提示和會吐槽的羊咩咩小幫手，紅金新年主題。類似 IQ XOXO、五格骨牌拼圖。另有華容道滑塊遊戲：68 關，一開始排滿只留兩格空位，從小方塊到直、橫長條，把紅色大方塊滑到最下面出口過關，含經典橫刀立馬。">
+<meta name="claude:search" content="新年智慧大挑戰：網頁版 XOXO 拼圖遊戲。把印著 X 和 O 的彩色五格積木拖進盤面、只能旋轉不能翻面，讓 X 對 X、O 對 O 填滿整個盤面。15 關從 3 塊到 10 塊，有計時、三星評分、最佳紀錄、提示和會吐槽的羊咩咩小幫手，紅金新年主題。類似 IQ XOXO、五格骨牌拼圖。另有華容道滑塊遊戲：150 關，一開始排滿只留兩格空位，從小方塊到直、橫長條，把紅色大方塊滑到最下面出口過關，含經典橫刀立馬。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Noto+Sans+TC:wght@500;700;900&family=Noto+Serif+TC:wght@900&display=swap" rel="stylesheet">
 <style>
@@ -106,7 +106,7 @@ button:focus-visible{outline:3px solid #ffcf4a;outline-offset:2px}
 <section class="recs gx"><h2>🏆 最近成績</h2><div id="hist"></div><button type="button" class="clr" id="clrBtn">🗑 清空所有紀錄，完全重來</button></section>
 <p class="how gx">拖曳積木放進盤面；點一下選取，再按旋轉（或對同一塊再點一下）。積木不能翻面。點盤面上的積木可以拿起來重放。</p>
 <div class="gk">
-<div class="kwrap"><div class="kboard" id="kBoard"><div class="klayer" id="kLayer"></div><div class="ktarget" aria-hidden="true"></div></div><div class="kexit">▼ 出口 ▼</div></div>
+<div class="kwrap"><div class="kboard" id="kBoard"><div class="klayer" id="kLayer"></div></div><div class="kexit">🏠 紅紅要從這裡回家 🏠</div></div>
 <div class="ctrls"><button id="kUndo" type="button">↶ 上一步</button><button id="kHint" type="button">💡 提示</button><button id="kReset" type="button">↺ 重來</button></div>
 <section class="recs"><h2>🏆 華容道最近成績</h2><div id="kHist"></div><button type="button" class="clr" id="kClr">🗑 清空華容道紀錄，完全重來</button></section>
 <p class="how">用手指把方塊往上下左右滑，一次可以滑一格或兩格，滑幾格就算幾步（喀噠！）；只能往一個方向走的方塊，點一下也會動。盤面一開始是滿的，只有兩格空位。把紅色大方塊滑到最下面中間的出口就過關。步數越少星星越多。</p>
@@ -146,22 +146,34 @@ body.mode-k .gx{display:none!important}body:not(.mode-k) .gk{display:none!import
 .tabs button{height:40px;border:0;border-radius:12px;background:transparent;color:#ffe3b0;font-weight:900;font-size:15px;cursor:pointer}
 .tabs button.on{background:var(--gold);color:var(--deep);box-shadow:0 3px 0 #b8860b}
 .kwrap{display:flex;flex-direction:column;align-items:center;margin:4px 0 0}
-.kboard{position:relative;padding:10px;background:linear-gradient(#2a2a31,#17171b);border-radius:24px;box-shadow:0 12px 26px rgba(40,0,0,.45),inset 0 2px 0 rgba(255,255,255,.12)}
-.klayer{position:relative;width:calc(var(--kc)*4);height:calc(var(--kc)*5);background:repeating-linear-gradient(90deg,transparent 0 calc(var(--kc) - 1px),rgba(255,255,255,.05) 0 var(--kc)),repeating-linear-gradient(transparent 0 calc(var(--kc) - 1px),rgba(255,255,255,.05) 0 var(--kc));border-radius:14px;z-index:1}
-.ktarget{position:absolute;left:calc(10px + var(--kc));top:calc(10px + var(--kc)*3);width:calc(var(--kc)*2);height:calc(var(--kc)*2);border:3px dashed rgba(255,255,255,.35);border-radius:16px;box-sizing:border-box;pointer-events:none;z-index:0}
-.ktarget::after{content:"◎";position:absolute;inset:0;display:grid;place-items:center;font-size:calc(var(--kc)*.9);color:rgba(255,255,255,.12)}
-.kexit{margin-top:6px;color:#ffe3b0;font-weight:900;letter-spacing:2px;font-size:14px}
-.kp{position:absolute;left:0;top:0;transition:transform .14s ease-out;touch-action:none;cursor:grab;--c:#ffc21a;--d:#d99a00}
-.kp::before{content:"";position:absolute;inset:3px;border-radius:12px;background:linear-gradient(var(--c),var(--d));box-shadow:inset 0 -5px 0 rgba(0,0,0,.2),inset 0 3px 0 rgba(255,255,255,.4),0 3px 6px rgba(0,0,0,.35)}
-.kp.kR{--c:#f2453b;--d:#c8221a}.kp.kV,.kp.kH{--c:#3b8bff;--d:#1f62d1}
-.kp.drag{transition:none;z-index:5;filter:brightness(1.08)}
-.kp i{position:absolute;pointer-events:none}
-.kring{inset:22%;border-radius:50%;border:4px solid rgba(255,255,255,.35);box-shadow:inset 0 0 0 calc(var(--kc)*.18) rgba(0,0,0,.06)}
-.kring::after{content:"";position:absolute;inset:38%;border-radius:50%;background:rgba(255,255,255,.35)}
-.kdia{inset:26%;border:3px solid rgba(255,255,255,.45);border-radius:6px;transform:rotate(45deg) scale(.8)}
-.kline{inset:20% 40%;border-radius:9px;border:3px solid rgba(255,255,255,.3)}
-.kH .kline{inset:40% 20%}
-.khl{animation:khl 1.2s}@keyframes khl{0%,60%{filter:drop-shadow(0 0 10px #9fe0ff) drop-shadow(0 0 4px #fff)}}
+.kboard{position:relative;padding:12px;background:radial-gradient(circle at 25% 25%,rgba(255,255,255,.55) 0 3px,transparent 4px) 0 0/22px 22px,linear-gradient(#ffd3e1,#ffb8cf);border-radius:30px;box-shadow:0 10px 0 #e98aa9,0 18px 28px rgba(80,0,20,.35),inset 0 3px 0 rgba(255,255,255,.7)}
+.kboard::after{content:"";position:absolute;left:calc(12px + var(--kc));bottom:0;width:calc(var(--kc)*2);height:12px;background:#fff7ee;border-radius:0 0 10px 10px}
+.klayer{position:relative;width:calc(var(--kc)*4);height:calc(var(--kc)*5);background:radial-gradient(circle,rgba(233,150,175,.35) 0 2px,transparent 3px) calc(var(--kc)/2) calc(var(--kc)/2)/var(--kc) var(--kc),#fff7ee;border-radius:18px;box-shadow:inset 0 3px 8px rgba(200,100,130,.25);z-index:1}
+.ktg{position:absolute;left:var(--kc);top:calc(var(--kc)*3);width:calc(var(--kc)*2);height:calc(var(--kc)*2);border:3px dashed #ff8fb0;border-radius:18px;box-sizing:border-box;pointer-events:none;z-index:0;opacity:.8}
+.kexit{margin-top:14px;color:#fff;font-weight:900;font-size:14px;background:#ff7fa5;padding:5px 14px;border-radius:99px;box-shadow:0 3px 0 #d9577f}
+.kp{position:absolute;left:0;top:0;transition:transform .15s cubic-bezier(.3,1.4,.5,1);touch-action:none;cursor:grab;z-index:3}
+.kp::before{content:"";position:absolute;inset:3px;border-radius:16px;background:linear-gradient(160deg,var(--c),var(--d));box-shadow:inset 0 -6px 0 rgba(0,0,0,.12),inset 0 4px 0 rgba(255,255,255,.55),0 3px 0 rgba(120,40,60,.18),0 0 0 2px rgba(255,255,255,.8)}
+.kp::after{content:"";position:absolute;left:14%;top:10%;width:22%;height:9%;max-height:10px;border-radius:99px;background:rgba(255,255,255,.6)}
+.kp.drag{transition:none;z-index:6}
+.kp.drag::before{box-shadow:inset 0 -6px 0 rgba(0,0,0,.12),inset 0 4px 0 rgba(255,255,255,.55),0 8px 14px rgba(120,40,60,.3),0 0 0 3px #fff}
+.kp i{position:absolute;pointer-events:none;font-style:normal}
+.kf{left:50%;top:52%;width:calc(var(--s)*.62);height:calc(var(--s)*.4);transform:translate(-50%,-50%)}
+.kf b{position:absolute;display:block}
+.kf .e{top:6%;width:calc(var(--s)*.12);height:calc(var(--s)*.15);background:#4a3038;border-radius:50%;animation:kblink 4.6s infinite}
+.kf .e::after{content:"";position:absolute;left:18%;top:14%;width:38%;height:38%;background:#fff;border-radius:50%}
+.kf .e.l{left:12%}.kf .e.r{right:12%}
+.kf .m{left:50%;top:44%;width:calc(var(--s)*.13);height:calc(var(--s)*.07);border:calc(var(--s)*.028) solid #4a3038;border-top:0;border-radius:0 0 99px 99px;transform:translateX(-50%)}
+.kf .c{top:46%;width:calc(var(--s)*.13);height:calc(var(--s)*.075);background:rgba(255,105,140,.5);border-radius:50%}
+.kf .c.l{left:-2%}.kf .c.r{right:-2%}
+@keyframes kblink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.12)}}
+.kp.drag .kf .e{transform:scaleY(.45);border-radius:50% 50% 30% 30%;animation:none}
+.kp.drag .kf .m{height:calc(var(--s)*.1);background:#ff6f8d}
+.kp.ouch .kf .e{animation:none;height:calc(var(--s)*.035);border-radius:3px;top:16%}
+.kp.ouch .kf .m{border:calc(var(--s)*.028) solid #4a3038;border-bottom:0;border-radius:99px 99px 0 0;top:52%}
+.kp.ouch{animation:kouch .4s}@keyframes kouch{25%{margin-left:-4px}75%{margin-left:4px}}
+.kcrown{left:50%;top:6%;transform:translateX(-50%) rotate(-8deg);font-size:calc(var(--kc)*.42);filter:drop-shadow(0 2px 0 rgba(0,0,0,.15))}
+.kR .kf{top:58%}
+.khl{animation:khl 1.2s}@keyframes khl{0%,60%{filter:drop-shadow(0 0 10px #fff3a0) drop-shadow(0 0 4px #fff)}}
 #fx{position:fixed;inset:0;z-index:90;pointer-events:none;width:100%;height:100%}
 </style>
 <div class="modal" id="lvModal" role="dialog" aria-modal="true" aria-labelledby="lvT"><div class="box"><h2 id="lvT">選擇關卡</h2><div class="levels" id="levels"></div>
@@ -596,7 +608,7 @@ fxSize();addEventListener('resize',()=>{fxSize();layout();render();});
 LV=Math.min(D.L.length-1,Math.max(0,LS.get('xoxo2-lv',0)|0));state=newState();layout();drawGrid();freshTray=true;render();renderHist();
 say('start',`第 ${LV+1} 關：${level().w}×${level().h}、${level().p.length} 塊積木。移動第一塊時開始計時！`);
 /* ================= 華容道 ================= */
-const KD=[{"k":"SSSSSSSSSRRS.RRSSS.S","o":3},{"k":"SSSSSSSS.SSSRRSSRRS.","o":5},{"k":"SS.SSSSSSSSS.SRRSSRR","o":7},{"k":"SSSSSSSSRRS.RR.SSSSS","o":9},{"k":"SSSSSSSS.SRRSSRRSS.S","o":11},{"k":"SSSSSRRSSRRSS.S.SSSS","o":13},{"k":"SSSSSSRRSSRRSSS.SS.S","o":16},{"k":"SSSSRR.SRR.SSSSSSSSS","o":19},{"k":"SRRSSRRSS..SSSSSSSSS","o":23},{"k":"SSRRSSRRSS..SSSSSSSS","o":26},{"k":"RR.SRR.SSSSSSSSSSSSS","o":30},{"k":".SRRSSRRSSSSSSSS.SSS","o":35},{"k":"SSSSSRRSSRRSSSSV.S.V","o":14},{"k":"S.SVSRRVSRRVSS.VSSSS","o":18},{"k":"SS.SSSRRSSRRSV.SSVSS","o":22},{"k":"SSSSRRVVRRVVSSV.SSV.","o":24},{"k":"SRRSVRR.VSS.VSSSVSSS","o":28},{"k":"SVSS.VRRSSRR.VVVSVVV","o":30},{"k":"VSRRV.RRSSSVS.VVSSVS","o":36},{"k":"RR..RRSSSVVSVVVVVSSV","o":42},{"k":"VSS.VRRVVRRVV.VSSSVS","o":49},{"k":".SV.RRVVRRVVSSVSSSSS","o":52},{"k":"SHHSSRRS.RRSSSSSS.SS","o":16},{"k":"SSSSRRHHRRS..SSSSSHH","o":24},{"k":"SSSSSRRSSRRSS.HHSS.S","o":30},{"k":"SSRRSSRRHHHHSHHSS.S.","o":35},{"k":"RRSSRRSSSSHHSSS.HHS.","o":40},{"k":"SRR..RRSSSHHSSHHHHSS","o":55},{"k":"SHHSRRSSRR.VS.SVSSSS","o":18},{"k":".HHSSSRRSSRRV.SVVSSV","o":22},{"k":"SSV.RRV.RRSSSSHHSSSS","o":26},{"k":"VSSVVRRVSRRV.HHVS.SS","o":30},{"k":"RRHHRRSVSSSVVS.SV.SS","o":32},{"k":"SSSSRRSSRR.V.SSVHHSS","o":34},{"k":"HH.SVRRSVRRSVHHSVSS.","o":35},{"k":"RRSSRRSSS.HHVSSVVS.V","o":40},{"k":"RRSSRRSSSS.S.SSVSHHV","o":42},{"k":".SSSVRR.VRRSVHHVVSSV","o":45},{"k":"SSRRSSRRVSV.VSVSHH.S","o":48},{"k":"S.VSRRVVRRSVSHHSHHS.","o":48},{"k":"SSSSHHRRSSRR.S.VSSSV","o":50},{"k":"RRSSRRSVSVSV.VVSHHV.","o":55},{"k":"VRRVVRRVSHHS.SSSS.SS","o":57},{"k":"SVRRSVRRHHV.HHVSSS.S","o":60},{"k":"HH.VRRVVRRVV.SVVSSVS","o":60},{"k":"SSSVRR.VRRSS.SVVHHVV","o":62},{"k":"SRRSSRRSS.HHSVVSSVV.","o":63},{"k":"VSHHVVRRSVRRHHVS..VS","o":67},{"k":"SRRSSRRVHHSVSV.S.VHH","o":69},{"k":"VRR.VRRVSHHV.SVSSSVS","o":70},{"k":".RRSVRRSVVHHSVV.SSVS","o":77},{"k":".RRVSRRVVVSVVVSV.HHS","o":80},{"k":"S.RR.SRRSHHVSVVVSVVS","o":82},{"k":".VRRSVRRHHSSSHHV.SSV","o":82},{"k":"RR.SRRVSHHVS.SVVSSVV","o":91},{"k":".SHHRRV.RRVSVHHSVSHH","o":91},{"k":".VRRSVRRSVVVSVVV.HHS","o":95},{"k":"RRVSRRV.HHSVV.SVVSHH","o":100},{"k":"RRVSRRV..VHHVVVSVSVS","o":106},{"k":"VVRRVVRRSVSS.VV.HHVS","o":111},{"k":"VRRVVRRVVHHVVSSVS..S","o":116,"nm":"橫刀立馬"},{"k":"VRRVVRRV.VS.VVHHVSSS","o":117},{"k":".RRSSRRVSSVVHHVVHH.V","o":120},{"k":".SSSVRRVVRRV.HHSHHHH","o":131},{"k":"S.VVRRVVRRSVSHHVHHS.","o":138},{"k":"SSVSRRV.RRVVHHVVS.HH","o":154},{"k":"SRRSVRRSVHHSHHV.HHV.","o":163},{"k":"SRRS.RRVHH.VSVHHSVHH","o":168}];
+const KD=[{"k":"SSSSS.SSSSSSSSRRS.RR","o":3},{"k":"SSS.SSSSSSSSRRSSRR.S","o":5},{"k":"SSSSSSS.SRRSSRRS.SSS","o":6},{"k":"SSSSSSSSSSRRSSRRSS..","o":8},{"k":"SSSSSSSSRR.SRRSSSS.S","o":9},{"k":"SSS.SSS.SSSSSSRRSSRR","o":11},{"k":"SSSSSRRSSRRSS..SSSSS","o":12},{"k":"SS.SSS.SSRRSSRRSSSSS","o":13},{"k":"SS..SSSSSSRRSSRRSSSS","o":16},{"k":"SSSSSSRRS.RRSSS.SSSS","o":17},{"k":"SSSSRRS.RRSS.SSSSSSS","o":19},{"k":"SSS.SRR.SRRSSSSSSSSS","o":20},{"k":"SRRSSRRSS..SSSSSSSSS","o":23},{"k":".SSSRRSSRRSSSSSSS.SS","o":23},{"k":"SSS.SSRRSSRRSSSS.SSS","o":25},{"k":"RRSSRRSS.S.SSSSSSSSS","o":27},{"k":"SSRRSSRR.SS.SSSSSSSS","o":28},{"k":"SRR.SRRSSSSSSSSSSSS.","o":30},{"k":"SSRRSSRRSSSSSSS..SSS","o":31},{"k":"S.RRSSRRSSSS.SSSSSSS","o":33},{"k":"RRS.RRSSSSSSSSS.SSSS","o":34},{"k":".SRRSSRRSSSSSSSS.SSS","o":35},{"k":"SSSSVRRSVRRS.S.SSSSS","o":14},{"k":"SSSS.RRSSRRSSVSS.VSS","o":16},{"k":".SSSSRRSSRRSV.SSVSSS","o":17},{"k":"VSS.VRRV.RRVVSSSVSSS","o":19},{"k":"SSSS.SRRSSRRSVS.SVSS","o":20},{"k":"SS.VRR.VRRVSSSVSSSSS","o":22},{"k":"SSSSRRVVRRVVSSV.SSV.","o":24},{"k":"SSSSSSRRSSRRS.SVSS.V","o":25},{"k":"SSRRSSRRSS.SSSV.SSVS","o":27},{"k":"SRRSSRRVSSSVVS.SV.SS","o":28},{"k":"RRSSRRSVSSSVSSSV..SV","o":30},{"k":"SSSSVRRSVRRSSV.SSV.S","o":32},{"k":"RR.SRRSVSVSVSVSSSS.S","o":33},{"k":"S.RRSVRRVVSSVSSSS.SS","o":35},{"k":"VSRRV.RRVSSSVVSVSV.V","o":36},{"k":"SVRRVVRRVSSS.SVVS.VV","o":38},{"k":"SRRVVRRVV..SSSSSSSSS","o":40},{"k":"RRV.RRVS.SSVVSSVVSSS","o":41},{"k":"RRV.RRVSSSSVV.VVVSVS","o":43},{"k":"RRVVRRVVSSVVSSVVSS..","o":44},{"k":"S.SVVRRVVRRSVSV.VSVS","o":46},{"k":".SSSVRRVVRRV.VVSSVVS","o":48},{"k":"VSS.VRRVVRRVV.VSSSVS","o":49},{"k":".SSSVRRVVRRVSVSVSV.V","o":51},{"k":"S.VVRRVVRRSVSVSVSV.S","o":52},{"k":"SSSVRRVVRRVSV.V.VSVS","o":54},{"k":"HHSSSRRSSRRSSS..SSSS","o":14},{"k":"HHSSSSRRSSRRSSSSSS..","o":17},{"k":"SHH.SRRSSRR.SSSSSSSS","o":19},{"k":"SHH.RRSSRRSSS.SSSSSS","o":21},{"k":".SHHSSRR.SRRHHSSSSSS","o":24},{"k":"SSSSSSRRSSRRSSHH.S.S","o":27},{"k":"HHHHS.RR.SRRSSSSHHSS","o":30},{"k":"SS.SSSRRSSRRSHHS.SSS","o":32},{"k":"RRSSRRSSHHS.SSSS.SSS","o":35},{"k":"RRSSRRSS.HHSSSS.SSHH","o":37},{"k":".SRR.SRRHHHHSSSSSHHS","o":40},{"k":".RRSSRRSSSS.SSSSSHHS","o":42},{"k":".RRS.RRSSSHHSSSSSHHS","o":45},{"k":"SRR.SRRS.SHHSHHSSHHS","o":48},{"k":"SRRSSRRSSHH.HHS.SSHH","o":50},{"k":"S.RRSSRRHHSSHHSS.SHH","o":53},{"k":"SRR..RRSSSHHSSHHHHSS","o":55},{"k":"SRRSSRR.SSHHSSHHSHH.","o":58},{"k":"SHHS.RRSVRRSVVSV.VSV","o":16},{"k":"HHSV.RRVSRRS.VSSSVSS","o":18},{"k":"SHH..RRSVRRSVSSSSSSS","o":20},{"k":"SHH.SRRV.RRVSVSVSVSV","o":22},{"k":"HH..RRVSRRVSSSSVSSSV","o":24},{"k":"SHH.RRS.RRSSSSVSSSVS","o":26},{"k":"HHSSVRRSVRRVHHSV..SS","o":28},{"k":".SHHSSRRVVRRVVVS.SVS","o":29},{"k":"HHHHSRRVSRRVSVS.SV.S","o":31},{"k":"HHS.RRVVRRVVSV.SSVSS","o":33},{"k":"SSRRHHRRSVS..VSSSSSS","o":35},{"k":"HHV.RRV.RRSSHHVSSSVS","o":37},{"k":"HHSS.RRVSRRVSSVSHHV.","o":39},{"k":"SRRSVRRSVSSSSSSS.HH.","o":41},{"k":"SRRVSRRVS.HHSSSSSSS.","o":43},{"k":"RRHHRRS.SV.SSVVSHHVS","o":45},{"k":"SS.VSRRVSRR.SVSSSVHH","o":47},{"k":"SVRR.VRRSVSSSVHHHH.S","o":49},{"k":".RRS.RRSVSVSVSVSHHSS","o":51},{"k":".VRRVVRRVSSVSS.VHHSS","o":53},{"k":"RRVSRRVSV.SSVVS.SVHH","o":54},{"k":"SSRRS.RRHHSVSV.VSVSS","o":56},{"k":".SSSRRV.RRVSVSHHVSHH","o":58},{"k":".VRR.VRRSVSVSVSVSHHS","o":60},{"k":"SVRRSVRRHHV.HHVSSS.S","o":60},{"k":"RR.VRRSVS.VSHHVSHHSS","o":62},{"k":"RRSSRR.VHHSV.VSSSVHH","o":63},{"k":".RRSVRRVVSSVSSHHHH.S","o":64},{"k":"VSRRVSRR.SHHHHV.SSVS","o":65},{"k":"SRRSSRRSSHHV.VVV.VVS","o":66},{"k":"SVRRSVRRHH.VSHHVSSS.","o":68},{"k":"SRRVSRRVHHVS.SVV.SSV","o":68},{"k":"RRHHRR.S.HHSVHHVVSSV","o":68},{"k":".RRSVRRSVSHHHHV.SSVS","o":69},{"k":"SRRSSRR.HHVS.VVVSVSV","o":69},{"k":"SRRSSRRVHHSVSV.S.VHH","o":69},{"k":"VRR.VRRVSHHV.SVSSSVS","o":70},{"k":"RRVSRRVV.HHVSVSS.VSS","o":70},{"k":"VRRSVRR.VSVSVVVS.VHH","o":70},{"k":"RRV.RRVSSVHHVVSSVSS.","o":71},{"k":"V..SVRRVSRRVVSSVVHHV","o":72},{"k":".RRSSRRVSHHV.VHHSVSS","o":73},{"k":"VVRRVVRR.HHSSSS.HHHH","o":75},{"k":".RRSVRRSVVHHSVV.SSVS","o":77},{"k":"SHHVRRSVRRSSHHVV..VV","o":78},{"k":"VSRRVSRR.VSSVV.VVHHV","o":81},{"k":"S.RR.SRRSHHVSVVVSVVS","o":82},{"k":".VRRSVRRHHSSSHHV.SSV","o":82},{"k":"RRVSRRVVSVVVSVVSHH..","o":83},{"k":"RR.VRR.VVSVSVSVVSHHV","o":86},{"k":"HHRR.VRRVVS.VSVSHHVS","o":88},{"k":"RR.SRRVSHHVS.SVVSSVV","o":91},{"k":"VSRRVSRRVSHHV.VVS.VV","o":91},{"k":"SVRR.VRRVHHSVSHHS.HH","o":93},{"k":"SRR.VRRVVS.VHHVSHHVS","o":96},{"k":".RRSVRRVVVSVVVS.VSHH","o":99},{"k":"RR.SRRVVHHVVSHH.SSHH","o":101},{"k":".RRS.RRSSHHVHHVVHHVS","o":104},{"k":"RRVSRRV..VHHVVVSVSVS","o":106},{"k":"SSSSV.RRV.RRVHHVVHHV","o":109},{"k":"VVRRVVRRSVSS.VV.HHVS","o":111},{"k":"RRVSRRVV.VSV.VHHHHSS","o":114},{"k":"VRRVVRRVVHHVVSSVS..S","o":116,"nm":"橫刀立馬"},{"k":"VVRRVVRRSVHHSVHH.S.S","o":117},{"k":"VRRSVRRSHHHHHHVS..VS","o":119},{"k":"VRR.VRRSSHHSSHHVHH.V","o":120},{"k":".RRSSRRVSSVVHHVVHH.V","o":120},{"k":"RR..RRSVSSVVHHVVHHSV","o":121},{"k":"SRRV.RRVVHHSVHH.HHSS","o":121},{"k":"RR.VRRVVHHVS.SSVHHSV","o":124},{"k":"V.RRVVRRVVSSV.HHSHHS","o":125},{"k":"VRR.VRRSHHVSHHV.SSHH","o":126},{"k":"SSS.VRR.VRRSVVHHVVHH","o":127},{"k":"RRV.RRVSHHVVHHVV.SSS","o":128},{"k":"RRVVRRVV..SVHHSVSSHH","o":129},{"k":".RR.SRRSSHHVVHHVVHHS","o":131},{"k":".SSSVRRVVRRV.HHSHHHH","o":131},{"k":"RRVSRRV.VHHSVHH.HHSS","o":134},{"k":"RRVSRRVSSHHV.SVVHHV.","o":135},{"k":"VV.SVVRRVSRRVHHS.SHH","o":138},{"k":"SVSS.VRR.VRRVVHHVHHS","o":152},{"k":"SSVSRRV.RRVVHHVVS.HH","o":154},{"k":"SRRSVRRSVHHSHHV.HHV.","o":163},{"k":"SRRS.RRVHH.VSVHHSVHH","o":168}];
 const KW=4,KH=5,KSZ={R:[2,2],V:[1,2],H:[2,1],S:[1,1]};
 var MODE='x';
 var K={lv:0,ps:[],moves:0,hist:[],t0:0,started:false,done:false,final:0,pen:0,hints:0,cs:64};
@@ -623,7 +635,7 @@ const KHMAX=()=>Math.max(3,Math.ceil(KD[K.lv].o*.15));
 const kStars=(mv,o)=>mv<=Math.ceil(o*1.3)?3:mv<=Math.ceil(o*2.2)?2:1;
 const kElapsed=()=>K.started?(K.done?K.final:performance.now()-K.t0+K.pen):0;
 function kStart(){ac();if(!K.started){K.started=true;K.t0=performance.now();}}
-function kTier(i){const ps=kParse(KD[i].k);const v=ps.some(p=>p.t==='V'),h=ps.some(p=>p.t==='H');return h&&v?'直＋橫長條':h?'橫長條':v?'直長條':'小方塊';}
+function kTier(i){const ps=kParse(KD[i].k);const v=ps.some(p=>p.t==='V'),h=ps.some(p=>p.t==='H');return h&&v?'混合關':h?'橫長條關':v?'直長條關':'小方塊關';}
 function kLoad(i){K.lv=Math.max(0,Math.min(KD.length-1,i));LS.set('hrd-lv',K.lv);K.ps=kParse(KD[K.lv].k);K.moves=0;K.hist=[];K.started=false;K.done=false;K.final=0;K.pen=0;K.hints=0;
   kLayout();kRender(true);const best=LS.get('hrd-best',{})[K.lv];
   $('kLvBtn').textContent='第 '+(K.lv+1)+' 關';$('kInfo').innerHTML=`${KD[K.lv].nm?'經典「'+KD[K.lv].nm+'」':kTier(K.lv)}・最少 ${KD[K.lv].o} 步<br>已走 <b id="kMv">0</b> 步`;
@@ -631,9 +643,14 @@ function kLoad(i){K.lv=Math.max(0,Math.min(KD.length-1,i));LS.set('hrd-lv',K.lv)
   say('kstart',`第 ${K.lv+1} 關：最少 ${KD[K.lv].o} 步就能讓紅色大方塊逃出去！`);}
 function kLayout(){const wrap=$('kBoard'),aw=Math.min(wrap.parentElement.clientWidth,420)-24;K.cs=Math.max(50,Math.min(72,Math.floor(aw/KW)));
   wrap.style.setProperty('--kc',K.cs+'px');}
+const KPAL=[['#ffe07a','#f5b83d'],['#ffc09a','#f28f63'],['#a6ecc9','#5fc79a'],['#ffc6de','#f08db5']];
 function kPieceEl(p){const e=document.createElement('div');e.className='kp k'+p.t;e.dataset.id=p.id;const [w,h]=KSZ[p.t];
-  e.style.width=w*K.cs+'px';e.style.height=h*K.cs+'px';e.innerHTML=p.t==='R'?'<i class="kring"></i>':p.t==='S'?'<i class="kdia"></i>':'<i class="kline"></i>';return e;}
-function kRender(full){const L=$('kLayer');if(full){L.innerHTML='';for(const p of K.ps){const e=kPieceEl(p);L.appendChild(e);kBind(e,p);}}
+  e.style.width=w*K.cs+'px';e.style.height=h*K.cs+'px';e.style.setProperty('--s',Math.min(w,h)*K.cs*(p.t==='R'?.62:1)+'px');
+  const col=p.t==='R'?['#ff8a8f','#ff4f64']:p.t==='V'?['#8ec5ff','#4f93f0']:p.t==='H'?['#b9a2ff','#8566ec']:KPAL[(p.id*7+K.lv)%KPAL.length];
+  e.style.setProperty('--c',col[0]);e.style.setProperty('--d',col[1]);
+  const dl=(-Math.random()*5).toFixed(2)+'s';
+  e.innerHTML=(p.t==='R'?'<i class="kcrown">👑</i>':'')+`<i class="kf"><b class="e l" style="animation-delay:${dl}"></b><b class="e r" style="animation-delay:${dl}"></b><b class="m"></b><b class="c l"></b><b class="c r"></b></i>`;return e;}
+function kRender(full){const L=$('kLayer');if(full){L.innerHTML='<div class="ktg" aria-hidden="true"></div>';for(const p of K.ps){const e=kPieceEl(p);L.appendChild(e);kBind(e,p);}}
   for(const p of K.ps){const e=L.querySelector(`[data-id="${p.id}"]`);e.style.transform=`translate(${p.x*K.cs}px,${p.y*K.cs}px)`;}
   const m=$('kMv');if(m)m.textContent=K.moves;}
 function kHintBtn(){const h=$('kHint'),left=KHMAX()-K.hints;h.innerHTML=`💡 提示 <small style="font-size:12px;opacity:.75">${Math.max(0,left)}/${KHMAX()}</small>`;h.classList.toggle('off',K.done||left<=0);}
@@ -653,10 +670,10 @@ function kBind(el,p){let st=null;
     if(!s.ax){ /* 點一下：只有一個方向能走就走一格 */
       const dirs=[[1,0,s.max.r],[-1,0,s.max.l],[0,1,s.max.d],[0,-1,s.max.u]].filter(d=>d[2]>0);
       if(dirs.length===1){const [dx,dy]=dirs[0];p.x+=dx;p.y+=dy;kMoved(p,1,dx,dy);}
-      else if(!dirs.length){SFX.bad();el.animate([{translate:'0 0'},{translate:'4px 0'},{translate:'-4px 0'},{translate:'0 0'}],{duration:220});say('kblock');kRender(false);}
+      else if(!dirs.length){SFX.bad();el.classList.add('ouch');setTimeout(()=>el.classList.remove('ouch'),600);el.animate([{translate:'0 0'},{translate:'4px 0'},{translate:'-4px 0'},{translate:'0 0'}],{duration:220});say('kblock');kRender(false);}
       else{say('ktap');kRender(false);}return;}
     const a=Math.abs(s.off),n=Math.sign(s.off)*(a>K.cs*1.3?2:a>K.cs*.3?1:0);
-    if(n===0){if(Math.abs(s.off)<7&&Math.abs(s.ax==='x'?e.clientX-s.x:e.clientY-s.y)>20){SFX.bad();say('kblock');}kRender(false);return;}
+    if(n===0){if(Math.abs(s.off)<7&&Math.abs(s.ax==='x'?e.clientX-s.x:e.clientY-s.y)>20){SFX.bad();say('kblock');el.classList.add('ouch');setTimeout(()=>el.classList.remove('ouch'),600);}kRender(false);return;}
     const dx=s.ax==='x'?Math.sign(n):0,dy=s.ax==='y'?Math.sign(n):0;p.x+=dx*Math.abs(n);p.y+=dy*Math.abs(n);kMoved(p,Math.abs(n),dx,dy);};
   el.addEventListener('pointerup',end);el.addEventListener('pointercancel',end);}
 function kWin(){K.done=true;K.final=performance.now()-K.t0+K.pen;kHintBtn();
