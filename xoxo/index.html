@@ -54,7 +54,7 @@ h1{margin:6px 0 0;text-align:center;font:900 clamp(28px,8.5vw,40px)/1.15 "Noto S
 .board{position:relative;margin:0 auto;padding:var(--pad);background:linear-gradient(#ffffff,#f3ede3);border-radius:18px;box-shadow:0 12px 26px rgba(60,0,0,.35),inset 0 -4px 0 #e4d8c6,inset 0 2px 0 #fff;touch-action:none}
 .grid{position:relative;display:grid;grid-template-columns:repeat(var(--w),var(--c));grid-template-rows:repeat(var(--h),var(--c))}
 .hole{position:relative;border-radius:calc(var(--c)*.18);background:#f6f1ea;box-shadow:inset 0 2px 3px rgba(0,0,0,.08);margin:1px}
-.hole::before{position:absolute;inset:0;display:grid;place-items:center;font:800 calc(var(--c)*.5)/1 "Baloo 2",sans-serif;color:rgba(160,110,60,.16)}
+.hole::before{position:absolute;inset:0;display:grid;place-items:center;font:800 calc(var(--c)*.5)/1 "Baloo 2",sans-serif;color:rgba(160,110,60,.38)}
 .hole.gx::before{content:"×"}.hole.go::before{content:"○";font-size:calc(var(--c)*.42)}
 .layer{position:absolute;left:var(--pad);top:var(--pad);width:calc(var(--c)*var(--w));height:calc(var(--c)*var(--h));pointer-events:none}
 .layer .pc{pointer-events:auto;cursor:grab}
@@ -130,6 +130,7 @@ button:focus-visible{outline:3px solid #ffcf4a;outline-offset:2px}
 .pv{display:grid;gap:2px;margin:0 auto;width:max-content;padding:6px;background:#fff;border-radius:12px}
 .pv i{display:grid;place-items:center;border-radius:5px;color:rgba(255,255,255,.92);font:800 15px/1 "Baloo 2",sans-serif;font-style:normal}
 .pv i.fx{outline:2px solid #222;outline-offset:-2px}
+.misc{position:absolute;border-radius:8px;background:rgba(255,40,60,.45);box-shadow:inset 0 0 0 3px #ff2a3d;pointer-events:none;animation:misb 1.1s ease-out forwards;z-index:5}@keyframes misb{0%,40%{opacity:1}100%{opacity:0}}
 #fx{position:fixed;inset:0;z-index:90;pointer-events:none;width:100%;height:100%}
 </style>
 <div class="modal" id="lvModal" role="dialog" aria-modal="true" aria-labelledby="lvT"><div class="box"><h2 id="lvT">選擇關卡</h2><div class="levels" id="levels"></div>
@@ -164,7 +165,7 @@ const ALLOR={};for(const n in D.P){const seen=new Set(),out=[];let c=normalize(D
 /* ---------- 小幫手羊咩咩 ---------- */
 const CHEER=['你的腦袋今天有開機耶，讚！','慢慢來，反正時間也不會等你（咦？','你放積木的樣子，帥到我毛都捲了','我賭一根草，你一定解得出來','加油！解不出來也還是很可愛','這題很難，但你比較難搞','深呼吸～吸到的都是智慧🌬️','你不是卡住，你是在醞釀大招','我奶奶說，會玩這個的都能發大財','放錯沒關係，人生本來就很多錯','你的手速，我願稱為新年快手','加油，腦細胞們今天要加班了','不要怕，最壞就是被我笑而已','你專心的表情，好像在算樂透號碼','相信自己！不行就相信提示','這麼會拼，拼年終一定也很行','積木們都在排隊等你寵幸','你比我聰明一點點…大概三點點','轉一轉，好運跟積木一起轉過來','我覺得你是被耽誤的拼圖天才','別緊張，我只是一隻會講話的羊','你每放一塊，我就多長一根毛','慢是慢了點，但很有質感','其實我也不會，所以我只負責喊加油','你要是解出來，我就表演倒立（騙你的）','堅持住！冠軍都是這樣熬出來的','這局結束，記得獎勵自己一杯珍奶','咩～你的腦波強到我收得到','放心，這個遊戲不會扣薪水','今年的好運，從放對這塊開始','要相信，X 跟 O 終究會在一起的','你不是慢，你是在享受過程','我覺得下一塊會很順，我的羊角在發熱','一直盯著看也是一種策略啦','你要是放棄，積木會哭哭喔','拼完這題，可以跟朋友炫耀三天','加油！你是我今年看過最努力的人類','沒關係，愛迪生也失敗過很多次','我已經幫你把掌聲準備好了👏','你的腦袋比年菜還豐盛','卡關是正常的，不卡才奇怪','再一下下！勝利在向你招手👋','你在拼的不是積木，是人生（好深奧）','今天解不出來，明天再來，反正我都在','咩！我相信你，真的，比相信體重計還相信'];
 const DOUBT=['嗯…這樣放，好像有點…勇敢？','我不是說你錯，我只是覺得積木在皺眉','這個擺法很有創意，就是可能放不完','咩…剩下的積木看起來有點困惑','我有種預感，等一下會有一塊沒地方住','這樣下去，好像有格子會變孤兒','我不敢說，但我的羊毛豎起來了','好像…某塊積木要露宿街頭了','這步很大膽，大膽到我有點擔心','我沒有說不行喔，只是好像真的不行','嗯哼～要不要回頭看看剛剛那兩塊？','我覺得剛剛那兩塊，可能在吵架','這條路風景很好，但可能是死巷','先不要急著放下一塊，感覺怪怪的','我的第六感說：這樣解不完','好像有洞洞會剩下來…我只是說說','你是不是想挑戰不可能的任務？','這樣擺，後面的積木可能要擠一擠了','咩…我算了一下，好像哪裡卡卡的','建議重新考慮人生…啊不是，是剛剛那兩塊','這個角落有點寂寞，好像沒人能去陪它','不是不行，是可能…嗯…真的不行','我先小聲講：這樣可能放不滿喔','剛剛那兩塊好像擋到別人的路了','這局在走鋼索，我看得有點緊張','如果我是你，我會偷偷把上一塊拿起來','積木開會決定：剛剛那步要再議','你的直覺很好，但這次好像睡著了','這樣擺，答案可能會哭著跑走','咩～拿起來重放不丟臉，真的'];
-const SAY={doubt:DOUBT,cheer:CHEER,start:['新年快樂！一起來動動腦～','準備好了嗎？我幫你計時喔⏱️','這關我猜你一下就解開！','深呼吸，先看看哪塊最難放'],
+const SAY={mis:['X 要對 X、O 要對 O，對不上就放不進去喔','咦？圈圈跟叉叉對不起來耶，轉一下試試⟳','這裡是 X 的地盤，O 不能亂闖啦','標記對不上，積木被拒絕入場了🙅','紅色那格對不上喔，換個方向看看'],doubt:DOUBT,cheer:CHEER,start:['新年快樂！一起來動動腦～','準備好了嗎？我幫你計時喔⏱️','這關我猜你一下就解開！','深呼吸，先看看哪塊最難放'],
  good:['好眼光！','放得漂亮！✨','對對對，就是那裡！','天才！','咩～太厲害了','手感來了喔！','剛剛好，完美！','這塊放得很有靈性'],
  bad:['咦？X 跟 O 要對齊喔','這裡塞不進去啦～','差一點點！','換個方向試試？⟳','積木說它不想待在那裡'],
  up:['反悔也沒關係～','重新想想也不錯','好，再來一次！'],
@@ -384,6 +385,7 @@ function newState(){const L=level();W=L.w;H=L.h;const st={placed:{},shape:{},fix
   for(const n of L.f){const m=fitShape(n,L.s[n]);st.shape[n]=m.shape;st.placed[n]={x:m.x,y:m.y};}
   combo=0;return st;}
 function occ(except){const g=[...Array(H)].map(()=>Array(W).fill(null));for(const n in state.placed){if(n===except)continue;const p=state.placed[n];for(const c of state.shape[n])g[p.y+c[1]][p.x+c[0]]=n;}return g;}
+function flashMis(n,x,y){const Lr=$('layer'),L=$('board'),ox=Lr.offsetLeft,oy=Lr.offsetTop;for(const c of state.shape[n]){const X=x+c[0],Y=y+c[1];if(sym(X,Y)===(c[2]?'o':'x'))continue;const e=document.createElement('div');e.className='misc';e.style.cssText=`left:${ox+X*cs}px;top:${oy+Y*cs}px;width:${cs}px;height:${cs}px`;L.appendChild(e);setTimeout(()=>e.remove(),1100);}}
 function canPlace(n,shape,x,y,g){for(const c of shape){const X=x+c[0],Y=y+c[1];if(X<0||Y<0||X>=W||Y>=H||g[Y][X])return false;if(sym(X,Y)!==(c[2]?'o':'x'))return false;}return true;}
 /* ---------- 畫面 ---------- */
 function layout(){const ap=document.querySelector('.app'),st=getComputedStyle(ap),bw=Math.min(ap.clientWidth-parseFloat(st.paddingLeft)-parseFloat(st.paddingRight),536);
@@ -430,7 +432,7 @@ function bindDrag(el,n,onBoard,tc){
     if(!d.moved){tap(d.n,d.onBoard);return;}
     const ok=d.target&&d.target.ok;removeFloat(d);
     if(ok){state.placed[d.n]={x:d.target.x,y:d.target.y};sel=null;landN=d.n;placed(d.n);}
-    else{if(d.onBoard)delete state.placed[d.n];if(d.target){$('board').classList.add('shake');setTimeout(()=>$('board').classList.remove('shake'),350);SFX.bad();buzz(60);say('bad');combo=0;}}
+    else{if(d.onBoard)delete state.placed[d.n];if(d.target){$('board').classList.add('shake');setTimeout(()=>$('board').classList.remove('shake'),350);SFX.bad();buzz(60);const {x:tx,y:ty}=d.target,sh=state.shape[d.n],g0=occ(d.n),room=sh.every(c=>{const X=tx+c[0],Y=ty+c[1];return X>=0&&Y>=0&&X<W&&Y<H&&!g0[Y][X];});if(room)flashMis(d.n,tx,ty);say(room?'mis':'bad');combo=0;}}
     render();checkWin();});
   el.addEventListener('pointercancel',e=>{if(drag&&drag.pid===e.pointerId){removeFloat(drag);drag=null;render();}});
 }
