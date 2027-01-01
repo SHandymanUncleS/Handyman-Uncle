@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#c8102e">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <title>新年智慧大挑戰</title>
-<meta name="claude:search" content="新年智慧大挑戰：網頁版 XOXO 拼圖遊戲。把印著 X 和 O 的彩色五格積木拖進盤面、只能旋轉不能翻面，讓 X 對 X、O 對 O 填滿整個盤面。15 關從 3 塊到 10 塊，有計時、三星評分、最佳紀錄、提示和會吐槽的羊咩咩小幫手，紅金新年主題。類似 IQ XOXO、五格骨牌拼圖：基本 15 關＋進階 40 關（有障礙格、12 種積木）。另有華容道滑塊遊戲：150 關，一開始排滿只留兩格空位，從小方塊到直、橫長條，把紅色大方塊滑到最下面出口過關，含經典橫刀立馬。還有雙人對戰：圈圈叉叉、翻牌配對、四子棋、黑白棋，輪到誰就亮誰的顏色。">
+<meta name="claude:search" content="新年智慧大挑戰：網頁版 XOXO 拼圖遊戲。把印著 X 和 O 的彩色五格積木拖進盤面、只能旋轉不能翻面，讓 X 對 X、O 對 O 填滿整個盤面。15 關從 3 塊到 10 塊，有計時、三星評分、最佳紀錄、提示和會吐槽的羊咩咩小幫手，紅金新年主題。類似 IQ XOXO、五格骨牌拼圖：基本 15 關＋進階 40 關（有障礙格、12 種積木）。另有華容道滑塊遊戲：150 關，一開始排滿只留兩格空位，從小方塊到直、橫長條，把紅色大方塊滑到最下面出口過關，含經典橫刀立馬。還有雙人對戰：圈圈叉叉（一般／消失版／大吃小）、翻牌配對、四子棋、黑白棋，輪到誰就亮誰的顏色。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Noto+Sans+TC:wght@500;700;900&family=Noto+Serif+TC:wght@900&display=swap" rel="stylesheet">
 <style>
@@ -121,9 +121,12 @@ button:focus-visible{outline:3px solid #ffcf4a;outline-offset:2px}
 </div>
 <div class="gp">
 <div class="ptabs" id="pTabs"><button type="button" data-g="ttt">⭕❌<small>圈圈叉叉</small></button><button type="button" data-g="mem">🃏<small>翻牌配對</small></button><button type="button" data-g="c4">🔻<small>四子棋</small></button><button type="button" data-g="oth">⚪<small>黑白棋</small></button></div>
+<div class="msz" id="tttM" style="display:none"><span>玩法</span><button type="button" data-m="n">一般</button><button type="button" data-m="v">♾️ 消失版</button><button type="button" data-m="g">🍔 大吃小</button></div>
 <div class="msz" id="memSz" style="display:none"><span>難度</span><button type="button" data-s="s4">4×4</button><button type="button" data-s="s24">24 張</button><button type="button" data-s="s6">6×6</button><button type="button" data-s="s7">7×7</button><button type="button" data-s="s8">8×8</button></div>
 <div class="pp" id="pp1"><span class="pn"></span><span class="pw"></span><b class="pt"></b></div>
+<div class="gres" id="pRes1" style="display:none"></div>
 <div class="pwrap" id="pWrap"><div class="pboard" id="pBoard"></div><div class="ptoast" id="pToast"></div></div>
+<div class="gres" id="pRes0" style="display:none"></div>
 <div class="pp" id="pp0"><span class="pn"></span><span class="pw"></span><b class="pt"></b></div>
 <p class="phow" id="pHow"></p>
 <div class="ctrls"><button id="pUndo" type="button">↶ 悔棋</button><button id="pAgain" type="button">↺ 新的一局</button><button id="pFace" type="button">🔄 面對面</button></div>
@@ -228,6 +231,31 @@ body.mode-k .gx,body.mode-p .gx,body.mode-s .gx{display:none!important}body:not(
 .msz{display:flex;align-items:center;gap:5px;margin:-2px 0 10px;flex-wrap:wrap}.msz span{color:#ffe3b0;font-weight:900;font-size:13px;margin-right:2px}.msz button{flex:1;min-width:0;height:34px;border:0;border-radius:11px;background:rgba(255,255,255,.88);color:#7a3a1a;font-weight:900;font-size:13.5px;box-shadow:0 2px 0 rgba(0,0,0,.18);cursor:pointer;padding:0 2px}.msz button.on{background:var(--gold);color:var(--deep)}
 .mblank{inset:12%;display:grid;place-items:center;border-radius:50%;background:rgba(255,255,255,.55);font-size:calc(var(--pc)*.4);opacity:.6}
 .g-mem .pcell:disabled{cursor:default}
+.gres{display:flex;align-items:center;gap:6px;margin:6px 0;padding:6px 8px;background:rgba(255,255,255,.18);border-radius:14px;min-height:52px}
+.gres span{color:#ffe3b0;font-weight:900;font-size:12px;writing-mode:horizontal-tb;margin-right:2px;white-space:nowrap}.gres em{color:#ffe3b0;font-size:13px}
+.gres.face{transform:rotate(180deg)}
+.gr{position:relative;width:46px;height:46px;border:0;border-radius:12px;background:#fff;box-shadow:0 3px 0 rgba(0,0,0,.18);cursor:pointer;--pc:46px;padding:0}
+.gr:disabled{opacity:.45;cursor:default}.gr.on{background:var(--gold);transform:translateY(-3px);box-shadow:0 0 0 3px #fff,0 6px 10px rgba(0,0,0,.25)}
+.gr .pm{position:absolute}
+.pm.gs1{inset:33%}.pm.gs2{inset:23%}.pm.gs3{inset:9%}
+.pm.po.gs1{border-width:calc(var(--pc)*.06)}.pm.po.gs2{border-width:calc(var(--pc)*.085)}.pm.po.gs3{border-width:calc(var(--pc)*.12)}
+.pm.px.gs1::before,.pm.px.gs1::after{width:calc(var(--pc)*.07);margin-left:calc(var(--pc)*-.035)}.pm.px.gs3::before,.pm.px.gs3::after{width:calc(var(--pc)*.14);margin-left:calc(var(--pc)*-.07)}
+.gunder{position:absolute;left:6px;bottom:5px;display:flex;gap:3px;pointer-events:none}.gunder u{width:8px;height:8px;border-radius:50%;display:block}.gunder .gu0{background:#ff5a78}.gunder .gu1{background:#3d8bff}
+.g-ttt .pcell.gsel{box-shadow:inset 0 0 0 4px var(--gold),inset 0 -4px 0 #f1e3d0;background:#fff8dc}
+.g-ttt .pcell.gtg{background:#eafbe6;box-shadow:inset 0 0 0 3px #7fd67a,inset 0 -4px 0 #f1e3d0}
+.pcell.vold .pm{animation:vold .7s ease-in-out infinite alternate}@keyframes vold{to{opacity:.25;transform:scale(.85)}}
+.pcell.vold2 .pm{opacity:.55}
+.cup{position:absolute;left:50%;bottom:10%;transform:translateX(-50%);display:block;pointer-events:none}
+.cup::before{content:"";position:absolute;inset:0;clip-path:polygon(4% 8%,96% 8%,80% 100%,20% 100%);background:linear-gradient(90deg,var(--cd) 0%,var(--cc) 35%,var(--cl) 50%,var(--cc) 65%,var(--cd) 100%);border-radius:0 0 18% 18%}
+.cup::after{content:"";position:absolute;left:0;right:0;top:0;height:18%;border-radius:50%;background:var(--cl);box-shadow:inset 0 -3px 0 var(--cd)}
+.cup b{position:absolute;left:0;right:0;top:34%;text-align:center;color:#fff;font-weight:900;text-shadow:0 1px 2px rgba(0,0,0,.35);z-index:1;font-size:calc(var(--pc)*.2)}
+.cup.cs1{width:38%;height:40%}.cup.cs1 b{font-size:calc(var(--pc)*.15);top:30%}
+.cup.cs2{width:62%;height:62%}
+.cup.cs3{width:88%;height:84%;bottom:6%}.cup.cs3 b{font-size:calc(var(--pc)*.26)}
+.cup.cp0.cs1{--cl:#ffe3ea;--cc:#ffa6b9;--cd:#f0708c}.cup.cp0.cs2{--cl:#ffb0bf;--cc:#ff4f6e;--cd:#d62a4c}.cup.cp0.cs3{--cl:#ff7d93;--cc:#c8102e;--cd:#7e0519}
+.cup.cp1.cs1{--cl:#e3f0ff;--cc:#a9cdff;--cd:#6ea6f0}.cup.cp1.cs2{--cl:#a8ccff;--cc:#3d8bff;--cd:#1f5fc9}.cup.cp1.cs3{--cl:#6f9fe8;--cc:#1747a6;--cd:#0b2660}
+.gr .cup{bottom:8%}
+.wl .cup{animation:pwin .7s infinite alternate}
 .g-mem{background:#ffe0ec}.g-mem .pcell{perspective:600px}
 .mc{inset:3.5%;transform-style:preserve-3d;transition:transform .35s cubic-bezier(.3,1.3,.5,1)}
 .mc b{position:absolute;inset:0;display:grid;place-items:center;border-radius:calc(var(--pc)*.16);backface-visibility:hidden;-webkit-backface-visibility:hidden}
@@ -897,19 +925,27 @@ addEventListener('resize',()=>{if(MODE==='k'){kLayout();kRender(true);}});
 const PC=[{n:'紅隊',c:'#ff5a78',d:'#d9365a',e:'🔴'},{n:'藍隊',c:'#3d8bff',d:'#2266d6',e:'🔵'}];
 const DG={ttt:{t:'⭕❌ 圈圈叉叉',h:'三個連成一線就贏！'},mem:{t:'🃏 翻牌配對',h:'一次翻兩張，一樣就得 1 分還能再翻；不一樣就換人。記性好的贏！'},c4:{t:'🔻 四子棋',h:'點一排讓棋子掉下去，四顆連成一線就贏！'},oth:{t:'⚪ 黑白棋',h:'夾住對方的棋子就能翻過來，最後顏色多的贏！'}};
 const P={g:(g=>DG[g]?g:'ttt')(LS.get('duo-g','ttt')),turn:0,first:0,b:null,hist:[],over:false,pre:null,last:null,win:null,face:LS.get('duo-face',false),started:false};
-const pScore=()=>{const s=LS.get('duo-score',{});return s[P.g]||[0,0,0];};
-function pSetScore(a){const s=LS.get('duo-score',{});s[P.g]=a;LS.set('duo-score',s);}
+const sKey=()=>P.g==='ttt'&&TTM!=='n'?'ttt'+TTM:P.g;const pScore=()=>{const s=LS.get('duo-score',{});return s[sKey()]||[0,0,0];};
+function pSetScore(a){const s=LS.get('duo-score',{});s[sKey()]=a;LS.set('duo-score',s);}
+const TTMS={n:{t:'一般',h:'三個連成一線就贏！'},v:{t:'♾️ 消失版',h:'每人場上最多 3 個！下第 4 個時，自己最舊的那個會消失（閃爍的那個）。'},g:{t:'🍔 大吃小',h:'每人有大中小杯子各 2 個：大杯可以蓋掉小杯，也能移動場上自己的杯子。先點杯子、再點格子。'}};
+let TTM=(k=>TTMS[k]?k:'n')(LS.get('duo-tttm','n'));
+const L3=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+const gTop=i=>{const st=P.b[i];return st&&st.length?st[st.length-1]:null;};
+function gLine(k){const own=i=>{const t=gTop(i);return t&&t.p===k;};return L3.find(l=>l.every(own))||null;}
 const GN={ttt:[3,3],mem:[4,5],c4:[7,6],oth:[8,8]};
 const MEMJ=['🐑','🐤','🐶','🐱','🐼','🦊','🐸','🐰','🐯','🐨','🐷','🐵','🦁','🐮','🐙','🦄','🐧','🐹','🦉','🐢','🐳','🦋','🐞','🐝','🦀','🐠','🦩','🐻','🐺','🦒','🐘','🦔','🐴','🦝','🐌','🦜'];
 const MEMSZ={s4:{w:4,h:4,b:[],t:'4×4'},s24:{w:4,h:6,b:[],t:'24 張'},s6:{w:6,h:6,b:[],t:'6×6'},s7:{w:7,h:7,b:[24],t:'7×7'},s8:{w:8,h:8,b:[],t:'8×8'}};
 let MEMK=(k=>MEMSZ[k]?k:'s4')(LS.get('duo-memsz','s4'));
-function pNew(keepFirst){if(P.g==='mem')GN.mem=[MEMSZ[MEMK].w,MEMSZ[MEMK].h];$('memSz').style.display=P.g==='mem'?'':'none';const [w,h]=GN[P.g];P.w=w;P.h=h;P.b=Array(w*h).fill(-1);P.hist=[];P.over=false;P.pre=null;P.last=null;P.win=null;
+function pNew(keepFirst){$('tttM').style.display=P.g==='ttt'?'':'none';document.querySelectorAll('#tttM button').forEach(b=>b.classList.toggle('on',b.dataset.m===TTM));if(P.g==='mem')GN.mem=[MEMSZ[MEMK].w,MEMSZ[MEMK].h];$('memSz').style.display=P.g==='mem'?'':'none';const [w,h]=GN[P.g];P.w=w;P.h=h;P.b=Array(w*h).fill(-1);P.hist=[];P.over=false;P.pre=null;P.last=null;P.win=null;P.wl=null;
   if(!keepFirst)P.first=1-P.first;P.turn=P.first;
   if(P.g==='mem'){const B=MEMSZ[MEMK].b,np=(w*h-B.length)/2;const e=MEMJ.slice().sort(()=>Math.random()-.5).slice(0,np);const cards=e.concat(e).map(x=>({e:x,s:0,o:-1}));for(let i=cards.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[cards[i],cards[j]]=[cards[j],cards[i]];}for(const bi of B)cards.splice(bi,0,{blank:true,s:0,o:-1});P.m=cards;P.open=[];P.pairs=[0,0];P.lock=false;
     document.querySelectorAll('#memSz button').forEach(b=>b.classList.toggle('on',b.dataset.s===MEMK));}
+  P.q=[[],[]];P.sel=null;P.gm=0;
+  if(P.g==='ttt'&&TTM==='g'){P.b=Array(9).fill(0).map(()=>[]);P.res=[[3,3,2,2,1,1],[3,3,2,2,1,1]];}
+  $('pRes0').style.display=$('pRes1').style.display=(P.g==='ttt'&&TTM==='g')?'':'none';
   if(P.g==='oth'){const m=w/2,i=(x,y)=>y*w+x;P.b[i(m-1,m-1)]=1;P.b[i(m,m)]=1;P.b[i(m,m-1)]=0;P.b[i(m-1,m)]=0;}
-  $('pHow').textContent=DG[P.g].h;pBuild();pPanels();
-  say('pstart',`${DG[P.g].t}開始！${PC[P.turn].e}${PC[P.turn].n}先下`);}
+  $('pHow').textContent=P.g==='ttt'?TTMS[TTM].h:DG[P.g].h;pBuild();pPanels();
+  say('pstart',`${DG[P.g].t}${P.g==='ttt'&&TTM!=='n'?'（'+TTMS[TTM].t+'）':''}開始！${PC[P.turn].e}${PC[P.turn].n}先下`);}
 function pPanels(){const sc=pScore();
   for(const k of [0,1]){const el=$('pp'+k);el.style.setProperty('--pc',PC[k].c);el.style.setProperty('--pd',PC[k].d);
     el.classList.toggle('on',!P.over&&P.turn===k);el.classList.toggle('win',P.over&&P.win===k);
@@ -928,13 +964,36 @@ function memDraw(){const cells=$('pBoard').children;
   for(let i=0;i<cells.length;i++){const c=cells[i],m=P.m[i];if(m.blank){if(!c._mem){c.innerHTML='';c.style.visibility='hidden';c._mem=1;c.disabled=true;}continue;}if(!c._mem){c.innerHTML=`<i class="mc"><b class="mf">${m.e}</b><b class="mb"></b></i>`;c._mem=1;}
     const x=c.firstChild;x.classList.toggle('open',m.s>0);x.classList.toggle('got',m.s===2);if(m.o>=0)x.style.setProperty('--oc',PC[m.o].c);}
   $('pBoard').style.setProperty('--tc',PC[P.turn].c);$('pUndo').disabled=true;}
-function pDraw(anim){if(P.g==='mem')return memDraw();const cells=$('pBoard').children,moves=P.g==='oth'&&!P.over?othMoves(P.turn):null;
+function gDraw(anim){const cells=$('pBoard').children,tg=P.sel?gTargets():null;
+  for(let i=0;i<9;i++){const c=cells[i],st=P.b[i],t=st.length?st[st.length-1]:null;let h='';
+    if(t)h=cupH(t.p,t.s);
+    if(c._h!==h){c.innerHTML=h;c._h=h;if(anim===i&&t)c.firstChild.classList.add('pop');}
+    c.classList.toggle('gsel',!!(P.sel&&P.sel.cell===i));c.classList.toggle('gtg',!!(tg&&tg.has(i)));c.classList.toggle('wl',!!(P.wl&&P.wl.includes(i)));c.classList.remove('last');}
+  for(const k of [0,1]){const el=$('pRes'+k);const sel=P.sel&&P.sel.res!=null&&P.turn===k;
+    el.innerHTML=`<span>${PC[k].n}的杯子</span>`+P.res[k].map((sz,j)=>`<button type="button" class="gr${(sel&&P.sel.res===j)?' on':''}" data-k="${k}" data-j="${j}" ${P.turn!==k||P.over?'disabled':''}>${cupH(k,sz)}</button>`).join('')+(P.res[k].length?'':'<em>都上場了</em>');
+    el.classList.toggle('face',P.face&&k===1);}
+  $('pBoard').style.setProperty('--tc',PC[P.turn].c);$('pUndo').disabled=!P.hist.length||P.over;}
+const cupH=(p,sz)=>`<i class="cup cp${p} cs${sz}"><b>${['','小','中','大'][sz]}</b></i>`;
+function gSize(){if(!P.sel)return 0;if(P.sel.res!=null)return P.res[P.turn][P.sel.res];return gTop(P.sel.cell).s;}
+function gTargets(){const s=gSize(),out=new Set();for(let i=0;i<9;i++){if(P.sel.cell===i)continue;const t=gTop(i);if(!t||t.s<s)out.add(i);}return out;}
+function gTap(i){const me=P.turn,t=gTop(i);
+  if(P.sel&&(P.sel.cell!==i)&&gTargets().has(i)){
+    P.hist.push({b:P.b.map(x=>x.slice()),res:P.res.map(x=>x.slice()),turn:P.turn,last:P.last});
+    let piece;if(P.sel.res!=null){piece={p:me,s:P.res[me][P.sel.res]};P.res[me].splice(P.sel.res,1);}else{piece=P.b[P.sel.cell].pop();}
+    const gobble=!!gTop(i);P.b[i].push(piece);P.sel=null;P.gm++;pPlaceSfx();if(gobble){tone(300,.08,'square',.12);say('pgob');}gDraw(i);
+    const mine=gLine(me),his=gLine(1-me);if(mine)return pEnd(me,mine);if(his)return pEnd(1-me,his);if(P.gm>=60)return pEnd(-1);return pSwitch();}
+  if(t&&t.p===me){P.sel=P.sel&&P.sel.cell===i?null:{cell:i};SFX.pick();gDraw();return;}
+  if(P.sel){SFX.bad();say('pgno');return;}
+  SFX.bad();say('pgpick');}
+document.addEventListener('click',e=>{const b=e.target.closest('.gr');if(!b||MODE!=='p'||P.over)return;const k=+b.dataset.k,j=+b.dataset.j;if(k!==P.turn)return;P.sel=P.sel&&P.sel.res===j?null:{res:j};SFX.pick();gDraw();});
+function pDraw(anim){if(P.g==='mem')return memDraw();if(P.g==='ttt'&&TTM==='g')return gDraw(anim);const cells=$('pBoard').children,moves=P.g==='oth'&&!P.over?othMoves(P.turn):null;
   for(let i=0;i<cells.length;i++){const c=cells[i],v=P.b[i];let h='';
     if(v>=0)h=P.g==='ttt'?`<i class="pm ${v?'px':'po'}"></i>`:`<i class="ps" style="--sc:${PC[v].c};--sd:${PC[v].d}"></i>`;
     else if(P.pre===i)h=`<i class="ps pre" style="--sc:${PC[P.turn].c};--sd:${PC[P.turn].d}"></i>`;
     else if(moves&&moves.has(i))h=`<i class="pdot" style="--sc:${PC[P.turn].c}"></i>`;
     if(c._h!==h){c.innerHTML=h;c._h=h;if(anim===i&&v>=0)c.firstChild.classList.add('pop');}
-    c.classList.toggle('last',P.last===i&&P.g!=='ttt');c.classList.toggle('wl',!!(P.wl&&P.wl.includes(i)));}
+    c.classList.toggle('last',P.last===i&&P.g!=='ttt');c.classList.toggle('wl',!!(P.wl&&P.wl.includes(i)));
+    const vo=P.g==='ttt'&&TTM==='v'&&!P.over&&P.q;c.classList.toggle('vold',!!(vo&&P.q[P.turn].length===3&&P.q[P.turn][0]===i));c.classList.toggle('vold2',!!(vo&&P.q[1-P.turn].length===3&&P.q[1-P.turn][0]===i));}
   $('pBoard').style.setProperty('--tc',PC[P.turn].c);$('pUndo').disabled=!P.hist.length||P.over;}
 function pLine(b,w,h,i,n){const x=i%w,y=i/w|0,v=b[i];
   for(const [dx,dy] of [[1,0],[0,1],[1,1],[1,-1]]){const line=[i];
@@ -946,17 +1005,20 @@ function memTap(i){const m=P.m[i];if(!m||m.blank||P.lock||m.s)return;m.s=1;P.ope
       if(P.m.every(c=>c.blank||c.s===2)){const [x,y]=P.pairs;return pEnd(x===y?-1:x>y?0:1);}
       pToast(P.turn,`配對成功！${PC[P.turn].n}再翻一次`);say('pmatch',rl(SAY.pmatch).replace('@',PC[P.turn].n));}
     else setTimeout(()=>{P.m[a].s=P.m[b].s=0;P.open=[];P.lock=false;SFX.bad();memDraw();pSwitch();},650);},450);}
-function pTap(i){if(P.over||MODE!=='p')return;ac();const g=P.g;if(g==='mem')return memTap(i);
+function pTap(i){if(P.over||MODE!=='p')return;ac();const g=P.g;if(g==='mem')return memTap(i);if(g==='ttt'&&TTM==='g')return gTap(i);
   if(g==='c4'){const x=i%P.w;let y=-1;for(let r=P.h-1;r>=0;r--)if(P.b[r*P.w+x]<0){y=r;break;}if(y<0){SFX.bad();say('pfull');return;}i=y*P.w+x;}
   if(P.b[i]>=0){SFX.bad();return;}
   if(g==='gmk'&&P.pre!==i){P.pre=i;SFX.pick();pDraw();return;}
   let flips=null;if(g==='oth'){flips=othFlips(i,P.turn);if(!flips.length){SFX.bad();say('poth');return;}}
-  P.hist.push({b:P.b.slice(),turn:P.turn,last:P.last});P.pre=null;P.b[i]=P.turn;P.last=i;
+  P.hist.push({b:P.b.slice(),turn:P.turn,last:P.last,q:P.q.map(x=>x.slice())});P.pre=null;
+  if(g==='ttt'&&TTM==='v'){const Q=P.q[P.turn];if(Q.length>=3){const old=Q.shift();P.b[old]=-1;const oc=$('pBoard').children[old];oc._h=null;poofCell(old);}Q.push(i);}
+  P.b[i]=P.turn;P.last=i;
   if(flips)for(const f of flips)P.b[f]=P.turn;
   pPlaceSfx();pDraw(i);
   if(g==='c4'){const c=$('pBoard').children[i].firstChild;if(c){c.classList.remove('pop');c.style.setProperty('--fall',(-(i/P.w|0)-1)*P.cs+'px');c.classList.add('fall');}}
   if(flips){flips.forEach((f,k)=>{const c=$('pBoard').children[f].firstChild;if(c){c.classList.add('flip');c.style.animationDelay=k*40+'ms';}});}
   pAfter(i);}
+function poofCell(i){const c=$('pBoard').children[i];if(!c)return;const r=c.getBoundingClientRect();sparkle(r.left+r.width/2,r.top+r.height/2,8,'#ffffff');tone(700,.08,'sine',.1);tone(500,.1,'sine',.08,.06);}
 function pPlaceSfx(){const v=.95+Math.random()*.1;tone(1250*v,.03,'square',.13);tone(1900*v,.05,'triangle',.26,.035,2500*v);buzz(10);}
 function pAfter(i){const g=P.g,me=P.turn;
   if(g!=='oth'){const line=pLine(P.b,P.w,P.h,i,g==='ttt'?3:g==='c4'?4:5);if(line)return pEnd(me,line);if(P.b.every(v=>v>=0))return pEnd(-1);}
@@ -982,21 +1044,25 @@ function othFlips(i,k){if(P.b[i]>=0)return[];const w=P.w,x=i%w,y=i/w|0,out=[];
 function othMoves(k){const s=new Set();for(let i=0;i<P.b.length;i++)if(P.b[i]<0&&othFlips(i,k).length)s.add(i);return s;}
 /* ---------- 按鈕 ---------- */
 document.querySelectorAll('#memSz button').forEach(b=>b.onclick=()=>{if(MEMK===b.dataset.s)return;const busy=P.g==='mem'&&!P.over&&P.m&&P.m.some(c=>c.s===2);MEMK=b.dataset.s;LS.set('duo-memsz',MEMK);P.first=1;pNew();if(busy)say('pstart','換成 '+MEMSZ[MEMK].t+'，重新洗牌！');});
+document.querySelectorAll('#tttM button').forEach(b=>b.onclick=()=>{if(TTM===b.dataset.m)return;TTM=b.dataset.m;LS.set('duo-tttm',TTM);P.first=1;pNew();});
 function pSetGame(g){P.g=g;LS.set('duo-g',g);document.querySelectorAll('#pTabs button').forEach(b=>b.classList.toggle('on',b.dataset.g===g));P.first=1;pNew();}
 document.querySelectorAll('#pTabs button').forEach(b=>b.onclick=()=>{if(P.g!==b.dataset.g)pSetGame(b.dataset.g);});
-$('pUndo').onclick=()=>{if(P.over||!P.hist.length)return;const h=P.hist.pop();P.b=h.b;P.turn=h.turn;P.last=h.last;P.pre=null;SFX.rot();pDraw();pPanels();say('pundo',rl(SAY.pundo).replace('@',PC[P.turn].n));};
+$('pUndo').onclick=()=>{if(P.over||!P.hist.length)return;const h=P.hist.pop();P.b=h.b;P.turn=h.turn;P.last=h.last;P.pre=null;if(h.q)P.q=h.q;if(h.res)P.res=h.res;P.sel=null;for(const c of $('pBoard').children)c._h=null;SFX.rot();pDraw();pPanels();say('pundo',rl(SAY.pundo).replace('@',PC[P.turn].n));};
 $('pAgain').onclick=()=>{(P.hist.length||(P.g==='mem'&&P.m&&P.m.some(c=>c.s===2)))&&!P.over?openM('pAskM'):pNew();};
 $('pAskNo').onclick=closeAll;$('pAskYes').onclick=()=>{closeAll();pNew();};
 $('pResGo').onclick=()=>{closeAll();pNew();};
 $('pFace').onclick=()=>{P.face=!P.face;LS.set('duo-face',P.face);pPanels();say('pface',P.face?'面對面模式：上面的字轉過來給對面的人看👀':'並排模式：兩個人坐同一邊一起看');};
 $('pZero').onclick=()=>{pSetScore([0,0,0]);pPanels();SFX.rot();say('pzero','這個遊戲的比分歸零，重新開打！');};
 addEventListener('resize',()=>{if(MODE==='p'){pBuild();}});
-function pEnter(){$('memSz').style.display=P.g==='mem'?'':'none';document.querySelectorAll('#pTabs button').forEach(b=>b.classList.toggle('on',b.dataset.g===P.g));if(!P.b){P.first=1;pNew();}else{pBuild();pPanels();say('pstart',`${DG[P.g].t}，${PC[P.turn].e}${PC[P.turn].n}的回合`);}}
+function pEnter(){$('tttM').style.display=P.g==='ttt'?'':'none';$('pRes0').style.display=$('pRes1').style.display=(P.g==='ttt'&&TTM==='g')?'':'none';$('memSz').style.display=P.g==='mem'?'':'none';document.querySelectorAll('#pTabs button').forEach(b=>b.classList.toggle('on',b.dataset.g===P.g));if(!P.b){P.first=1;pNew();}else{pBuild();pPanels();say('pstart',`${DG[P.g].t}，${PC[P.turn].e}${PC[P.turn].n}的回合`);}}
 SAY.pturn=['換@囉！手機交出去📱','@上場！讓對手看看你的厲害','輪到@，慢慢想不要急','@：「換我了吧！」','@加油！我偷偷支持你（噓）','換@出招！','@的回合，眼睛睜大一點👀'];
 SAY.pwin=['@贏啦！太強了！🎉','恭喜@！輸的人請喝飲料🧋','@獲勝！對手表示不服，再來一局！','@勝利！咩～我就知道'];
 SAY.pdraw=['平手！你們兩個心有靈犀喔','不分勝負！再來一局決勝負','平手～都很強，羊咩咩感動'];
 SAY.pundo=['悔棋了喔～換回@','後悔藥吃下去，@重下','這步不算！@重來'];
 SAY.pmatch=['@記性超好！再來！','一樣的！@太神了','@配對成功，繼續翻～','哇！@是不是偷看😳'];
+SAY.pgob=['大吃小！整個蓋掉～','被吃掉了！下面那顆哭哭','大的壓小的，好霸道'];
+SAY.pgno=['這格放不下，要比下面的大才能蓋','太小了蓋不住啦','換一格，或選大一點的棋子'];
+SAY.pgpick=['先點你自己的棋子（下面那排或場上的），再點格子','要先選一顆棋子喔'];
 SAY.pfull=['這排滿了啦，換一排','塞不下了，換別排'];
 SAY.poth=['這格夾不到對方的棋子，換一格','有小點點的地方才能下喔'];
 SAY.pstart=['準備好了嗎？開打！'];
