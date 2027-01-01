@@ -924,7 +924,7 @@ function pBuild(){const el=$('pBoard'),cs=pCell();P.cs=cs;el.className='pboard g
   el.innerHTML='';for(let i=0;i<P.w*P.h;i++){const c=document.createElement('button');c.type='button';c.className='pcell';c.dataset.i=i;c.setAttribute('aria-label','第 '+(i%P.w+1)+' 行第 '+((i/P.w|0)+1)+' 列');el.appendChild(c);}
   el.onclick=e=>{const c=e.target.closest('.pcell');if(c)pTap(+c.dataset.i);};pDraw();}
 function memDraw(){const cells=$('pBoard').children;
-  for(let i=0;i<cells.length;i++){const c=cells[i],m=P.m[i];if(m.blank){if(!c._mem){c.innerHTML='<i class="mblank">🐑</i>';c._mem=1;c.disabled=true;}continue;}if(!c._mem){c.innerHTML=`<i class="mc"><b class="mf">${m.e}</b><b class="mb"></b></i>`;c._mem=1;}
+  for(let i=0;i<cells.length;i++){const c=cells[i],m=P.m[i];if(m.blank){if(!c._mem){c.innerHTML='';c.style.visibility='hidden';c._mem=1;c.disabled=true;}continue;}if(!c._mem){c.innerHTML=`<i class="mc"><b class="mf">${m.e}</b><b class="mb"></b></i>`;c._mem=1;}
     const x=c.firstChild;x.classList.toggle('open',m.s>0);x.classList.toggle('got',m.s===2);if(m.o>=0)x.style.setProperty('--oc',PC[m.o].c);}
   $('pBoard').style.setProperty('--tc',PC[P.turn].c);$('pUndo').disabled=true;}
 function pDraw(anim){if(P.g==='mem')return memDraw();const cells=$('pBoard').children,moves=P.g==='oth'&&!P.over?othMoves(P.turn):null;
