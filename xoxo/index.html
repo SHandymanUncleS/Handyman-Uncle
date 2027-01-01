@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <title>新年智慧大挑戰</title>
-<meta name="claude:search" content="新年智慧大挑戰：網頁版 XOXO 拼圖遊戲。把印著 X 和 O 的彩色五格積木拖進盤面、只能旋轉不能翻面，讓 X 對 X、O 對 O 填滿整個盤面。15 關從 3 塊到 10 塊，有計時、三星評分、最佳紀錄、提示和會吐槽的羊咩咩小幫手，紅金新年主題。類似 IQ XOXO、五格骨牌拼圖。另有華容道滑塊遊戲：150 關，一開始排滿只留兩格空位，從小方塊到直、橫長條，把紅色大方塊滑到最下面出口過關，含經典橫刀立馬。">
+<meta name="claude:search" content="新年智慧大挑戰：網頁版 XOXO 拼圖遊戲。把印著 X 和 O 的彩色五格積木拖進盤面、只能旋轉不能翻面，讓 X 對 X、O 對 O 填滿整個盤面。15 關從 3 塊到 10 塊，有計時、三星評分、最佳紀錄、提示和會吐槽的羊咩咩小幫手，紅金新年主題。類似 IQ XOXO、五格骨牌拼圖。另有華容道滑塊遊戲：150 關，一開始排滿只留兩格空位，從小方塊到直、橫長條，把紅色大方塊滑到最下面出口過關，含經典橫刀立馬。還有雙人對戰：圈圈叉叉、五子棋、四子棋、黑白棋，輪到誰就亮誰的顏色。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Noto+Sans+TC:wght@500;700;900&family=Noto+Serif+TC:wght@900&display=swap" rel="stylesheet">
 <style>
@@ -34,7 +34,7 @@ h1{margin:6px 0 0;text-align:center;font:900 clamp(28px,8.5vw,40px)/1.15 "Noto S
 <span class="lant l" aria-hidden="true">🏮</span><span class="lant r" aria-hidden="true">🏮</span>
 <h1>新年智慧大挑戰</h1>
 <p class="sub" id="subT">X 對 X、O 對 O，把積木全部塞進去！</p>
-<div class="tabs" role="tablist"><button type="button" id="tabX" class="on">🧩 XOXO 拼圖</button><button type="button" id="tabK">🟥 華容道</button></div>
+<div class="tabs" role="tablist"><button type="button" id="tabX" class="on">🧩 XOXO</button><button type="button" id="tabK">🟥 華容道</button><button type="button" id="tabP">👫 雙人對戰</button></div>
 <div class="bar gx"><button class="lv" id="lvBtn" type="button">第 1 關</button><div class="lvinfo" id="lvInfo"></div>
 <div class="time"><b id="clock">00:00.0</b><small id="best">最佳：—</small></div></div>
 <div class="bar gk"><button class="lv" id="kLvBtn" type="button">第 1 關</button><div class="lvinfo" id="kInfo"></div><div class="time"><b id="kClock">00:00.0</b><small id="kBest">最佳：—</small></div></div>
@@ -111,6 +111,16 @@ button:focus-visible{outline:3px solid #ffcf4a;outline-offset:2px}
 <section class="recs"><h2>🏆 華容道最近成績</h2><div id="kHist"></div><button type="button" class="clr" id="kClr">🗑 清空華容道紀錄，完全重來</button></section>
 <p class="how">用手指把方塊往上下左右滑，一次可以滑一格或兩格，滑幾格就算幾步（喀噠！）；只能往一個方向走的方塊，點一下也會動。盤面一開始是滿的，只有兩格空位。把紅色大方塊滑到最下面中間的出口就過關。步數越少星星越多。</p>
 </div>
+<div class="gp">
+<div class="ptabs" id="pTabs"><button type="button" data-g="ttt">⭕❌<small>圈圈叉叉</small></button><button type="button" data-g="gmk">⚫<small>五子棋</small></button><button type="button" data-g="c4">🔻<small>四子棋</small></button><button type="button" data-g="oth">⚪<small>黑白棋</small></button></div>
+<div class="pp" id="pp1"><span class="pn"></span><span class="pw"></span><b class="pt"></b></div>
+<div class="pwrap" id="pWrap"><div class="pboard" id="pBoard"></div><div class="ptoast" id="pToast"></div></div>
+<div class="pp" id="pp0"><span class="pn"></span><span class="pw"></span><b class="pt"></b></div>
+<p class="phow" id="pHow"></p>
+<div class="ctrls"><button id="pUndo" type="button">↶ 悔棋</button><button id="pAgain" type="button">↺ 新的一局</button><button id="pFace" type="button">🔄 面對面</button></div>
+<div class="pfoot"><span id="pDraw">平手 0</span><button type="button" id="pZero">比分歸零</button></div>
+<p class="how">紅隊在下面、藍隊在上面，輪到誰，誰那一邊就會亮起來，棋盤外框也會變成他的顏色。兩個人面對面坐的話，按「🔄 面對面」，上面藍隊的字會轉過來給對面的人看。</p>
+</div>
 </div>
 
 <style>
@@ -140,9 +150,49 @@ button:focus-visible{outline:3px solid #ffcf4a;outline-offset:2px}
 .pv i{display:grid;place-items:center;border-radius:5px;color:rgba(255,255,255,.92);font:800 15px/1 "Baloo 2",sans-serif;font-style:normal}
 .pv i.fx{outline:2px solid #222;outline-offset:-2px}
 .misc{position:absolute;border-radius:8px;background:rgba(255,40,60,.45);box-shadow:inset 0 0 0 3px #ff2a3d;pointer-events:none;animation:misb 1.1s ease-out forwards;z-index:5}@keyframes misb{0%,40%{opacity:1}100%{opacity:0}}
-body.mode-k .gx{display:none!important}body:not(.mode-k) .gk{display:none!important}
+body.mode-k .gx,body.mode-p .gx{display:none!important}body:not(.mode-k) .gk{display:none!important}body:not(.mode-p) .gp{display:none!important}
 #kLevels{grid-template-columns:repeat(4,minmax(0,1fr))}
-.tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:0 0 10px;background:rgba(0,0,0,.18);padding:4px;border-radius:16px}
+.ptabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:0 0 10px}
+.ptabs button{border:0;border-radius:14px;background:#fff;box-shadow:0 3px 0 #e0b987;padding:6px 2px;font-size:20px;line-height:1.1;cursor:pointer}
+.ptabs button small{display:block;font-size:12px;font-weight:900;color:#7a5a3a;margin-top:2px}
+.ptabs button.on{background:var(--gold);box-shadow:0 3px 0 #b8860b}
+.pp{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.88);border-radius:16px;padding:8px 12px;border:3px solid transparent;opacity:.6;transition:all .3s;font-size:14px;color:#5a3a2a}
+.pp .pn{font-weight:900;font-size:16px}.pp .pw{font-size:12.5px;color:#8a7560}.pp .pt{margin-left:auto;font-size:14px}
+.pp.on{opacity:1;background:var(--pc);color:#fff;border-color:#fff;box-shadow:0 0 0 3px var(--pc),0 6px 14px rgba(0,0,0,.25);transform:scale(1.02)}
+.pp.on .pw{color:rgba(255,255,255,.85)}.pp.on .pt{animation:pbeat 1s infinite}@keyframes pbeat{50%{transform:scale(1.12)}}
+.pp.win{opacity:1;background:linear-gradient(#fff6c8,#ffd45c);border-color:#fff;color:#7a4a00}
+.pp.face{transform:rotate(180deg)}.pp.face.on{transform:rotate(180deg) scale(1.02)}
+.pwrap{position:relative;display:flex;justify-content:center;margin:8px 0}
+.pboard{display:grid;grid-template-columns:repeat(var(--w),var(--pc));grid-template-rows:repeat(var(--h),var(--pc));padding:6px;border-radius:22px;background:#fff7ee;border:4px solid var(--tc,#fff);box-shadow:0 10px 22px rgba(60,0,0,.35);transition:border-color .3s}
+.pcell{position:relative;border:0;background:transparent;padding:0;margin:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.pcell i{position:absolute;pointer-events:none}
+.g-ttt .pcell{background:#fff;border-radius:18px;margin:4px;box-shadow:inset 0 -4px 0 #f1e3d0}
+.pm{inset:18%}
+.pm.po{border-radius:50%;border:calc(var(--pc)*.11) solid #ff5a78;box-shadow:0 3px 0 rgba(0,0,0,.08)}
+.pm.px::before,.pm.px::after{content:"";position:absolute;left:50%;top:-6%;width:calc(var(--pc)*.12);height:112%;margin-left:calc(var(--pc)*-.06);background:#3d8bff;border-radius:99px;transform:rotate(45deg)}
+.pm.px::after{transform:rotate(-45deg)}
+.g-gmk{background:#ffe3b3}.g-gmk .pcell{background:linear-gradient(#c8965c,#c8965c) center/100% 2px no-repeat,linear-gradient(#c8965c,#c8965c) center/2px 100% no-repeat}
+.g-c4{background:#c8b3ff}.g-c4 .pcell::before{content:"";position:absolute;inset:8%;border-radius:50%;background:#fff7ee;box-shadow:inset 0 3px 5px rgba(80,40,140,.3)}
+.g-oth{background:#8ad8b1}.g-oth .pcell{box-shadow:inset 0 0 0 1px rgba(255,255,255,.45)}
+.ps{inset:9%;border-radius:50%;background:radial-gradient(circle at 34% 30%,rgba(255,255,255,.75) 0 12%,var(--sc) 30%,var(--sd) 100%);box-shadow:0 3px 0 rgba(0,0,0,.15);z-index:1}
+.g-gmk .ps{inset:4%}
+.ps.pre{opacity:.5;animation:ppre .8s infinite alternate}@keyframes ppre{to{transform:scale(.85)}}
+.pdot{left:37%;top:37%;width:26%;height:26%;border-radius:50%;background:var(--sc);opacity:.45}
+.pop{animation:ppop .3s cubic-bezier(.3,1.6,.5,1)}@keyframes ppop{0%{transform:scale(.2)}}
+.ps.fall{animation:pfall .45s cubic-bezier(.5,0,.6,1.3)}@keyframes pfall{from{transform:translateY(var(--fall))}}
+.ps.flip{animation:pflip .4s both}@keyframes pflip{0%{transform:scaleX(1);filter:brightness(1.4)}50%{transform:scaleX(.05)}100%{transform:scaleX(1)}}
+.last .ps{box-shadow:0 0 0 3px #fff,0 3px 0 rgba(0,0,0,.15)}
+.wl .ps,.wl .pm{animation:pwin .7s infinite alternate}@keyframes pwin{to{transform:scale(1.15);filter:brightness(1.2) drop-shadow(0 0 6px #fff)}}
+.ptoast{position:absolute;left:50%;top:50%;z-index:9;background:var(--pc);color:#fff;font-weight:900;font-size:22px;padding:12px 22px;border-radius:99px;opacity:0;pointer-events:none;white-space:nowrap;box-shadow:0 0 0 4px #fff,0 10px 24px rgba(0,0,0,.35);transform:translate(-50%,-50%)}
+.ptoast.on{animation:ptoast 1.2s}.ptoast.face.on{animation:ptoastF 1.2s}
+@keyframes ptoast{0%{opacity:0;transform:translate(-50%,-50%) scale(.5)}15%,75%{opacity:1;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-50%,-50%) scale(.9)}}
+@keyframes ptoastF{0%{opacity:0;transform:translate(-50%,-50%) rotate(180deg) scale(.5)}15%,75%{opacity:1;transform:translate(-50%,-50%) rotate(180deg) scale(1)}100%{opacity:0;transform:translate(-50%,-50%) rotate(180deg) scale(.9)}}
+.phow{color:#ffe3b0;font-size:13.5px;text-align:center;margin:8px 4px 0;font-weight:700}
+#pFace.on{background:var(--gold)}
+.pfoot{display:flex;justify-content:space-between;align-items:center;color:#ffe3b0;font-weight:800;font-size:14px;margin:2px 4px 0}
+.pfoot button{border:0;background:rgba(255,255,255,.18);color:#fff;border-radius:99px;padding:6px 14px;font-weight:800;cursor:pointer}
+.modal.on .box.face{transform:rotate(180deg)}
+.tabs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin:0 0 10px;background:rgba(0,0,0,.18);padding:4px;border-radius:16px}
 .tabs button{height:40px;border:0;border-radius:12px;background:transparent;color:#ffe3b0;font-weight:900;font-size:15px;cursor:pointer}
 .tabs button.on{background:var(--gold);color:var(--deep);box-shadow:0 3px 0 #b8860b}
 .kwrap{display:flex;flex-direction:column;align-items:center;margin:4px 0 0}
@@ -188,6 +238,10 @@ body.mode-k .gx{display:none!important}body:not(.mode-k) .gk{display:none!import
   <div id="peekShow" hidden><p style="margin:2px 0 10px">這是其中一種正確答案（可能還有別種解法喔）</p><div class="pv" id="pv"></div>
   <p style="font-size:13px;color:#8a7560;margin:10px 0 0">看過答案的這局不會列入最佳紀錄和星星。</p>
   <div class="row"><button type="button" class="go" id="peekClose">記住了，我去放！</button></div></div></div></div>
+<div class="modal" id="pResM" role="dialog" aria-modal="true" aria-labelledby="pResT"><div class="box"><h2 id="pResT">獲勝！</h2><p id="pResN"></p>
+  <div class="row"><button type="button" id="pResClose" onclick="closeAll()">看一下棋盤</button><button type="button" class="go" id="pResGo">再來一局！</button></div></div></div>
+<div class="modal" id="pAskM" role="dialog" aria-modal="true" aria-labelledby="pAskT"><div class="box"><h2 id="pAskT">這局還沒下完耶</h2><p>確定要放棄這局，重新開始嗎？（這局不計分）</p>
+  <div class="row"><button type="button" id="pAskNo">繼續下</button><button type="button" class="go" id="pAskYes">重新開始</button></div></div></div>
 <div class="modal" id="kLvModal" role="dialog" aria-modal="true" aria-labelledby="kLvT"><div class="box"><h2 id="kLvT">華容道選關</h2><div class="levels" id="kLevels"></div>
   <div class="row"><button type="button" id="kLvClose">關閉</button></div></div></div>
 <div class="modal" id="kClrModal" role="dialog" aria-modal="true" aria-labelledby="kClrT"><div class="box"><h2 id="kClrT">清空華容道紀錄？</h2><p>華容道每關的最佳步數、時間、星星和最近成績都會刪掉，救不回來喔！<br>會從第 1 關重新開始。（XOXO 的紀錄不受影響）</p>
@@ -223,9 +277,9 @@ const SAY={mis:['X 要對 X、O 要對 O，對不上就放不進去喔','咦？�
 let idleT=null;
 const bags={};function bag(k){if(!bags[k]||!bags[k].length){const a=SAY[k].slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]];}bags[k]=a;}return bags[k].pop();}
 let lastSay=performance.now();
-function say(kind,txt){if(typeof MODE!=='undefined'&&MODE==='k'&&SAY['k'+kind])kind='k'+kind;const m=$('msay');const t=txt||(SAY[kind].length>6?bag(kind):rl(SAY[kind]));m.textContent=t;m.classList.remove('pop');void m.offsetWidth;m.classList.add('pop');
-  lastSay=performance.now();SH.talkUntil=lastSay+600+[...t].length*110;sheepReact(kind.replace(/^k(?=[a-z])/,'').replace(/^(block|tap)$/,'bad').replace(/^(move|near)$/,'good'));
-  clearTimeout(idleT);idleT=setTimeout(()=>{if(typeof MODE!=='undefined'&&MODE==='k'?(K.started&&!K.done):(state&&!state.done&&state.started))say('idle');},22000);}
+function say(kind,txt){if(typeof MODE!=='undefined'&&MODE!=='x'&&SAY[MODE+kind])kind=MODE+kind;const m=$('msay');const t=txt||(SAY[kind].length>6?bag(kind):rl(SAY[kind]));m.textContent=t;m.classList.remove('pop');void m.offsetWidth;m.classList.add('pop');
+  lastSay=performance.now();SH.talkUntil=lastSay+600+[...t].length*110;sheepReact(kind.replace(/^[kp](?=[a-z]{3})/,'').replace(/^(block|tap)$/,'bad').replace(/^(move|near)$/,'good'));
+  clearTimeout(idleT);idleT=setTimeout(()=>{if(typeof MODE!=='undefined'&&MODE==='p'?(P.b&&!P.over&&P.hist.length):MODE==='k'?(K.started&&!K.done):(state&&!state.done&&state.started))say('idle');},22000);}
 /* ---------- 3D 羊咩咩（跟新年卡片同一隻） ---------- */
 const DUCK_FS = `
 precision highp float;
@@ -410,7 +464,7 @@ const IDLE=[
   requestAnimationFrame(f);};requestAnimationFrame(f);})();
 /* 閒置時：小動作 + 白爛鼓勵 */
 setInterval(()=>{if(!SH.busy&&Math.random()<.5)act(rl(IDLE));},3200);
-setInterval(()=>{if((typeof MODE!=='undefined'&&MODE==='k')?K.done:(!state||state.done))return;if(document.querySelector('.modal.on'))return;if(performance.now()-lastSay>11000)say('cheer');},1500);
+setInterval(()=>{if(typeof MODE!=='undefined'&&MODE==='p'){if(!P.b||P.over||performance.now()-lastSay<20000)return;}else if((typeof MODE!=='undefined'&&MODE==='k')?K.done:(!state||state.done))return;if(document.querySelector('.modal.on'))return;if(performance.now()-lastSay>11000)say('cheer');},1500);
 /* ---------- 音效 ---------- */
 let AC=null;function ac(){try{if(!AC)AC=new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();}catch(e){}return AC;}
 /* iPhone：靜音鍵打開時 Web Audio 會沒聲音，先用一段無聲音訊把聲音切到「媒體播放」模式 */
@@ -725,13 +779,108 @@ SAY.khint=['偷偷告訴你，下一步是這塊','這塊先動，相信我🐑'
 SAY.kwin=['紅色方塊成功逃脫！你是華容道之王！','逃出來了！賞你一個紅包🧧','太神啦，步數都被你算好了！','咩～我要拜你為師！'];
 SAY.kidle=['卡住了嗎？試試把小方塊往角落塞','先想想紅色方塊下面要清出兩格空位','不要怕走遠路，繞一下就通了','提示按鈕在那邊，省著點用喔'];
 SAY.kcheer=CHEER.filter(s=>!/X|O|積木/.test(s)).concat(['方塊們都在等你指揮','紅色方塊：拜託救我出去😭','多繞幾步沒關係，出得去就是贏','你不是在滑方塊，是在滑出好運','走錯可以按上一步，不丟臉']);
-function setMode(m){MODE=m;LS.set('game-mode',m);document.body.classList.toggle('mode-k',m==='k');$('tabX').classList.toggle('on',m==='x');$('tabK').classList.toggle('on',m==='k');
-  $('subT').textContent=m==='k'?'滑動方塊，讓紅色大方塊從最下面的出口逃出去！':'X 對 X、O 對 O，把積木全部塞進去！';
+const SUBT={x:'X 對 X、O 對 O，把積木全部塞進去！',k:'滑動方塊，讓紅色大方塊從最下面的出口逃出去！',p:'兩個人輪流玩，一人一步，手機傳來傳去！'};
+function setMode(m){MODE=m;LS.set('game-mode',m);document.body.classList.toggle('mode-k',m==='k');document.body.classList.toggle('mode-p',m==='p');
+  $('tabX').classList.toggle('on',m==='x');$('tabK').classList.toggle('on',m==='k');$('tabP').classList.toggle('on',m==='p');$('subT').textContent=SUBT[m];
   if(m==='k'){if(!K.ps.length)kLoad(LS.get('hrd-lv',0));else{kLayout();kRender(true);say('kstart');}kRenderHist();}
+  else if(m==='p'){pEnter();}
   else{layout();drawGrid();render();say('start');}}
-$('tabX').onclick=()=>{if(MODE!=='x')setMode('x');};$('tabK').onclick=()=>{if(MODE!=='k')setMode('k');};
+$('tabX').onclick=()=>{if(MODE!=='x')setMode('x');};$('tabK').onclick=()=>{if(MODE!=='k')setMode('k');};$('tabP').onclick=()=>{if(MODE!=='p')setMode('p');};
 addEventListener('resize',()=>{if(MODE==='k'){kLayout();kRender(true);}});
-if(LS.get('game-mode','x')==='k')setMode('k');
+
+/* ================= 雙人對戰 ================= */
+const PC=[{n:'紅隊',c:'#ff5a78',d:'#d9365a',e:'🔴'},{n:'藍隊',c:'#3d8bff',d:'#2266d6',e:'🔵'}];
+const DG={ttt:{t:'⭕❌ 圈圈叉叉',h:'三個連成一線就贏！'},gmk:{t:'⚫ 五子棋',h:'五顆連成一線就贏！點一下預覽，再點一次落子。'},c4:{t:'🔻 四子棋',h:'點一排讓棋子掉下去，四顆連成一線就贏！'},oth:{t:'⚪ 黑白棋',h:'夾住對方的棋子就能翻過來，最後顏色多的贏！'}};
+const P={g:LS.get('duo-g','ttt'),turn:0,first:0,b:null,hist:[],over:false,pre:null,last:null,win:null,face:LS.get('duo-face',false),started:false};
+const pScore=()=>{const s=LS.get('duo-score',{});return s[P.g]||[0,0,0];};
+function pSetScore(a){const s=LS.get('duo-score',{});s[P.g]=a;LS.set('duo-score',s);}
+const GN={ttt:[3,3],gmk:[13,13],c4:[7,6],oth:[8,8]};
+function pNew(keepFirst){const [w,h]=GN[P.g];P.w=w;P.h=h;P.b=Array(w*h).fill(-1);P.hist=[];P.over=false;P.pre=null;P.last=null;P.win=null;
+  if(!keepFirst)P.first=1-P.first;P.turn=P.first;
+  if(P.g==='oth'){const m=w/2,i=(x,y)=>y*w+x;P.b[i(m-1,m-1)]=1;P.b[i(m,m)]=1;P.b[i(m,m-1)]=0;P.b[i(m-1,m)]=0;}
+  $('pHow').textContent=DG[P.g].h;pBuild();pPanels();
+  say('pstart',`${DG[P.g].t}開始！${PC[P.turn].e}${PC[P.turn].n}先下`);}
+function pPanels(){const sc=pScore();
+  for(const k of [0,1]){const el=$('pp'+k);el.style.setProperty('--pc',PC[k].c);el.style.setProperty('--pd',PC[k].d);
+    el.classList.toggle('on',!P.over&&P.turn===k);el.classList.toggle('win',P.over&&P.win===k);
+    let extra='';if(P.g==='oth'){const n=P.b.filter(v=>v===k).length;extra=`・${n} 顆`;}
+    el.querySelector('.pn').innerHTML=`${pIcon(k)} ${PC[k].n}${extra}`;el.querySelector('.pw').textContent=`贏 ${sc[k]} 場`;
+    el.querySelector('.pt').textContent=P.over?(P.win===k?'🏆 獲勝！':P.win===-1?'平手':'下次加油'):P.turn===k?'👉 輪到你！':'等待中…';}
+  $('pp1').classList.toggle('face',P.face);$('pFace').classList.toggle('on',P.face);$('pDraw').textContent=`平手 ${sc[2]}`;}
+function pIcon(k){return P.g==='ttt'?(k===0?'⭕':'❌'):PC[k].e;}
+/* ---------- 棋盤 ---------- */
+function pCell(){const aw=Math.min($('pWrap').clientWidth||360,440);return Math.floor((aw-16)/P.w);}
+function pBuild(){const el=$('pBoard'),cs=pCell();P.cs=cs;el.className='pboard g-'+P.g;el.style.setProperty('--pc',cs+'px');el.style.setProperty('--w',P.w);el.style.setProperty('--h',P.h);
+  el.innerHTML='';for(let i=0;i<P.w*P.h;i++){const c=document.createElement('button');c.type='button';c.className='pcell';c.dataset.i=i;c.setAttribute('aria-label','第 '+(i%P.w+1)+' 行第 '+((i/P.w|0)+1)+' 列');el.appendChild(c);}
+  el.onclick=e=>{const c=e.target.closest('.pcell');if(c)pTap(+c.dataset.i);};pDraw();}
+function pDraw(anim){const cells=$('pBoard').children,moves=P.g==='oth'&&!P.over?othMoves(P.turn):null;
+  for(let i=0;i<cells.length;i++){const c=cells[i],v=P.b[i];let h='';
+    if(v>=0)h=P.g==='ttt'?`<i class="pm ${v?'px':'po'}"></i>`:`<i class="ps" style="--sc:${PC[v].c};--sd:${PC[v].d}"></i>`;
+    else if(P.pre===i)h=`<i class="ps pre" style="--sc:${PC[P.turn].c};--sd:${PC[P.turn].d}"></i>`;
+    else if(moves&&moves.has(i))h=`<i class="pdot" style="--sc:${PC[P.turn].c}"></i>`;
+    if(c._h!==h){c.innerHTML=h;c._h=h;if(anim===i&&v>=0)c.firstChild.classList.add('pop');}
+    c.classList.toggle('last',P.last===i&&P.g!=='ttt');c.classList.toggle('wl',!!(P.wl&&P.wl.includes(i)));}
+  $('pBoard').style.setProperty('--tc',PC[P.turn].c);$('pUndo').disabled=!P.hist.length||P.over;}
+function pLine(b,w,h,i,n){const x=i%w,y=i/w|0,v=b[i];
+  for(const [dx,dy] of [[1,0],[0,1],[1,1],[1,-1]]){const line=[i];
+    for(const s of [1,-1]){let k=1;for(;;){const X=x+dx*k*s,Y=y+dy*k*s;if(X<0||Y<0||X>=w||Y>=h||b[Y*w+X]!==v)break;line.push(Y*w+X);k++;}}
+    if(line.length>=n)return line;}return null;}
+function pTap(i){if(P.over||MODE!=='p')return;ac();const g=P.g;
+  if(g==='c4'){const x=i%P.w;let y=-1;for(let r=P.h-1;r>=0;r--)if(P.b[r*P.w+x]<0){y=r;break;}if(y<0){SFX.bad();say('pfull');return;}i=y*P.w+x;}
+  if(P.b[i]>=0){SFX.bad();return;}
+  if(g==='gmk'&&P.pre!==i){P.pre=i;SFX.pick();pDraw();return;}
+  let flips=null;if(g==='oth'){flips=othFlips(i,P.turn);if(!flips.length){SFX.bad();say('poth');return;}}
+  P.hist.push({b:P.b.slice(),turn:P.turn,last:P.last});P.pre=null;P.b[i]=P.turn;P.last=i;
+  if(flips)for(const f of flips)P.b[f]=P.turn;
+  pPlaceSfx();pDraw(i);
+  if(g==='c4'){const c=$('pBoard').children[i].firstChild;if(c){c.classList.remove('pop');c.style.setProperty('--fall',(-(i/P.w|0)-1)*P.cs+'px');c.classList.add('fall');}}
+  if(flips){flips.forEach((f,k)=>{const c=$('pBoard').children[f].firstChild;if(c){c.classList.add('flip');c.style.animationDelay=k*40+'ms';}});}
+  pAfter(i);}
+function pPlaceSfx(){const v=.95+Math.random()*.1;tone(1250*v,.03,'square',.13);tone(1900*v,.05,'triangle',.26,.035,2500*v);buzz(10);}
+function pAfter(i){const g=P.g,me=P.turn;
+  if(g!=='oth'){const line=pLine(P.b,P.w,P.h,i,g==='ttt'?3:g==='c4'?4:5);if(line)return pEnd(me,line);if(P.b.every(v=>v>=0))return pEnd(-1);}
+  else{const op=1-me;if(othMoves(op).size)return pSwitch();if(othMoves(me).size){pDraw();pPanels();say('ppass',`${PC[op].e}${PC[op].n}沒地方下，跳過！${PC[me].n}再下一次`);pToast(me,`${PC[op].n}沒地方下，${PC[me].n}繼續！`);return;}
+    const a=P.b.filter(v=>v===0).length,b=P.b.filter(v=>v===1).length;return pEnd(a===b?-1:a>b?0:1);}
+  pSwitch();}
+function pSwitch(){P.turn=1-P.turn;pDraw();pPanels();pToast(P.turn);if(Math.random()<.45)say('pturn',rl(SAY.pturn).replace('@',PC[P.turn].e+PC[P.turn].n));}
+function pToast(k,txt){const t=$('pToast');t.style.setProperty('--pc',PC[k].c);t.textContent=txt||`換 ${PC[k].e} ${PC[k].n} 囉！`;
+  t.classList.toggle('face',P.face&&k===1);t.classList.remove('on');void t.offsetWidth;t.classList.add('on');tone(k?660:880,.09,'sine',.12);tone(k?880:1175,.12,'sine',.1,.08);}
+function pEnd(w,line){P.over=true;P.win=w;P.wl=line||null;const sc=pScore();sc[w<0?2:w]++;pSetScore(sc);pDraw();pPanels();
+  if(w<0){say('pdraw');tone(440,.2,'triangle',.12);tone(392,.3,'triangle',.12,.18);}
+  else{say('pwin',rl(SAY.pwin).replace('@',PC[w].e+PC[w].n));SFX.win();buzz([40,60,40]);setTimeout(fireworks,300);}
+  setTimeout(()=>{$('pResT').textContent=w<0?'🤝 平手！':`🎉 ${PC[w].n}獲勝！`;$('pResT').style.color=w<0?'#8a7560':PC[w].c;
+    let extra='';if(P.g==='oth'){extra=`紅隊 ${P.b.filter(v=>v===0).length} 顆 ： 藍隊 ${P.b.filter(v=>v===1).length} 顆<br>`;}
+    const s=pScore();$('pResN').innerHTML=extra+`比分　${PC[0].e} ${s[0]} ： ${s[1]} ${PC[1].e}　（平手 ${s[2]}）<br><small>下一局換 ${PC[1-P.first].n} 先下</small>`;
+    $('pResM').querySelector('.box').classList.toggle('face',P.face&&w===1);openM('pResM');},w<0?700:1300);}
+P.wl=null;
+/* 黑白棋 */
+function othFlips(i,k){if(P.b[i]>=0)return[];const w=P.w,x=i%w,y=i/w|0,out=[];
+  for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]]){const tmp=[];let X=x+dx,Y=y+dy;
+    while(X>=0&&Y>=0&&X<w&&Y<P.h&&P.b[Y*w+X]===1-k){tmp.push(Y*w+X);X+=dx;Y+=dy;}
+    if(tmp.length&&X>=0&&Y>=0&&X<w&&Y<P.h&&P.b[Y*w+X]===k)out.push(...tmp);}return out;}
+function othMoves(k){const s=new Set();for(let i=0;i<P.b.length;i++)if(P.b[i]<0&&othFlips(i,k).length)s.add(i);return s;}
+/* ---------- 按鈕 ---------- */
+function pSetGame(g){P.g=g;LS.set('duo-g',g);document.querySelectorAll('#pTabs button').forEach(b=>b.classList.toggle('on',b.dataset.g===g));P.first=1;pNew();}
+document.querySelectorAll('#pTabs button').forEach(b=>b.onclick=()=>{if(P.g!==b.dataset.g)pSetGame(b.dataset.g);});
+$('pUndo').onclick=()=>{if(P.over||!P.hist.length)return;const h=P.hist.pop();P.b=h.b;P.turn=h.turn;P.last=h.last;P.pre=null;SFX.rot();pDraw();pPanels();say('pundo',rl(SAY.pundo).replace('@',PC[P.turn].n));};
+$('pAgain').onclick=()=>{P.hist.length&&!P.over?openM('pAskM'):pNew();};
+$('pAskNo').onclick=closeAll;$('pAskYes').onclick=()=>{closeAll();pNew();};
+$('pResGo').onclick=()=>{closeAll();pNew();};
+$('pFace').onclick=()=>{P.face=!P.face;LS.set('duo-face',P.face);pPanels();say('pface',P.face?'面對面模式：上面的字轉過來給對面的人看👀':'並排模式：兩個人坐同一邊一起看');};
+$('pZero').onclick=()=>{pSetScore([0,0,0]);pPanels();SFX.rot();say('pzero','這個遊戲的比分歸零，重新開打！');};
+addEventListener('resize',()=>{if(MODE==='p'){pBuild();}});
+function pEnter(){document.querySelectorAll('#pTabs button').forEach(b=>b.classList.toggle('on',b.dataset.g===P.g));if(!P.b){P.first=1;pNew();}else{pBuild();pPanels();say('pstart',`${DG[P.g].t}，${PC[P.turn].e}${PC[P.turn].n}的回合`);}}
+SAY.pturn=['換@囉！手機交出去📱','@上場！讓對手看看你的厲害','輪到@，慢慢想不要急','@：「換我了吧！」','@加油！我偷偷支持你（噓）','換@出招！','@的回合，眼睛睜大一點👀'];
+SAY.pwin=['@贏啦！太強了！🎉','恭喜@！輸的人請喝飲料🧋','@獲勝！對手表示不服，再來一局！','@勝利！咩～我就知道'];
+SAY.pdraw=['平手！你們兩個心有靈犀喔','不分勝負！再來一局決勝負','平手～都很強，羊咩咩感動'];
+SAY.pundo=['悔棋了喔～換回@','後悔藥吃下去，@重下','這步不算！@重來'];
+SAY.pfull=['這排滿了啦，換一排','塞不下了，換別排'];
+SAY.poth=['這格夾不到對方的棋子，換一格','有小點點的地方才能下喔'];
+SAY.pstart=['準備好了嗎？開打！'];
+SAY.pcheer=['兩位都很厲害，羊咩咩看得好緊張','這局好精彩！','誰會贏呢？我押…不說','手機不要搶，輪流來～','贏的人今天運氣爆棚','輸的人要說一聲「你好棒」喔'];
+SAY.pidle=['換誰下了？別讓對手等太久😴','慢慢想沒關係，但對手快睡著了'];
+
+{const gm=LS.get('game-mode','x');if(gm!=='x')setMode(gm);}
 
 }
 </script>
