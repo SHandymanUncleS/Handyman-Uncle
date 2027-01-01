@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <title>新年智慧大挑戰</title>
-<meta name="claude:search" content="新年智慧大挑戰：網頁版 XOXO 拼圖遊戲。把印著 X 和 O 的彩色五格積木拖進盤面、只能旋轉不能翻面，讓 X 對 X、O 對 O 填滿整個盤面。15 關從 3 塊到 10 塊，有計時、三星評分、最佳紀錄、提示和會吐槽的羊咩咩小幫手，紅金新年主題。類似 IQ XOXO、五格骨牌拼圖。">
+<meta name="claude:search" content="新年智慧大挑戰：網頁版 XOXO 拼圖遊戲。把印著 X 和 O 的彩色五格積木拖進盤面、只能旋轉不能翻面，讓 X 對 X、O 對 O 填滿整個盤面。15 關從 3 塊到 10 塊，有計時、三星評分、最佳紀錄、提示和會吐槽的羊咩咩小幫手，紅金新年主題。類似 IQ XOXO、五格骨牌拼圖。另有華容道滑塊遊戲：39 關，從小方塊到直、橫長條，把紅色大方塊滑到最下面出口過關，含經典橫刀立馬。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Noto+Sans+TC:wght@500;700;900&family=Noto+Serif+TC:wght@900&display=swap" rel="stylesheet">
 <style>
@@ -33,9 +33,11 @@ h1{margin:6px 0 0;text-align:center;font:900 clamp(28px,8.5vw,40px)/1.15 "Noto S
 <div class="app">
 <span class="lant l" aria-hidden="true">🏮</span><span class="lant r" aria-hidden="true">🏮</span>
 <h1>新年智慧大挑戰</h1>
-<p class="sub">X 對 X、O 對 O，把積木全部塞進去！</p>
-<div class="bar"><button class="lv" id="lvBtn" type="button">第 1 關</button><div class="lvinfo" id="lvInfo"></div>
+<p class="sub" id="subT">X 對 X、O 對 O，把積木全部塞進去！</p>
+<div class="tabs" role="tablist"><button type="button" id="tabX" class="on">🧩 XOXO 拼圖</button><button type="button" id="tabK">🟥 華容道</button></div>
+<div class="bar gx"><button class="lv" id="lvBtn" type="button">第 1 關</button><div class="lvinfo" id="lvInfo"></div>
 <div class="time"><b id="clock">00:00.0</b><small id="best">最佳：—</small></div></div>
+<div class="bar gk"><button class="lv" id="kLvBtn" type="button">第 1 關</button><div class="lvinfo" id="kInfo"></div><div class="time"><b id="kClock">00:00.0</b><small id="kBest">最佳：—</small></div></div>
 
 <style>
 .mascot{display:flex;align-items:flex-end;gap:8px;margin:12px 2px 8px;min-height:54px}
@@ -72,7 +74,7 @@ h1{margin:6px 0 0;text-align:center;font:900 clamp(28px,8.5vw,40px)/1.15 "Noto S
 .shake{animation:shk .35s}@keyframes shk{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
 .board.won{animation:glow 1.2s ease-in-out 2}@keyframes glow{50%{box-shadow:0 0 0 6px #ffcf4a,0 0 40px 10px rgba(255,207,74,.8)}}
 </style>
-<div class="board" id="board"><div class="grid" id="grid"></div><div class="layer" id="layer"></div></div>
+<div class="board gx" id="board"><div class="grid" id="grid"></div><div class="layer" id="layer"></div></div>
 
 <style>
 .ctrls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0 10px}
@@ -88,9 +90,9 @@ button:focus-visible{outline:3px solid #ffcf4a;outline-offset:2px}
 .slot.new{animation:drop .4s cubic-bezier(.3,1.5,.5,1) backwards}@keyframes drop{0%{transform:translateY(-20px) scale(.6);opacity:0}}
 .tray .none{margin:auto;font-weight:900;color:#c81d2e}
 </style>
-<div class="ctrls"><button id="rot" type="button">⟳ 旋轉</button><button id="hint" type="button">💡 提示</button><button id="reset" type="button">↺ 重來</button></div>
-<button id="peekBtn" class="peekb" type="button">🔰 新手模式：偷看答案</button>
-<div class="tray" id="tray"></div>
+<div class="ctrls gx"><button id="rot" type="button">⟳ 旋轉</button><button id="hint" type="button">💡 提示</button><button id="reset" type="button">↺ 重來</button></div>
+<button id="peekBtn" class="peekb gx" type="button">🔰 新手模式：偷看答案</button>
+<div class="tray gx" id="tray"></div>
 
 <style>
 .recs{margin-top:16px;background:var(--cream);border-radius:18px;padding:14px 16px;box-shadow:0 4px 0 rgba(0,0,0,.18)}
@@ -101,8 +103,14 @@ button:focus-visible{outline:3px solid #ffcf4a;outline-offset:2px}
 .recs .none{color:#9a8670;font-size:14px;margin:0}
 .how{color:#ffe3b0;font-size:13px;text-align:center;margin:12px 4px 0}
 </style>
-<section class="recs"><h2>🏆 最近成績</h2><div id="hist"></div><button type="button" class="clr" id="clrBtn">🗑 清空所有紀錄，完全重來</button></section>
-<p class="how">拖曳積木放進盤面；點一下選取，再按旋轉（或對同一塊再點一下）。積木不能翻面。點盤面上的積木可以拿起來重放。</p>
+<section class="recs gx"><h2>🏆 最近成績</h2><div id="hist"></div><button type="button" class="clr" id="clrBtn">🗑 清空所有紀錄，完全重來</button></section>
+<p class="how gx">拖曳積木放進盤面；點一下選取，再按旋轉（或對同一塊再點一下）。積木不能翻面。點盤面上的積木可以拿起來重放。</p>
+<div class="gk">
+<div class="kwrap"><div class="kboard" id="kBoard"><div class="klayer" id="kLayer"></div><div class="ktarget" aria-hidden="true"></div></div><div class="kexit">▼ 出口 ▼</div></div>
+<div class="ctrls"><button id="kUndo" type="button">↶ 上一步</button><button id="kHint" type="button">💡 提示</button><button id="kReset" type="button">↺ 重來</button></div>
+<section class="recs"><h2>🏆 華容道最近成績</h2><div id="kHist"></div><button type="button" class="clr" id="kClr">🗑 清空華容道紀錄，完全重來</button></section>
+<p class="how">用手指把方塊往上下左右滑，一次可以滑好幾格；只能往一個方向走的方塊，點一下也會動。把紅色大方塊滑到最下面中間的出口就過關。步數越少星星越多。</p>
+</div>
 </div>
 
 <style>
@@ -132,6 +140,27 @@ button:focus-visible{outline:3px solid #ffcf4a;outline-offset:2px}
 .pv i{display:grid;place-items:center;border-radius:5px;color:rgba(255,255,255,.92);font:800 15px/1 "Baloo 2",sans-serif;font-style:normal}
 .pv i.fx{outline:2px solid #222;outline-offset:-2px}
 .misc{position:absolute;border-radius:8px;background:rgba(255,40,60,.45);box-shadow:inset 0 0 0 3px #ff2a3d;pointer-events:none;animation:misb 1.1s ease-out forwards;z-index:5}@keyframes misb{0%,40%{opacity:1}100%{opacity:0}}
+body.mode-k .gx{display:none!important}body:not(.mode-k) .gk{display:none!important}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:0 0 10px;background:rgba(0,0,0,.18);padding:4px;border-radius:16px}
+.tabs button{height:40px;border:0;border-radius:12px;background:transparent;color:#ffe3b0;font-weight:900;font-size:15px;cursor:pointer}
+.tabs button.on{background:var(--gold);color:var(--deep);box-shadow:0 3px 0 #b8860b}
+.kwrap{display:flex;flex-direction:column;align-items:center;margin:4px 0 0}
+.kboard{position:relative;padding:10px;background:linear-gradient(#2a2a31,#17171b);border-radius:24px;box-shadow:0 12px 26px rgba(40,0,0,.45),inset 0 2px 0 rgba(255,255,255,.12)}
+.klayer{position:relative;width:calc(var(--kc)*4);height:calc(var(--kc)*5);background:repeating-linear-gradient(90deg,transparent 0 calc(var(--kc) - 1px),rgba(255,255,255,.05) 0 var(--kc)),repeating-linear-gradient(transparent 0 calc(var(--kc) - 1px),rgba(255,255,255,.05) 0 var(--kc));border-radius:14px;z-index:1}
+.ktarget{position:absolute;left:calc(10px + var(--kc));top:calc(10px + var(--kc)*3);width:calc(var(--kc)*2);height:calc(var(--kc)*2);border:3px dashed rgba(255,255,255,.35);border-radius:16px;box-sizing:border-box;pointer-events:none;z-index:0}
+.ktarget::after{content:"◎";position:absolute;inset:0;display:grid;place-items:center;font-size:calc(var(--kc)*.9);color:rgba(255,255,255,.12)}
+.kexit{margin-top:6px;color:#ffe3b0;font-weight:900;letter-spacing:2px;font-size:14px}
+.kp{position:absolute;left:0;top:0;transition:transform .14s ease-out;touch-action:none;cursor:grab;--c:#ffc21a;--d:#d99a00}
+.kp::before{content:"";position:absolute;inset:3px;border-radius:12px;background:linear-gradient(var(--c),var(--d));box-shadow:inset 0 -5px 0 rgba(0,0,0,.2),inset 0 3px 0 rgba(255,255,255,.4),0 3px 6px rgba(0,0,0,.35)}
+.kp.kR{--c:#f2453b;--d:#c8221a}.kp.kV,.kp.kH{--c:#3b8bff;--d:#1f62d1}
+.kp.drag{transition:none;z-index:5;filter:brightness(1.08)}
+.kp i{position:absolute;pointer-events:none}
+.kring{inset:22%;border-radius:50%;border:4px solid rgba(255,255,255,.35);box-shadow:inset 0 0 0 calc(var(--kc)*.18) rgba(0,0,0,.06)}
+.kring::after{content:"";position:absolute;inset:38%;border-radius:50%;background:rgba(255,255,255,.35)}
+.kdia{inset:26%;border:3px solid rgba(255,255,255,.45);border-radius:6px;transform:rotate(45deg) scale(.8)}
+.kline{inset:20% 40%;border-radius:9px;border:3px solid rgba(255,255,255,.3)}
+.kH .kline{inset:40% 20%}
+.khl{animation:khl 1.2s}@keyframes khl{0%,60%{filter:drop-shadow(0 0 10px #9fe0ff) drop-shadow(0 0 4px #fff)}}
 #fx{position:fixed;inset:0;z-index:90;pointer-events:none;width:100%;height:100%}
 </style>
 <div class="modal" id="lvModal" role="dialog" aria-modal="true" aria-labelledby="lvT"><div class="box"><h2 id="lvT">選擇關卡</h2><div class="levels" id="levels"></div>
@@ -146,6 +175,10 @@ button:focus-visible{outline:3px solid #ffcf4a;outline-offset:2px}
   <div id="peekShow" hidden><p style="margin:2px 0 10px">這是其中一種正確答案（可能還有別種解法喔）</p><div class="pv" id="pv"></div>
   <p style="font-size:13px;color:#8a7560;margin:10px 0 0">看過答案的這局不會列入最佳紀錄和星星。</p>
   <div class="row"><button type="button" class="go" id="peekClose">記住了，我去放！</button></div></div></div></div>
+<div class="modal" id="kLvModal" role="dialog" aria-modal="true" aria-labelledby="kLvT"><div class="box"><h2 id="kLvT">華容道選關</h2><div class="levels" id="kLevels"></div>
+  <div class="row"><button type="button" id="kLvClose">關閉</button></div></div></div>
+<div class="modal" id="kClrModal" role="dialog" aria-modal="true" aria-labelledby="kClrT"><div class="box"><h2 id="kClrT">清空華容道紀錄？</h2><p>華容道每關的最佳步數、時間、星星和最近成績都會刪掉，救不回來喔！<br>會從第 1 關重新開始。（XOXO 的紀錄不受影響）</p>
+  <div class="row"><button type="button" id="kClrNo">先不要</button><button type="button" class="go" id="kClrYes">清空，重來！</button></div></div></div>
 <div class="modal" id="winModal" role="dialog" aria-modal="true" aria-labelledby="winT"><div class="box"><h2 id="winT">恭喜過關！🎉</h2>
   <div class="stars3" id="stars3"><span>⭐</span><span>⭐</span><span>⭐</span></div><div class="big" id="winTime"></div><div id="winNote"></div>
   <div class="row"><button type="button" id="again">再玩一次</button><button type="button" class="go" id="next">下一關 ➜</button></div></div></div>
@@ -177,9 +210,9 @@ const SAY={mis:['X 要對 X、O 要對 O，對不上就放不進去喔','咦？�
 let idleT=null;
 const bags={};function bag(k){if(!bags[k]||!bags[k].length){const a=SAY[k].slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]];}bags[k]=a;}return bags[k].pop();}
 let lastSay=performance.now();
-function say(kind,txt){const m=$('msay');const t=txt||(SAY[kind].length>6?bag(kind):rl(SAY[kind]));m.textContent=t;m.classList.remove('pop');void m.offsetWidth;m.classList.add('pop');
-  lastSay=performance.now();SH.talkUntil=lastSay+600+[...t].length*110;sheepReact(kind);
-  clearTimeout(idleT);idleT=setTimeout(()=>{if(state&&!state.done&&state.started)say('idle');},22000);}
+function say(kind,txt){if(typeof MODE!=='undefined'&&MODE==='k'&&SAY['k'+kind])kind='k'+kind;const m=$('msay');const t=txt||(SAY[kind].length>6?bag(kind):rl(SAY[kind]));m.textContent=t;m.classList.remove('pop');void m.offsetWidth;m.classList.add('pop');
+  lastSay=performance.now();SH.talkUntil=lastSay+600+[...t].length*110;sheepReact(kind.replace(/^k(?=[a-z])/,'').replace(/^(block|tap)$/,'bad').replace(/^(move|near)$/,'good'));
+  clearTimeout(idleT);idleT=setTimeout(()=>{if(typeof MODE!=='undefined'&&MODE==='k'?(K.started&&!K.done):(state&&!state.done&&state.started))say('idle');},22000);}
 /* ---------- 3D 羊咩咩（跟新年卡片同一隻） ---------- */
 const DUCK_FS = `
 precision highp float;
@@ -364,7 +397,7 @@ const IDLE=[
   requestAnimationFrame(f);};requestAnimationFrame(f);})();
 /* 閒置時：小動作 + 白爛鼓勵 */
 setInterval(()=>{if(!SH.busy&&Math.random()<.5)act(rl(IDLE));},3200);
-setInterval(()=>{if(!state||state.done||document.querySelector('.modal.on'))return;if(performance.now()-lastSay>11000)say('cheer');},1500);
+setInterval(()=>{if((typeof MODE!=='undefined'&&MODE==='k')?K.done:(!state||state.done))return;if(document.querySelector('.modal.on'))return;if(performance.now()-lastSay>11000)say('cheer');},1500);
 /* ---------- 音效 ---------- */
 let AC=null;function ac(){try{if(!AC)AC=new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();}catch(e){}return AC;}
 function tone(f,d,type,vol,when,slide){const c=ac();if(!c)return;const t=c.currentTime+(when||0),o=c.createOscillator(),g=c.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f,t);if(slide)o.frequency.exponentialRampToValueAtTime(slide,t+d);
@@ -506,8 +539,8 @@ function checkWin(){if(state.done)return;const g=occ(null);if(g.some(r=>r.some(v
   const spans=[...$('stars3').children];spans.forEach(s=>s.classList.remove('on'));
   setTimeout(()=>{$('winModal').classList.add('on');spans.forEach((s,i)=>{if(i<(state.peek?0:st))setTimeout(()=>{s.classList.add('on');tone(880+i*220,.18,'triangle',.14);},400+i*350);});},900);
   renderHist();render();}
-$('again').onclick=()=>{closeAll();state=newState();sel=null;freshTray=true;render();say('start');};
-$('next').onclick=()=>{closeAll();if(RAND)randomGame();else go(LV+1);};
+$('again').onclick=()=>{closeAll();if(MODE==='k'){kLoad(K.lv);return;}state=newState();sel=null;freshTray=true;render();say('start');};
+$('next').onclick=()=>{closeAll();if(MODE==='k'){kLoad(K.lv+1);return;}if(RAND)randomGame();else go(LV+1);};
 function go(i){RAND=null;LV=i;LS.set('xoxo2-lv',i);state=newState();sel=null;layout();drawGrid();freshTray=true;render();say('start',`第 ${i+1} 關：${level().w}×${level().h}、${level().p.length} 塊積木。移動第一塊時開始計時！`);}
 function randomGame(){RAND=rl(D.R);state=newState();sel=null;layout();drawGrid();freshTray=true;render();say('start',`隨機挑戰：${RAND.w}×${RAND.h}、${RAND.p.length} 塊積木！`);}
 /* ---------- 關卡選單、紀錄 ---------- */
@@ -553,6 +586,126 @@ function run(){if(fxOn)return;fxOn=true;(function f(){g.clearRect(0,0,innerWidth
 fxSize();addEventListener('resize',()=>{fxSize();layout();render();});
 LV=Math.min(D.L.length-1,Math.max(0,LS.get('xoxo2-lv',0)|0));state=newState();layout();drawGrid();freshTray=true;render();renderHist();
 say('start',`第 ${LV+1} 關：${level().w}×${level().h}、${level().p.length} 塊積木。移動第一塊時開始計時！`);
+/* ================= 華容道 ================= */
+const KD=[{"k":"RR.SRR..........S...","o":4},{"k":"RR.SRR......SS......","o":6},{"k":"..RR.SRR..SS...S....","o":7},{"k":"RR..RR.......S.SSSS.","o":9},{"k":".SRRSSRR..SS..S.....","o":10},{"k":"RR..RRSS..S..SSS..SS","o":12},{"k":"..RR.SRRSSSSSSS..SS.","o":18},{"k":"RRSSRRS.SSSSS.SS.SS.","o":23},{"k":"RRS.RRSSSSSSSSSSS..S","o":28},{"k":"RRS.RRSSSSSSSSS.SSSS","o":34},{"k":"..RRSSRR...S...V..SV","o":8},{"k":"RR..RR.....SVVSSVVS.","o":11},{"k":"RRS.RRS.SS..S.VV.SVV","o":14},{"k":"....RRVVRRVVV.SSVSS.","o":16},{"k":".RRVSRRVSSSVS.SV..SS","o":20},{"k":"V.RRVVRRSV.S.VSSSV.S","o":22},{"k":".VRR.VRRSVV.SVVVSS.V","o":25},{"k":".SRR..RRS.SS..HH....","o":13},{"k":"HHRRS.RR.HH.S.SSS.S.","o":14},{"k":"RRS.RRS...SS..HHHHHH","o":20},{"k":"RR.SRR..SVHHVV.SV.S.","o":16},{"k":"RRHHRRVSS.V.SS.VS.SV","o":21},{"k":"VVRRVVRR..VSHHV..SSS","o":25},{"k":"V.SSV.RRHHRRVHH.V.SS","o":27},{"k":".SSVSRRVSRR.S.VVHHVV","o":34},{"k":"SRRS.RR..VV.VVVVVHHV","o":37},{"k":"RRV.RRVVVHHVVHH.SS..","o":39},{"k":"RRVVRRVVVSSVV..VHHS.","o":50},{"k":"RRVVRRVV.HHVVSSVV..S","o":55},{"k":"SVRRVVRRVSHHV.SSVS.S","o":61},{"k":"S.VVRRVVRRVSHHVS.SSS","o":69},{"k":"RRSSRR.SSVHHVVVSV.VS","o":79},{"k":"VSRRVSRRSSHHV.VVV.VV","o":92},{"k":"RRSSRRVV.VVVSVVSHHV.","o":101},{"k":"RRV.RRVV.SVVSVVSSVHH","o":108},{"k":"RRS.RRVVV.VVVSHHHHSS","o":115},{"k":"VRRVVRRVVHHVVSSVS..S","o":116,"nm":"橫刀立馬"},{"k":".SVSRRVSRR.SHHVVHHVV","o":129},{"k":".RRSVRR.VSHHVVHHVVSS","o":141}];
+const KW=4,KH=5,KSZ={R:[2,2],V:[1,2],H:[2,1],S:[1,1]};
+var MODE='x';
+var K={lv:0,ps:[],moves:0,hist:[],t0:0,started:false,done:false,final:0,pen:0,hints:0,cs:64};
+function kParse(key){const seen=Array(20).fill(false),ps=[];let id=0;
+  for(let i=0;i<20;i++){const c=key[i];if(c==='.'||seen[i])continue;const x=i%KW,y=i/KW|0,[w,h]=KSZ[c];
+    for(let dy=0;dy<h;dy++)for(let dx=0;dx<w;dx++)seen[(y+dy)*KW+x+dx]=true;ps.push({id:id++,t:c,x,y});}return ps;}
+function kKey(ps){const g=Array(20).fill('.');for(const p of ps){const [w,h]=KSZ[p.t];for(let dy=0;dy<h;dy++)for(let dx=0;dx<w;dx++)g[(p.y+dy)*KW+p.x+dx]=p.t;}return g.join('');}
+function kOcc(ps,skip){const g=Array(20).fill(-1);for(const p of ps){if(p.id===skip)continue;const [w,h]=KSZ[p.t];for(let dy=0;dy<h;dy++)for(let dx=0;dx<w;dx++)g[(p.y+dy)*KW+p.x+dx]=p.id;}return g;}
+function kFree(p,dx,dy){const g=kOcc(K.ps,p.id),[w,h]=KSZ[p.t];let n=0;
+  for(;;){const nx=p.x+dx*(n+1),ny=p.y+dy*(n+1);if(nx<0||ny<0||nx+w>KW||ny+h>KH)break;let ok=true;
+    for(let yy=0;yy<h&&ok;yy++)for(let xx=0;xx<w;xx++)if(g[(ny+yy)*KW+nx+xx]!==-1){ok=false;break;}if(!ok)break;n++;}return n;}
+const kGoal=ps=>ps.some(p=>p.t==='R'&&p.x===1&&p.y===3);
+/* 提示：從目前盤面 BFS 找最短解的下一步 */
+function kNext(key){const goal=k=>k[13]==='R'&&k[14]==='R'&&k[17]==='R'&&k[18]==='R'&&k[12]!=='R';
+  if(goal(key))return null;const prev=new Map([[key,null]]);let q=[key];
+  while(q.length){const nq=[];for(const u of q){const ps=kParse(u),g=kOcc(ps,-1);
+      for(const p of ps){const [w,h]=KSZ[p.t];for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){const nx=p.x+dx,ny=p.y+dy;if(nx<0||ny<0||nx+w>KW||ny+h>KH)continue;let ok=true;
+        for(let yy=0;yy<h&&ok;yy++)for(let xx=0;xx<w;xx++){const v=g[(ny+yy)*KW+nx+xx];if(v!==-1&&v!==p.id){ok=false;break;}}if(!ok)continue;
+        const op=p.x,oq=p.y;p.x=nx;p.y=ny;const v=kKey(ps);p.x=op;p.y=oq;if(prev.has(v))continue;prev.set(v,[u,op,oq,dx,dy,p.t]);
+        if(goal(v)){let c=v,st=prev.get(c);while(st[0]!==key){c=st[0];st=prev.get(c);}return {x:st[1],y:st[2],dx:st[3],dy:st[4]};}nq.push(v);}}}
+    q=nq;if(prev.size>400000)return undefined;}return undefined;}
+const KHMAX=()=>{const o=KD[K.lv].o;return o<20?3:o<60?4:5;};
+const kStars=(mv,o)=>mv<=Math.ceil(o*1.3)?3:mv<=Math.ceil(o*2.2)?2:1;
+const kElapsed=()=>K.started?(K.done?K.final:performance.now()-K.t0+K.pen):0;
+function kStart(){ac();if(!K.started){K.started=true;K.t0=performance.now();}}
+function kTier(i){const ps=kParse(KD[i].k);const v=ps.some(p=>p.t==='V'),h=ps.some(p=>p.t==='H');return h&&v?'直＋橫長條':h?'橫長條':v?'直長條':'小方塊';}
+function kLoad(i){K.lv=Math.max(0,Math.min(KD.length-1,i));LS.set('hrd-lv',K.lv);K.ps=kParse(KD[K.lv].k);K.moves=0;K.hist=[];K.started=false;K.done=false;K.final=0;K.pen=0;K.hints=0;
+  kLayout();kRender(true);const best=LS.get('hrd-best',{})[K.lv];
+  $('kLvBtn').textContent='第 '+(K.lv+1)+' 關';$('kInfo').innerHTML=`${KD[K.lv].nm?'經典「'+KD[K.lv].nm+'」':kTier(K.lv)}・最少 ${KD[K.lv].o} 步<br>已走 <b id="kMv">0</b> 步`;
+  $('kBest').textContent='最佳：'+(best?fmt(best.ms)+'・'+best.mv+' 步':'—');kHintBtn();
+  say('kstart',`第 ${K.lv+1} 關：最少 ${KD[K.lv].o} 步就能讓紅色大方塊逃出去！`);}
+function kLayout(){const wrap=$('kBoard'),aw=Math.min(wrap.parentElement.clientWidth,420)-24;K.cs=Math.max(50,Math.min(72,Math.floor(aw/KW)));
+  wrap.style.setProperty('--kc',K.cs+'px');}
+function kPieceEl(p){const e=document.createElement('div');e.className='kp k'+p.t;e.dataset.id=p.id;const [w,h]=KSZ[p.t];
+  e.style.width=w*K.cs+'px';e.style.height=h*K.cs+'px';e.innerHTML=p.t==='R'?'<i class="kring"></i>':p.t==='S'?'<i class="kdia"></i>':'<i class="kline"></i>';return e;}
+function kRender(full){const L=$('kLayer');if(full){L.innerHTML='';for(const p of K.ps){const e=kPieceEl(p);L.appendChild(e);kBind(e,p);}}
+  for(const p of K.ps){const e=L.querySelector(`[data-id="${p.id}"]`);e.style.transform=`translate(${p.x*K.cs}px,${p.y*K.cs}px)`;}
+  const m=$('kMv');if(m)m.textContent=K.moves;}
+function kHintBtn(){const h=$('kHint'),left=KHMAX()-K.hints;h.innerHTML=`💡 提示 <small style="font-size:12px;opacity:.75">${Math.max(0,left)}/${KHMAX()}</small>`;h.classList.toggle('off',K.done||left<=0);}
+let kSayN=0;
+function kMoved(p,n,dx,dy){K.hist.push({id:p.id,x:p.x-dx*n,y:p.y-dy*n,n});K.moves+=n;kStart();SFX.place();buzz(12);kRender(false);
+  if(kGoal(K.ps)){kWin();return;}
+  const r=K.ps.find(q=>q.t==='R');kSayN+=n;
+  if(p.t==='R'&&r.y===3&&Math.random()<.7)say('knear');else if(kSayN>=7){kSayN=0;if(Math.random()<.55)say('kmove');}}
+function kBind(el,p){let st=null;
+  el.addEventListener('pointerdown',e=>{if(K.done||MODE!=='k')return;e.preventDefault();el.setPointerCapture(e.pointerId);st={x:e.clientX,y:e.clientY,ax:null,max:{r:kFree(p,1,0),l:kFree(p,-1,0),d:kFree(p,0,1),u:kFree(p,0,-1)},off:0};el.classList.add('drag');SFX.pick();});
+  el.addEventListener('pointermove',e=>{if(!st)return;const ddx=e.clientX-st.x,ddy=e.clientY-st.y;
+    if(!st.ax){if(Math.hypot(ddx,ddy)<8)return;st.ax=Math.abs(ddx)>Math.abs(ddy)?'x':'y';}
+    const d=st.ax==='x'?ddx:ddy,lim=st.ax==='x'?(d>0?st.max.r:st.max.l):(d>0?st.max.d:st.max.u);
+    let off=Math.max(-lim*K.cs,Math.min(lim*K.cs,d));if(lim===0)off=Math.sign(d)*Math.min(6,Math.abs(d)*.15);st.off=off;
+    el.style.transform=`translate(${p.x*K.cs+(st.ax==='x'?off:0)}px,${p.y*K.cs+(st.ax==='y'?off:0)}px)`;});
+  const end=e=>{if(!st)return;el.classList.remove('drag');const s=st;st=null;
+    if(!s.ax){ /* 點一下：只有一個方向能走就走一格 */
+      const dirs=[[1,0,s.max.r],[-1,0,s.max.l],[0,1,s.max.d],[0,-1,s.max.u]].filter(d=>d[2]>0);
+      if(dirs.length===1){const [dx,dy]=dirs[0];p.x+=dx;p.y+=dy;kMoved(p,1,dx,dy);}
+      else if(!dirs.length){SFX.bad();el.animate([{translate:'0 0'},{translate:'4px 0'},{translate:'-4px 0'},{translate:'0 0'}],{duration:220});say('kblock');kRender(false);}
+      else{say('ktap');kRender(false);}return;}
+    const n=Math.round(s.off/K.cs);
+    if(n===0){if(Math.abs(s.off)<7&&Math.abs(s.ax==='x'?e.clientX-s.x:e.clientY-s.y)>20){SFX.bad();say('kblock');}kRender(false);return;}
+    const dx=s.ax==='x'?Math.sign(n):0,dy=s.ax==='y'?Math.sign(n):0;p.x+=dx*Math.abs(n);p.y+=dy*Math.abs(n);kMoved(p,Math.abs(n),dx,dy);};
+  el.addEventListener('pointerup',end);el.addEventListener('pointercancel',end);}
+function kWin(){K.done=true;K.final=performance.now()-K.t0+K.pen;kHintBtn();
+  const r=K.ps.find(q=>q.t==='R'),el=$('kLayer').querySelector(`[data-id="${r.id}"]`);el.style.pointerEvents='none';
+  el.animate([{transform:el.style.transform},{transform:`translate(${r.x*K.cs}px,${(r.y+2.6)*K.cs}px)`,opacity:0}],{duration:900,easing:'cubic-bezier(.5,0,.7,1)',fill:'forwards'});
+  const ms=K.final,o=KD[K.lv].o,st=kStars(K.moves,o);let note='';const best=LS.get('hrd-best',{}),old=best[K.lv];
+  if(!old||K.moves<old.mv||(K.moves===old.mv&&ms<old.ms)){note=old?'<div class="newrec">🏆 新紀錄！</div>':'<div class="newrec">🏆 第一次過關！</div>';best[K.lv]={ms,mv:K.moves,st:Math.max(st,old?old.st:0)};}
+  else{if(st>old.st)old.st=st;note=`<div>最佳紀錄：${old.mv} 步・${fmt(old.ms)}</div>`;}LS.set('hrd-best',best);
+  note=`<div style="font-weight:900">走了 ${K.moves} 步（最少 ${o} 步）</div>`+note+`<div style="font-size:13px;color:#8a7560;margin-top:4px">⭐⭐⭐ ${Math.ceil(o*1.3)} 步內　⭐⭐ ${Math.ceil(o*2.2)} 步內</div>`+(K.pen?`<div style="font-size:13px;color:#8a7560">（含提示加時 ${K.pen/1000} 秒）</div>`:'');
+  const h=LS.get('hrd-hist',[]);h.unshift({lv:K.lv+1,ms,mv:K.moves,st,d:Date.now()});LS.set('hrd-hist',h.slice(0,10));kRenderHist();
+  $('winTime').textContent=fmt(ms);$('winNote').innerHTML=note;$('winT').textContent=rl(SAY.kwin);
+  $('next').style.display=K.lv>=KD.length-1?'none':'';$('next').textContent='下一關 ➜';
+  say('kwin');SFX.win();buzz([40,60,40]);setTimeout(fireworks,500);
+  const spans=[...$('stars3').children];spans.forEach(s=>s.classList.remove('on'));
+  setTimeout(()=>{$('winModal').classList.add('on');spans.forEach((s,i)=>{if(i<st)setTimeout(()=>{s.classList.add('on');tone(880+i*220,.18,'triangle',.14);},400+i*350);});},1300);}
+function kRenderHist(){const h=LS.get('hrd-hist',[]),el=$('kHist');if(!h.length){el.innerHTML='<p class="none">還沒有成績，完成一關就會記錄在這裡。</p>';return;}
+  const ol=document.createElement('ol');h.forEach(r=>{const li=document.createElement('li'),d=new Date(r.d);li.textContent=`第 ${r.lv} 關　${r.mv} 步　${fmt(r.ms)}　${'⭐'.repeat(r.st||1)}　${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;ol.appendChild(li);});el.innerHTML='';el.appendChild(ol);}
+function kRenderLevels(){const best=LS.get('hrd-best',{}),el=$('kLevels');el.innerHTML='';let tot=0;
+  KD.forEach((L,i)=>{const b=document.createElement('button');b.type='button';if(i===K.lv)b.className='cur';const r=best[i];if(r)tot+=r.st||1;
+    b.innerHTML=`<b>${i+1}</b><small>最少 ${L.o} 步</small><span class="st">${r?'⭐'.repeat(r.st||1)+'<br><small>'+r.mv+' 步</small>':'<small>未挑戰</small>'}</span>`;
+    b.onclick=()=>{closeAll();kLoad(i);};el.appendChild(b);});$('kLvT').textContent=`華容道選關　⭐ ${tot}/${KD.length*3}`;}
+$('kLvBtn').onclick=()=>{kRenderLevels();openM('kLvModal');};
+$('kLvClose').onclick=closeAll;
+$('kUndo').onclick=()=>{if(K.done||!K.hist.length){SFX.bad();return;}const h=K.hist.pop(),p=K.ps.find(q=>q.id===h.id);p.x=h.x;p.y=h.y;K.moves-=h.n;SFX.rot();kRender(false);};
+$('kReset').onclick=()=>{const i=K.lv;kLoad(i);say('kstart','重新開始！第一次滑動時開始計時。');};
+let kHintBusy=false;
+$('kHint').onclick=()=>{if(K.done||kHintBusy)return;
+  const nope=k=>{say(k);SFX.bad();const b=$('kHint');b.classList.remove('shakex');void b.offsetWidth;b.classList.add('shakex');};
+  if(K.hints>=KHMAX())return nope('kused');
+  kHintBusy=true;$('kHint').classList.add('off');
+  setTimeout(()=>{const m=kNext(kKey(K.ps));kHintBusy=false;
+    if(!m){kHintBtn();return nope('stuck');}
+    const p=K.ps.find(q=>q.x===m.x&&q.y===m.y);if(!p){kHintBtn();return;}
+    K.hints++;K.pen+=15000;kStart();p.x+=m.dx;p.y+=m.dy;
+    const el=$('kLayer').querySelector(`[data-id="${p.id}"]`);el.classList.add('khl');setTimeout(()=>el.classList.remove('khl'),1200);
+    const left=KHMAX()-K.hints;say('hint',rl(SAY.khint)+(left>0?`（還剩 ${left} 次）`:'（提示用完囉）'));SFX.hint();
+    kMoved(p,1,m.dx,m.dy);kHintBtn();
+    const L=$('kLayer').getBoundingClientRect();const [w,h]=KSZ[p.t];sparkle(L.left+(p.x+w/2)*K.cs,L.top+(p.y+h/2)*K.cs,10,'#9fd8ff');},30);};
+$('kClr').onclick=()=>openM('kClrModal');$('kClrNo').onclick=closeAll;
+$('kClrYes').onclick=()=>{try{['hrd-best','hrd-hist','hrd-lv'].forEach(k=>localStorage.removeItem(k));}catch(e){}closeAll();kRenderHist();kLoad(0);say('kstart','華容道紀錄清光光！從第 1 關重新出發咩～');};
+(function kTick(){if(MODE==='k')$('kClock').textContent=fmt(kElapsed());requestAnimationFrame(kTick);})();
+SAY.kstart=['把紅色大方塊滑到最下面的出口就過關！','紅色方塊想回家，幫它開條路吧🏠','慢慢滑，想清楚再動手','先看看哪些方塊擋住出口喔'];
+SAY.kmove=['滑得好順！','這步有想法喔','嗯嗯，路慢慢打開了','繼續滑，我在旁邊幫你加油','你的手指好靈活','有感覺了！','步數在跳，腦袋在轉','這樣滑，紅色方塊感動到哭'];
+SAY.knear=['紅色方塊快到出口了！','再一點點就逃出去了！','出口就在眼前！衝啊～','快了快了，我聞到勝利的味道'];
+SAY.kblock=['這塊被擋住啦，動不了','牆壁說：此路不通🧱','卡住了，先移開旁邊的方塊','它想動，可是旁邊太擠了'];
+SAY.ktap=['這塊可以往好幾個方向，用滑的告訴我要去哪','手指拖一下，告訴它往哪走'];
+SAY.kused=['提示用完了，剩下靠你自己的腦袋🧠','這關的提示額度花光光囉，加油！','沒提示了啦，再想想看～'];
+SAY.khint=['偷偷告訴你，下一步是這塊','這塊先動，相信我🐑','幫你推一把！時間 +15 秒喔'];
+SAY.kwin=['紅色方塊成功逃脫！你是華容道之王！','逃出來了！賞你一個紅包🧧','太神啦，步數都被你算好了！','咩～我要拜你為師！'];
+SAY.kidle=['卡住了嗎？試試把小方塊往角落塞','先想想紅色方塊下面要清出兩格空位','不要怕走遠路，繞一下就通了','提示按鈕在那邊，省著點用喔'];
+SAY.kcheer=CHEER.filter(s=>!/X|O|積木/.test(s)).concat(['方塊們都在等你指揮','紅色方塊：拜託救我出去😭','多繞幾步沒關係，出得去就是贏','你不是在滑方塊，是在滑出好運','走錯可以按上一步，不丟臉']);
+function setMode(m){MODE=m;LS.set('game-mode',m);document.body.classList.toggle('mode-k',m==='k');$('tabX').classList.toggle('on',m==='x');$('tabK').classList.toggle('on',m==='k');
+  $('subT').textContent=m==='k'?'滑動方塊，讓紅色大方塊從最下面的出口逃出去！':'X 對 X、O 對 O，把積木全部塞進去！';
+  if(m==='k'){if(!K.ps.length)kLoad(LS.get('hrd-lv',0));else{kLayout();kRender(true);say('kstart');}kRenderHist();}
+  else{layout();drawGrid();render();say('start');}}
+$('tabX').onclick=()=>{if(MODE!=='x')setMode('x');};$('tabK').onclick=()=>{if(MODE!=='k')setMode('k');};
+addEventListener('resize',()=>{if(MODE==='k'){kLayout();kRender(true);}});
+if(LS.get('game-mode','x')==='k')setMode('k');
+
 }
 </script>
 </body>
