@@ -1124,7 +1124,7 @@ SAY.kwin=['紅色方塊成功逃脫！你是華容道之王！','逃出來了！
 SAY.kidle=['卡住了嗎？試試把小方塊往角落塞','先想想紅色方塊下面要清出兩格空位','不要怕走遠路，繞一下就通了','提示按鈕在那邊，省著點用喔'];
 SAY.kcheer=CHEER.filter(s=>!/X|O|積木/.test(s)).concat(['方塊們都在等你指揮','紅色方塊：拜託救我出去😭','多繞幾步沒關係，出得去就是贏','你不是在滑方塊，是在滑出好運','走錯可以按上一步，不丟臉']);
 const SUBT={x:'X 對 X、O 對 O，把積木全部塞進去！',k:'滑動方塊，讓紅色大方塊從最下面的出口逃出去！',p:'兩個人輪流玩，一人一步，手機傳來傳去！',s:'長矛對上會閃的羊，旁邊的鍋子已經燒開了！',t:'7 塊積木拼出各種圖形，古老又好玩的七巧板！',w:'轉動水管，讓水流到每一朵花！',f:'羊年限定！四個超好笑的羊羊小遊戲',b:'3～5 歲小寶貝的扮家家酒，跟著羊羊的聲音一起玩！'};
-function setMode(m){setFocus(false);MODE=m;setTimeout(placeFBtn,0);LS.set('game-mode',m);document.body.classList.toggle('mode-k',m==='k');document.body.classList.toggle('mode-p',m==='p');document.body.classList.toggle('mode-s',m==='s');$('tabS').classList.toggle('on',m==='s');document.body.classList.toggle('mode-t',m==='t');$('tabT').classList.toggle('on',m==='t');document.body.classList.toggle('mode-w',m==='w');$('tabW').classList.toggle('on',m==='w');document.body.classList.toggle('mode-f',m==='f');$('tabF').classList.toggle('on',m==='f');document.body.classList.toggle('mode-b',m==='b');$('tabB').classList.toggle('on',m==='b');if(m!=='b')try{speechSynthesis.cancel();}catch(e){}
+function setMode(m){setFocus(false);MODE=m;setTimeout(placeFBtn,0);LS.set('game-mode',m);document.body.classList.toggle('mode-k',m==='k');document.body.classList.toggle('mode-p',m==='p');document.body.classList.toggle('mode-s',m==='s');$('tabS').classList.toggle('on',m==='s');document.body.classList.toggle('mode-t',m==='t');$('tabT').classList.toggle('on',m==='t');document.body.classList.toggle('mode-w',m==='w');$('tabW').classList.toggle('on',m==='w');document.body.classList.toggle('mode-f',m==='f');$('tabF').classList.toggle('on',m==='f');document.body.classList.toggle('mode-b',m==='b');$('tabB').classList.toggle('on',m==='b');if(m!=='b')try{bStopVoice();}catch(e){}
   $('tabX').classList.toggle('on',m==='x');$('tabK').classList.toggle('on',m==='k');$('tabP').classList.toggle('on',m==='p');$('subT').textContent=SUBT[m];
   if(m==='k'){if(!K.ps.length)kLoad(LS.get(kK('hrd-lv'),0));else{kLayout();kRender(true);say('kstart');}kRenderHist();}
   else if(m==='p'){pEnter();}
@@ -3029,10 +3029,20 @@ function bPickVoice(){if(!window.speechSynthesis)return;const vs=speechSynthesis
 if(window.speechSynthesis){bPickVoice();speechSynthesis.onvoiceschanged=bPickVoice;}
 const BNAME={'🍓':'草莓','🍌':'香蕉','🍊':'橘子','🍎':'蘋果','🍉':'西瓜','🥝':'奇異果','🍇':'葡萄','🍒':'櫻桃','🫐':'藍莓','🍫':'巧克力','🍋':'檸檬','🍵':'抹茶','🥭':'芒果','🥩':'肉片','🧀':'起司','🥬':'生菜','🍅':'番茄','🥓':'培根','🥚':'蛋','🍄':'香菇','🫑':'青椒','🍍':'鳳梨','🌽':'玉米','🥕':'紅蘿蔔','🎃':'南瓜','🥔':'馬鈴薯','🍆':'茄子','🥦':'花椰菜','🐱':'小貓','🐶':'小狗','🐰':'小兔子','🐥':'小雞','🐹':'小倉鼠','🍞':'麵包','🕯️':'蠟燭','🪜':'梯子'};
 function bSpeak(t){return t.replace(/\p{Extended_Pictographic}\uFE0F?/gu,m=>BNAME[m]||BNAME[m.replace('\uFE0F','')]||'').replace(/[～~]+/g,'，').replace(/[…]+/g,'，').replace(/！+/g,'！').replace(/，+/g,'，').replace(/，([！？。])/g,'$1');}
-function bSay(t,o){BB.say={t,life:Math.max(2.6,t.length*.3)};if(BB.mute||!window.speechSynthesis)return;bTone(1568,.09,'sine',.05);bTone(2093,.14,'sine',.04,.07);try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(bSpeak(t));u.lang=BVOICE?BVOICE.lang:'zh-TW';if(BVOICE)u.voice=BVOICE;u.pitch=(o&&o.pitch)||1.32;u.rate=(o&&o.rate)||.92;u.volume=1;speechSynthesis.speak(u);}catch(e){}}
+const BLINES=["哇～你好棒喔！", "太厲害了！", "你是最棒的小幫手！", "耶～成功了！", "謝謝你～我好喜歡你！", "好棒好棒，拍拍手！", "你真是太聰明了！", "完成囉～給你一個大大的擁抱！", "好棒！", "對了！", "做得好～", "哇～", "好厲害！", "沒錯！", "不是這個喔，再找找看～", "咦？好像不是這個耶～", "再想想看喔～", "咳咳…醫生，我頭好燙，好像發燒了～", "先量量體溫！把溫度計放到羊羊嘴巴", "哇，三十八度！用冰冰的冰袋敷頭頭", "再吃一顆退燒藥，要配開水喔", "醫生醫生，我喉嚨好痛，講話都沙沙的～", "用手電筒看看喉嚨，羊羊說「啊」～", "啊～～", "喉嚨紅紅的！給羊羊吃一顆喉糖", "再喝一口甜甜的蜂蜜水", "嗚嗚…我跑太快跌倒了，膝蓋好痛～", "先用藥水把傷口擦乾淨，輕輕擦喔", "貼上可愛的OK繃", "幫羊羊呼呼～點三下膝蓋", "醫生，我肚子咕嚕咕嚕，好痛喔～", "用聽診器聽聽肚子，按住不要放喔", "咕嚕咕嚕～", "吃一顆胃藥藥", "放上暖暖的熱水袋", "今天要打預防針…我有一點點怕怕～", "先用酒精棉擦擦手臂", "打針囉！按住針筒，一二三～", "咦？一點都不痛耶！", "貼上OK繃，羊羊好勇敢！", "咳咳咳！醫生，我一直咳嗽～", "用聽診器聽聽胸口，按住喔", "喝一口止咳糖漿", "戴上口罩，就不會傳染給別人囉", "救命啊～有一隻小動物卡在樹上下不來！", "嗚～嗚～失火了！消防員羊羊快出動！", "按一下警笛，嗚～嗚～出發！", "按住綠色按鈕，開著消防車過去！", "用水柱把火滅掉！手指在火上面來回噴", "架上雲梯！把梯子拉到小動物那邊", "點一下小動物，把牠救下來！", "謝謝消防員羊羊！", "今天要去海邊！幫我戴草帽、太陽眼鏡，穿泳衣，拿小水桶～", "外面下雨了～幫我穿雨衣、拿雨傘！", "新年快樂！幫我穿新衣服、提燈籠～", "今天是我的生日！我要戴皇冠、拿氣球和禮物～", "好冷喔，下雪了！幫我圍圍巾、戴手套和帽子～", "我們去公園放風箏！幫我戴帽子、拿風箏～", "我想當小公主！幫我戴皇冠、穿漂亮的裙子～", "我要當小紳士，幫我戴高帽子和眼鏡～", "我要去蓋房子！幫我戴安全帽、穿反光背心～", "天氣好熱～幫我戴太陽眼鏡，給我一支冰淇淋！", "對了，就是這個！", "好棒，就是這個！", "好可愛喔～", "這個也很好看！", "哈哈，好特別～", "穿好了！按一下相機，幫我拍張照～", "我在泥巴裡滾來滾去，變成泥巴羊了！幫我洗香香好不好？", "我玩顏料玩得全身都是顏色！幫我洗香香好不好？", "我吃草莓果醬，吃得到處都是！幫我洗香香好不好？", "我偷吃巧克力，弄得黏黏的！幫我洗香香好不好？", "我在草地打滾，身上都是草屑！幫我洗香香好不好？", "先用蓮蓬頭把羊羊淋濕", "抹上肥皂，搓出好多泡泡！", "戳破泡泡！點點看～", "小腳腳也要洗乾淨喔", "用水沖乾淨～嘩啦嘩啦", "用吹風機把毛吹得蓬蓬的", "最後噴一下香香～", "好香喔～", "你好！我要一個漢堡，看看我要加什麼喔～", "你好！我想吃披薩，看看我要加什麼喔～", "我好渴喔！想喝果汁，看看我要什麼水果～", "今天要慶祝！我要吃蛋糕，看看我要加什麼喔～", "好熱喔！我要冰淇淋，看看我要什麼口味～", "把我要的東西，一個一個放上去！", "蓋上最上面的麵包！", "先在麵皮上塗番茄醬，來回抹一抹", "放進烤箱烤一烤！按住烤箱", "香噴噴的披薩烤好囉！", "按住果汁機，轟轟轟～打成果汁！", "先擠上白白的鮮奶油，來回擠一擠", "插上蠟燭！", "端給客人吧！點一下客人", "嗯～好好吃！謝謝你！", "我今天吃了好多糖果！幫我刷牙好不好？", "我吃完晚餐還沒刷牙！幫我刷牙好不好？", "牙齒裡面好像有小蟲蟲！幫我刷牙好不好？", "睡覺前要刷牙牙！幫我刷牙好不好？", "牙齒上有細菌小怪獸！用牙刷刷掉它們", "牙縫卡了菜菜，點一下把它拿掉", "喝一口水，咕嚕咕嚕漱漱口", "咕嚕咕嚕～噗！", "照照鏡子，看看牙齒亮晶晶！", "哇～牙齒好亮喔！", "叭叭！公車要出發囉，要去載客人～", "嗚咿嗚咿～有羊羊生病了，救護車快出發！", "垃圾車來囉～要把垃圾分類好！", "叮咚叮咚～冰淇淋車來了！", "先按警笛！嗚咿嗚咿～", "按住綠色按鈕開車，看到紅燈要停下來喔！", "前面有公車站，開過去！", "點點等公車的羊羊，請他們上車", "大家都上車囉，出發！", "載客人去目的地吧！", "生病的羊羊在前面，快開過去！", "點一下生病的羊羊，扶他上救護車", "我們去醫院！", "開到醫院去！", "到醫院了！點一下醫院", "醫生會照顧他，謝謝救護車！", "到垃圾站囉，再往前一點", "把垃圾丟進對的垃圾桶：紙類、塑膠、廚餘", "這個要丟到藍色的紙類喔～", "這個要丟到黃色的塑膠喔～", "這個要丟到綠色的廚餘喔～", "有客人在等冰淇淋，開過去！", "看看客人想要什麼口味，拿給他們", "謝謝！好好吃～", "我想要別的口味耶～", "我們來種菜吧！看看今天會種出什麼～", "把種子放進土裡，點點三塊田", "用澆水器幫種子澆水", "點一下太陽，讓它們快快長大！", "長大囉～長大囉～", "長好了！點點看，把它們拔起來", "大豐收！好多好多菜菜！", "農場的動物們肚子餓了，我們來餵牠們！", "母雞生了好多蛋，我們去撿雞蛋！", "點點雞蛋，把它們放進籃子裡", "哇！金色的蛋耶！", "全部撿完了，咕咕咕～謝謝你！", "天氣好熱，我的毛好厚喔～幫我剪羊毛！", "用剪刀剪羊毛，在羊羊身上來回剪", "點一下籃子，把羊毛收起來", "羊毛可以做成毛衣喔！我好涼快～", "紅燈了！要停下來等一等喔", "綠燈了，可以走囉！", "紅燈要停喔～等綠燈再走", "你得到一張貼紙！要再玩一次嗎？", "按住不要放喔～", "聲音打開囉！", "小羊肚子餓了，牠想吃什麼呢？", "小羊說：謝謝！好好吃～", "小雞肚子餓了，牠想吃什麼呢？", "小雞說：謝謝！好好吃～", "小兔子肚子餓了，牠想吃什麼呢？", "小兔子說：謝謝！好好吃～", "小狗肚子餓了，牠想吃什麼呢？", "小狗說：謝謝！好好吃～", "小貓肚子餓了，牠想吃什麼呢？", "小貓說：謝謝！好好吃～", "小豬肚子餓了，牠想吃什麼呢？", "小豬說：謝謝！好好吃～", "乳牛肚子餓了，牠想吃什麼呢？", "乳牛說：謝謝！好好吃～", "小馬肚子餓了，牠想吃什麼呢？", "小馬說：謝謝！好好吃～"];
+const BAUD=new Audio();BAUD.preload='auto';const BPRE=[];
+function bClip(t){const i=BLINES.indexOf(t);return i<0||location.protocol==='file:'?null:'voice/'+String(i+1).padStart(3,'0')+'.mp3';}
+function bPrefetch(t){const u=bClip(t);if(!u)return;const a=new Audio();a.preload='auto';a.src=u;BPRE.push(a);if(BPRE.length>8)BPRE.shift();}
+function bStopVoice(){try{BAUD.pause();}catch(e){}try{speechSynthesis.cancel();}catch(e){}}
+function bSay(t,o){BB.say={t,life:Math.max(2.6,t.length*.3)};if(BB.mute)return;bTone(1568,.09,'sine',.05);bTone(2093,.14,'sine',.04,.07);
+  const u=bClip(t);if(u){bStopVoice();let fell=0;const fb=()=>{if(fell)return;fell=1;bTTS(t,o);};BAUD.onerror=fb;try{BAUD.src=u;BAUD.currentTime=0;const pr=BAUD.play();if(pr&&pr.catch)pr.catch(fb);}catch(e){fb();}return;}
+  bTTS(t,o);}
+function bTTS(t,o){if(!window.speechSynthesis)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(bSpeak(t));u.lang=BVOICE?BVOICE.lang:'zh-TW';if(BVOICE)u.voice=BVOICE;u.pitch=(o&&o.pitch)||1.32;u.rate=(o&&o.rate)||.92;u.volume=1;speechSynthesis.speak(u);}catch(e){}}
 function bTone(f,d,tp,v,dl,f2){try{tone(f,d,tp||'triangle',v||.1,dl||0,f2);}catch(e){}}
 /* ---------- 小工具 ---------- */
-function bEmoji(g,e,x,y,sz,rot,al){g.save();g.translate(x,y);if(rot)g.rotate(rot);if(al!==undefined)g.globalAlpha=al;g.font=sz+'px sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(e,0,sz*.04);g.restore();}
+const BEC=new Map();
+function bEmojiImg(e,sz){const q=Math.max(8,Math.round(sz/4)*4),k=e+'|'+q;let c=BEC.get(k);if(c)return c;const d=Math.min(3,Math.max(1,(BB.dpr||2)*(BB.sc||1))),S=q*1.34;c=document.createElement('canvas');c.width=c.height=Math.ceil(S*d);const x=c.getContext('2d');x.scale(d,d);x.font=q+'px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(e,S/2,S/2+q*.04);c._S=S;c._q=q;if(BEC.size>500)BEC.clear();BEC.set(k,c);return c;}
+function bEmoji(g,e,x,y,sz,rot,al){if(sz<=1)return;const c=bEmojiImg(e,sz),w=c._S*sz/c._q;g.save();g.translate(x,y);if(rot)g.rotate(rot);if(al!==undefined)g.globalAlpha=al;g.drawImage(c,-w/2,-w/2,w,w);g.restore();}
 function bRing(g,x,y,r,c){g.save();g.setLineDash([8,6]);g.lineDashOffset=-BB.t*30;g.strokeStyle=c||'rgba(255,255,255,.95)';g.lineWidth=4;g.beginPath();g.arc(x,y,r+Math.sin(BB.t*5)*3,0,7);g.stroke();g.restore();}
 function bP(x,y,k,n){for(let i=0;i<(n||1);i++)BB.p.push({x:x+frnd(-8,8),y:y+frnd(-8,8),k,vx:frnd(-40,40),vy:k==='bub'?frnd(-60,-20):k==='drop'?frnd(40,120):frnd(-80,-20),life:frnd(.6,1.2),r:k==='bub'?frnd(5,11):frnd(2,4)});}
 function bPart(g,dt){for(const p of BB.p){p.life-=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;if(p.k==='drop')p.vy+=300*dt;g.globalAlpha=Math.max(0,Math.min(1,p.life*1.5));
@@ -3115,7 +3125,7 @@ function bMakeFire(){const i=bNoRep('fire',BFIRE.length),A=BFIRE[i],pet=fpick(['
       if(R.saved&&(A.kid||A.tree)){bEmoji(g,R.pet,R.truckX+60,380+Math.sin(BB.t*8)*4,34);}
       bSheepAt(R.truckX-10,372,1.1,{helmet:1,face:BB.cele?'laugh':'dot',noLegs:1});}};
   R.steps.push({say:'用水柱把火滅掉！手指在火上面來回噴',k:'rubs',tool:'💦',tgs:()=>R.fires,need:200,fx:'drop',skip:A.tree});
-  if(A.kid||A.tree)R.steps.push({say:'架上雲梯！把梯子拉到'+R.pet+'那邊',k:'drag',ok:'🪜',opts:[{e:'🪜',ok:true},{e:'🧯',ok:false},{e:'🔦',ok:false}].sort(()=>Math.random()-.5),tg:R.win,on:R=>{R.ladder=1;}},
+  if(A.kid||A.tree)R.steps.push({say:'架上雲梯！把梯子拉到小動物那邊',k:'drag',ok:'🪜',opts:[{e:'🪜',ok:true},{e:'🧯',ok:false},{e:'🔦',ok:false}].sort(()=>Math.random()-.5),tg:R.win,on:R=>{R.ladder=1;}},
     {say:'點一下小動物，把牠救下來！',k:'taps',tgs:()=>[{x:R.win.x,y:R.win.y,r:40}],on:R=>{R.saved=1;R.ladder=0;bSay('謝謝消防員羊羊！');}});
   R.steps=R.steps.filter(s=>!s.skip);return R;}
 /* ---------- 3. 羊羊換裝秀 ---------- */
@@ -3135,7 +3145,7 @@ function bSlotOf(e){for(const k in BITEM)if(BITEM[k].includes(e))return k;return
 function bMakeDress(){const i=bNoRep('dress',BDRESS.length),A=BDRESS[i];const others=[];for(const k in BITEM)others.push(...BITEM[k].filter(e=>!A.keys.includes(e)));others.sort(()=>Math.random()-.5);
   const items=[...A.keys,...others.slice(0,8-A.keys.length)].sort(()=>Math.random()-.5).map(e=>({e}));
   const R={n:'換裝：'+A.n,intro:A.say,wool:fpick(BWOOL),wear:{},A,
-    steps:[{say:A.say,k:'multi',items,rows:2,zones:[{x:180,y:290,r:110}],accept(R,it){const sl=bSlotOf(it.e);R.wear[sl]=it.e;bTone(700,.08);if(A.keys.includes(it.e)){bSay(fpick(BOK)+'就是這個！');}else bSay(fpick(['好可愛喔～','這個也很好看！','哈哈，好特別～']));return true;},isDone:R=>A.keys.every(k=>Object.values(R.wear).includes(k))},
+    steps:[{say:A.say,k:'multi',items,rows:2,zones:[{x:180,y:290,r:110}],accept(R,it){const sl=bSlotOf(it.e);R.wear[sl]=it.e;bTone(700,.08);if(A.keys.includes(it.e)){bSay(fpick(['對了，就是這個！','好棒，就是這個！']));}else bSay(fpick(['好可愛喔～','這個也很好看！','哈哈，好特別～']));return true;},isDone:R=>A.keys.every(k=>Object.values(R.wear).includes(k))},
       {say:'穿好了！按一下相機，幫我拍張照～',k:'taps',tgs:()=>[{x:300,y:120,r:36,e:'📸'}],on:R=>{R.flash=1;bTone(1400,.05,'square',.06);}}],
     bg(g,R){const b=R.A.bg;const C={beach:['#8fd8ff','#ffe8a8'],rain:['#9aaec2','#c8d4de'],cny:['#d62a35','#ffb3a0'],party:['#ffd1e8','#fff3c4'],snow:['#cfe8ff','#ffffff'],park:['#a8e0ff','#c8f0b0'],castle:['#e8d4ff','#fff0f8']}[b];const gr=g.createLinearGradient(0,0,0,BH);gr.addColorStop(0,C[0]);gr.addColorStop(1,C[1]);g.fillStyle=gr;g.fillRect(0,0,BW,BH);
       if(b==='beach'){g.fillStyle='#4ab0f0';g.fillRect(0,300,BW,40);bEmoji(g,'🌴',50,300,80);bEmoji(g,'☀️',310,70,50);}
@@ -3155,10 +3165,10 @@ function bMakeDress(){const i=bNoRep('dress',BDRESS.length),A=BDRESS[i];const ot
       if(w.hand)bEmoji(g,w.hand,BSLOT.hand.x,BSLOT.hand.y+hop,BSLOT.hand.sz,Math.sin(BB.t*3)*.1);
       if(R.flash){R.flash=Math.max(0,R.flash-.04);g.fillStyle=`rgba(255,255,255,${R.flash})`;g.fillRect(0,0,BW,BH);}}};return R;}
 /* ---------- 4. 幫羊羊洗澡 ---------- */
-const BDIRT=[{n:'泥巴羊',c:['#8a5a2b','#6b4422'],say:'我在泥巴裡滾來滾去，變成泥巴羊了～'},{n:'顏料羊',c:['#ff5e5e','#4ea3ff','#ffd24a','#5fcf5a','#a070ff'],say:'我玩顏料玩得全身都是顏色～'},{n:'果醬羊',c:['#d6285a','#a01040'],say:'我吃草莓果醬，吃得到處都是～'},{n:'巧克力羊',c:['#5a3214','#7a4a24'],say:'我偷吃巧克力，弄得黏黏的～'},{n:'草屑羊',c:['#5fa84e','#8cc46a'],say:'我在草地打滾，身上都是草屑～'}];
+const BDIRT=[{n:'泥巴羊',c:['#8a5a2b','#6b4422'],say:'我在泥巴裡滾來滾去，變成泥巴羊了！幫我洗香香好不好？'},{n:'顏料羊',c:['#ff5e5e','#4ea3ff','#ffd24a','#5fcf5a','#a070ff'],say:'我玩顏料玩得全身都是顏色！幫我洗香香好不好？'},{n:'果醬羊',c:['#d6285a','#a01040'],say:'我吃草莓果醬，吃得到處都是！幫我洗香香好不好？'},{n:'巧克力羊',c:['#5a3214','#7a4a24'],say:'我偷吃巧克力，弄得黏黏的！幫我洗香香好不好？'},{n:'草屑羊',c:['#5fa84e','#8cc46a'],say:'我在草地打滾，身上都是草屑！幫我洗香香好不好？'}];
 function bMakeBath(){const i=bNoRep('bath',BDIRT.length),A=BDIRT[i];const spots=[];const n=6+((Math.random()*4)|0);for(let k=0;k<n;k++){const a=Math.random()*7,r=Math.sqrt(Math.random());spots.push({x:180+Math.cos(a)*r*70,y:300+Math.sin(a)*r*45-10,r:frnd(8,15),c:fpick(A.c)});}
   const toy=fpick(['🦆','🐳','🚤','🐙','🦈']);const extra=Math.random()<.5;
-  const R={n:'洗澡：'+A.n,intro:A.say+'幫我洗香香好不好？',wool:fpick(BWOOL),spots,dirt:1,wet:0,soap:0,dry:0,fluffy:0,toy,smell:0,
+  const R={n:'洗澡：'+A.n,intro:A.say,wool:fpick(BWOOL),spots,dirt:1,wet:0,soap:0,dry:0,fluffy:0,toy,smell:0,
     bg(g){const gr=g.createLinearGradient(0,0,0,BH);gr.addColorStop(0,'#d8f1ff');gr.addColorStop(1,'#b8e4f8');g.fillStyle=gr;g.fillRect(0,0,BW,BH);g.fillStyle='rgba(255,255,255,.6)';for(let y=0;y<380;y+=40)for(let x=(y/40%2)*20;x<BW;x+=40)g.fillRect(x,y,38,38);bEmoji(g,'🚿',300,70,50);bEmoji(g,'🧴',40,120,30);},
     draw(g,R){const hop=BB.cele?-Math.abs(Math.sin(BB.t*8))*14:0;bSheepAt(BSX,BSY+hop,BSS,{wool:R.wool,face:BB.cele?'laugh':R.wet?'happy':'dot',fat:R.fluffy?1:0});
       g.globalAlpha=R.dirt;for(const s of R.spots){g.fillStyle=s.c;g.beginPath();g.arc(s.x,s.y+hop,s.r,0,7);g.fill();}g.globalAlpha=1;
@@ -3174,11 +3184,11 @@ function bMakeBath(){const i=bNoRep('bath',BDIRT.length),A=BDIRT[i];const spots=
    {say:'用吹風機把毛吹得蓬蓬的',k:'rub',tool:'💨',tg:BA.body,need:380,fx:'spark',on:R=>{R.fluffy=1;}},
    {say:'最後噴一下香香～',k:'taps',tgs:()=>[{x:300,y:230,r:34,e:'🌸'}],on:R=>{R.smell=1;bSay('好香喔～');}}];return R;}
 /* ---------- 5. 羊羊小廚房 ---------- */
-const BKIT={burger:{n:'漢堡',pool:['🥩','🧀','🥬','🍅','🥓','🥚'],say:'我要一個漢堡！'},pizza:{n:'披薩',pool:['🧀','🍄','🫑','🍍','🥓','🍅','🌽'],say:'我想吃披薩～'},juice:{n:'果汁',pool:['🍓','🍌','🍊','🍎','🍉','🥝','🍇'],say:'我好渴，想喝果汁～'},cake:{n:'蛋糕',pool:['🍓','🍒','🫐','🍫','🍌','🥝'],say:'今天要慶祝，我要吃蛋糕！'},ice:{n:'冰淇淋',pool:['🍓','🍫','🍋','🍵','🫐','🥭'],say:'好熱喔～我要冰淇淋！'}};
+const BKIT={burger:{n:'漢堡',pool:['🥩','🧀','🥬','🍅','🥓','🥚'],say:'你好！我要一個漢堡，看看我要加什麼喔～'},pizza:{n:'披薩',pool:['🧀','🍄','🫑','🍍','🥓','🍅','🌽'],say:'你好！我想吃披薩，看看我要加什麼喔～'},juice:{n:'果汁',pool:['🍓','🍌','🍊','🍎','🍉','🥝','🍇'],say:'我好渴喔！想喝果汁，看看我要什麼水果～'},cake:{n:'蛋糕',pool:['🍓','🍒','🫐','🍫','🍌','🥝'],say:'今天要慶祝！我要吃蛋糕，看看我要加什麼喔～'},ice:{n:'冰淇淋',pool:['🍓','🍫','🍋','🍵','🫐','🥭'],say:'好熱喔！我要冰淇淋，看看我要什麼口味～'}};
 const BFLAV={'🍓':'#ff9fc0','🍫':'#8a5230','🍋':'#fff08a','🍵':'#a8d88a','🫐':'#9aa8ff','🥭':'#ffc060'};
 function bMakeKitchen(){const keys=Object.keys(BKIT),i=bNoRep('kitchen',keys.length),K=keys[i],A=BKIT[K];const need=A.pool.slice().sort(()=>Math.random()-.5).slice(0,K==='burger'?3:K==='ice'?3:2+((Math.random()*2)|0));
   const guest={wool:fpick(BWOOL),acc:fpick([{},{bow:1},{glasses:1},{hat:1},{crown:1}])};
-  const R={n:'小廚房：'+A.n,intro:A.say+'我要加'+need.map(e=>e).join('、')+'！',K,need,put:[],guest,full:0,blend:0,baked:0,sauce:0,
+  const R={n:'小廚房：'+A.n,intro:A.say,K,need,put:[],guest,full:0,blend:0,baked:0,sauce:0,
     bg(g){const gr=g.createLinearGradient(0,0,0,BH);gr.addColorStop(0,'#fff3e0');gr.addColorStop(1,'#ffe0c2');g.fillStyle=gr;g.fillRect(0,0,BW,BH);g.fillStyle='#c98a5a';g.fillRect(0,360,BW,120);g.fillStyle='#e8b088';g.fillRect(0,352,BW,14);
       g.fillStyle='#fff';for(let k=0;k<6;k++){g.fillStyle=k%2?'#ff9fb8':'#fff';g.fillRect(k*60,0,60,18);}},
     draw(g,R){const hop=BB.cele?-Math.abs(Math.sin(BB.t*8))*12:0;fSheep(g,70,200+hop,1.6,{wool:R.guest.wool,...R.guest.acc,face:BB.cele?'laugh':'dot',mouth:BB.cele?1:undefined,wide:1+R.full*.25,noLegs:1});
@@ -3193,7 +3203,7 @@ function bMakeKitchen(){const keys=Object.keys(BKIT),i=bNoRep('kitchen',keys.len
       if(K==='ice'){bEmoji(g,'🍦',cx,cy+30,0);g.fillStyle='#e8b060';g.beginPath();g.moveTo(cx-26,cy);g.lineTo(cx,cy+70);g.lineTo(cx+26,cy);g.fill();g.strokeStyle='#c08040';g.lineWidth=1.5;for(let k=-2;k<=2;k++){g.beginPath();g.moveTo(cx+k*10-10,cy);g.lineTo(cx+k*6,cy+40);g.stroke();}R.put.forEach((e,j)=>{g.fillStyle=BFLAV[e]||'#fff';g.beginPath();g.arc(cx,cy-14-j*30,28,0,7);g.fill();g.fillStyle='rgba(255,255,255,.4)';g.beginPath();g.arc(cx-9,cy-22-j*30,8,0,7);g.fill();});}}};
   const opts=()=>{const o=R.need.slice();A.pool.filter(e=>!o.includes(e)).sort(()=>Math.random()-.5).slice(0,Math.max(1,5-o.length)).forEach(e=>o.push(e));return o.sort(()=>Math.random()-.5).map(e=>({e}));};
   const zone={x:200,y:320,r:95};
-  const add={say:A.say+'把'+R.need.join('、')+'放上去',k:'multi',items:opts(),consume:1,zones:[zone],accept(R,it){if(R.need.includes(it.e)&&!R.put.includes(it.e)){R.put.push(it.e);bTone(700,.08);bSay(fpick(BOK));return true;}bSay(fpick(BNO));return false;},isDone:R=>R.need.every(e=>R.put.includes(e))};
+  const add={say:'把我要的東西，一個一個放上去！',k:'multi',items:opts(),consume:1,zones:[zone],accept(R,it){if(R.need.includes(it.e)&&!R.put.includes(it.e)){R.put.push(it.e);bTone(700,.08);bSay(fpick(BOK));return true;}bSay(fpick(BNO));return false;},isDone:R=>R.need.every(e=>R.put.includes(e))};
   const K2=R.K;
   if(K2==='burger')R.steps=[add,{say:'蓋上最上面的麵包！',k:'drag',ok:'🍞',opts:[{e:'🍞',ok:true},{e:'🍩',ok:false},{e:'🥐',ok:false}].sort(()=>Math.random()-.5),tg:zone,on:R=>{R.top=1;}}];
   if(K2==='pizza')R.steps=[{say:'先在麵皮上塗番茄醬，來回抹一抹',k:'rub',tool:'🥄',tg:zone,need:360,fx:'spark',prog:(R,k)=>{R.sauce=k;}},add,{say:'放進烤箱烤一烤！按住烤箱',k:'hold',tool:'🔥',tg:zone,need:1.6,on:R=>{R.baked=1;bSay('香噴噴的披薩烤好囉！');}}];
@@ -3204,8 +3214,8 @@ function bMakeKitchen(){const keys=Object.keys(BKIT),i=bNoRep('kitchen',keys.len
 /* ---------- 6. 幫羊羊刷牙 ---------- */
 function bMakeTeeth(){const gc=fpick(['#7bd66a','#b07cff','#ff9a3c','#4ec2ff']);const teeth=[];for(let k=0;k<6;k++){teeth.push({x:96+k*34,y:262,up:1});teeth.push({x:96+k*34,y:338,up:0});}
   const n=3+((Math.random()*3)|0);const germs=teeth.slice().sort(()=>Math.random()-.5).slice(0,n).map(t=>({x:t.x,y:t.y+(t.up?6:-6),r:30,p:0,face:fpick(['😈','👾','🦠'])}));const food=Math.random()<.5?teeth.slice().sort(()=>Math.random()-.5).slice(0,2).map(t=>({x:t.x+17,y:t.up?278:322,r:26,e:fpick(['🥬','🌽','🍖'])})):[];
-  const wool=fpick(BWOOL),story=fpick(['我今天吃了好多糖果～','我吃完晚餐還沒刷牙～','牙齒裡面好像有小蟲蟲～','睡覺前要刷牙牙～']);
-  const R={n:'刷牙牙',intro:story+'幫我刷牙好不好？',germs,food,shine:0,rinse:0,
+  const wool=fpick(BWOOL),story=fpick(['我今天吃了好多糖果！幫我刷牙好不好？','我吃完晚餐還沒刷牙！幫我刷牙好不好？','牙齒裡面好像有小蟲蟲！幫我刷牙好不好？','睡覺前要刷牙牙！幫我刷牙好不好？']);
+  const R={n:'刷牙牙',intro:story,germs,food,shine:0,rinse:0,
     bg(g){g.fillStyle='#fff6e6';g.fillRect(0,0,BW,BH);g.fillStyle=wool==='#ffffff'?'#f4eee8':wool;for(const [x,y,r] of [[40,80,60],[320,80,60],[180,40,70],[20,200,50],[340,200,50]]){g.beginPath();g.arc(x,y,r,0,7);g.fill();}
       g.fillStyle='#3d2c35';g.beginPath();g.ellipse(180,300,160,150,0,0,7);g.fill();g.fillStyle='#fff';g.beginPath();g.arc(120,170,16,0,7);g.arc(240,170,16,0,7);g.fill();g.fillStyle='#000';g.beginPath();g.arc(123,172,8,0,7);g.arc(243,172,8,0,7);g.fill();
       g.fillStyle='rgba(255,130,165,.7)';g.beginPath();g.ellipse(70,240,20,12,0,0,7);g.ellipse(290,240,20,12,0,0,7);g.fill();
@@ -3241,27 +3251,27 @@ function bMakeCar(){const i=bNoRep('car',BCAR.length),A=BCAR[i];const R={n:'小�
   R.steps.push(drive('按住綠色按鈕開車，看到紅燈要停下來喔！',700,1,R=>{R.stopAt=R.road+300;}));
   if(A.stop==='pass'){R.pass=[0,1,2].slice(0,2+((Math.random()*2)|0)).map(()=>({w:fpick(BWOOL)}));R.steps.push(drive('前面有公車站，開過去！',260,0),{say:'點點等公車的羊羊，請他們上車',k:'taps',tgs:()=>R.pass.map((p,j)=>({x:R.stopAt-R.road+130+j*40,y:320,r:26,ref:p})),on:()=>{bSay('大家都上車囉，出發！');},tapOne:(R,t)=>{t.ref.on=1;bTone(800,.08);}},drive('載客人去目的地吧！',500,1));}
   if(A.stop==='patient'){R.steps.push(drive('生病的羊羊在前面，快開過去！',260,0),{say:'點一下生病的羊羊，扶他上救護車',k:'taps',tgs:()=>[{x:R.stopAt-R.road+120,y:320,r:40}],on:R=>{R.got=1;R.hosp=R.road+500;bSay('我們去醫院！');}},drive('開到醫院去！',500,0),{say:'到醫院了！點一下醫院',k:'taps',tgs:()=>[{x:R.hosp-R.road+100,y:290,r:50}],on:()=>{bSay('醫生會照顧他，謝謝救護車！');}});}
-  if(A.stop==='trash'){const tr=BTRASH.slice().sort(()=>Math.random()-.5).slice(0,4);R.steps.push(drive('到垃圾站囉，再往前一點',260,0),{say:'把垃圾丟進對的垃圾桶：紙類、塑膠、廚餘',k:'multi',items:tr.map(([e,t])=>({e,t})),consume:1,zones:[0,1,2].map(j=>({x:0,y:308,r:34,j,t:['紙','塑','廚'][j]})),fixZones:R=>R.steps[BB.si].zones.forEach(z=>z.x=R.stopAt-R.road+60+z.j*70),accept(R,it,z){if(it.t===z.t){bTone(800,.08);bSay(fpick(BOK));return true;}bSay('這個要丟到'+{紙:'藍色的紙類',塑:'黃色的塑膠',廚:'綠色的廚餘'}[it.t]+'喔～');return false;},isDone:R=>!R.steps[BB.si].items.length});}
+  if(A.stop==='trash'){const tr=BTRASH.slice().sort(()=>Math.random()-.5).slice(0,4);R.steps.push(drive('到垃圾站囉，再往前一點',260,0),{say:'把垃圾丟進對的垃圾桶：紙類、塑膠、廚餘',k:'multi',items:tr.map(([e,t])=>({e,t})),consume:1,zones:[0,1,2].map(j=>({x:0,y:308,r:34,j,t:['紙','塑','廚'][j]})),fixZones:R=>R.steps[BB.si].zones.forEach(z=>z.x=R.stopAt-R.road+60+z.j*70),accept(R,it,z){if(it.t===z.t){bTone(800,.08);bSay(fpick(BOK));return true;}bSay({紙:'這個要丟到藍色的紙類喔～',塑:'這個要丟到黃色的塑膠喔～',廚:'這個要丟到綠色的廚餘喔～'}[it.t]);return false;},isDone:R=>!R.steps[BB.si].items.length});}
   if(A.stop==='ice'){const fl=Object.keys(BFLAV);R.cust=[0,1].map(()=>({w:fpick(BWOOL),f:fpick(fl)}));R.steps.push(drive('有客人在等冰淇淋，開過去！',260,0),{say:'看看客人想要什麼口味，拿給他們',k:'multi',items:fl.map(e=>({e})),zones:[0,1].map(j=>({x:0,y:310,r:34,j})),fixZones:R=>R.steps[BB.si].zones.forEach(z=>z.x=R.stopAt-R.road+110+z.j*60),accept(R,it,z){const c=R.cust[z.j];if(c.got)return false;if(c.f===it.e){c.got=1;bTone(800,.08);bSay('謝謝！好好吃～');return false;}bSay('我想要別的口味耶～');return false;},isDone:R=>R.cust.every(c=>c.got)});}
   return R;}
 /* ---------- 8. 羊羊小農場 ---------- */
 const BCROP=['🥕','🍓','🎃','🌽','🍅','🥔','🍆','🥦'];
-const BANI=[['🐑','🌿','小羊'],['🐔','🌽','小雞'],['🐰','🥕','小兔子'],['🐶','🦴','小狗'],['🐱','🐟','小貓'],['🐷','🍎','小豬'],['🐮','🌾','乳牛'],['🐴','🍏','小馬']];
+const BANI=[['🐑','🌿','小羊'],['🐔','🌽','小雞'],['🐰','🥕','小兔子'],['🐶','🦴','小狗'],['🐱','🐟','小貓'],['🐷','🍎','小豬'],['🐮','🌾','乳牛'],['🐴','🍏','小馬']].map(a=>[...a,a[2]+'肚子餓了，牠想吃什麼呢？',a[2]+'說：謝謝！好好吃～']);
 function bMakeFarm(){const tasks=['plant','feed','egg','shear'],i=bNoRep('farm',tasks.length),T=tasks[i];
   const R={n:'',intro:'',T,plots:[],grow:0,eggs:[],basket:0,ani:[],wool:1,
     bg(g){const gr=g.createLinearGradient(0,0,0,BH);gr.addColorStop(0,'#aee0ff');gr.addColorStop(.45,'#e6f7ff');gr.addColorStop(.46,'#8fd67a');gr.addColorStop(1,'#6cbf5a');g.fillStyle=gr;g.fillRect(0,0,BW,BH);bEmoji(g,'☀️',310,60,46);bEmoji(g,'🏡',60,200,70);g.strokeStyle='#c49a6c';g.lineWidth=4;for(let x=0;x<BW;x+=30){g.beginPath();g.moveTo(x,230);g.lineTo(x,262);g.stroke();}g.beginPath();g.moveTo(0,240);g.lineTo(BW,240);g.moveTo(0,254);g.lineTo(BW,254);g.stroke();},
     draw(g,R){if(R.T==='plant'){for(const p of R.plots){g.fillStyle='#7a4a24';g.beginPath();g.ellipse(p.x,p.y,40,16,0,0,7);g.fill();if(p.seed&&!p.picked){const k=R.grow;if(k<.5)bEmoji(g,'🌱',p.x,p.y-10-k*20,20+k*30);else bEmoji(g,R.crop,p.x,p.y-20,26+k*20);}if(p.picked)bEmoji(g,'✨',p.x,p.y-10,20);}if(R.wet)for(const p of R.plots){g.fillStyle='rgba(90,160,255,.35)';g.beginPath();g.ellipse(p.x,p.y,36,12,0,0,7);g.fill();}
         bEmoji(g,'🧺',300,440,56);g.font=fFont(16);g.fillStyle='#fff';g.textAlign='center';if(R.basket)g.fillText('×'+R.basket,330,420);}
-      if(R.T==='feed'){R.ani.forEach((a,j)=>{bEmoji(g,a[0],a.x,a.y+(a.full?-Math.abs(Math.sin(BB.t*8))*10:0),72);if(a.full)bEmoji(g,'💖',a.x+30,a.y-40,22);else if(Math.sin(BB.t*3+j)>.3){g.font=fFont(13);g.fillStyle='#8a5a3a';g.textAlign='center';g.fillText('肚子餓～',a.x,a.y-46);}});}
+      if(R.T==='feed'){R.ani.forEach((a,j)=>{bEmoji(g,a[0],a.x,a.y+(a.full?-Math.abs(Math.sin(BB.t*8))*10:0),72);if(a.full)bEmoji(g,'💖',a.x+30,a.y-40,22);else{g.font=fFont(13);g.fillStyle='#8a5a3a';g.textAlign='center';g.fillText('肚子餓～',a.x,a.y-48+Math.sin(BB.t*3+j)*2);}});}
       if(R.T==='egg'){for(const h of R.hens)bEmoji(g,'🐔',h.x,h.y,56);for(const e of R.eggs)if(!e.got)bEmoji(g,e.gold?'🌟':'🥚',e.x,e.y,e.gold?34:30);bEmoji(g,'🧺',300,450,56);g.font=fFont(16);g.fillStyle='#fff';g.textAlign='center';if(R.basket)g.fillText('×'+R.basket,330,430);}
       if(R.T==='shear'){const hop=BB.cele?-Math.abs(Math.sin(BB.t*8))*14:0;fSheep(g,BSX,BSY+hop,BSS,{wool:'#ffffff',face:BB.cele?'laugh':'dot',wide:1+R.wool*.5,fat:0});if(R.wool<.2)bEmoji(g,'😎',BSX+60,BSY-60,26);bEmoji(g,'🧺',300,450,56);}}};
-  if(T==='plant'){R.crop=fpick(BCROP);R.n='小農場：種'+R.crop;R.intro='我們來種菜吧！今天要種'+R.crop+'～';R.plots=[{x:90,y:350},{x:180,y:370},{x:270,y:350}];
+  if(T==='plant'){R.crop=fpick(BCROP);R.n='小農場：種'+R.crop;R.intro='我們來種菜吧！看看今天會種出什麼～';R.plots=[{x:90,y:350},{x:180,y:370},{x:270,y:350}];
     R.steps=[{say:'把種子放進土裡，點點三塊田',k:'taps',tgs:()=>R.plots.map(p=>({x:p.x,y:p.y,r:40,e:'🌰',ref:p})),tapOne:(R,t)=>{t.ref.seed=1;bTone(600,.08);},on:()=>{}},
       {say:'用澆水器幫種子澆水',k:'rub',tool:'🚿',tg:{x:180,y:360,r:120},need:420,fx:'drop',on:R=>{R.wet=1;}},
       {say:'點一下太陽，讓它們快快長大！',k:'taps',tgs:()=>[{x:310,y:60,r:40}],on:R=>{R.growing=1;bSay('長大囉～長大囉～');}},
-      {say:'長好了！點點看，把它們拔起來',k:'taps',wait:R=>R.grow>=1,tgs:()=>R.plots.map(p=>({x:p.x,y:p.y-24,r:40,ref:p})),tapOne:(R,t)=>{t.ref.picked=1;R.basket++;bTone(900,.08);bP(t.x,t.y,'spark',6);},on:()=>bSay('大豐收！好多'+R.crop+'！')}];}
+      {say:'長好了！點點看，把它們拔起來',k:'taps',wait:R=>R.grow>=1,tgs:()=>R.plots.map(p=>({x:p.x,y:p.y-24,r:40,ref:p})),tapOne:(R,t)=>{t.ref.picked=1;R.basket++;bTone(900,.08);bP(t.x,t.y,'spark',6);},on:()=>bSay('大豐收！好多好多菜菜！')}];}
   if(T==='feed'){const an=BANI.slice().sort(()=>Math.random()-.5).slice(0,3);R.n='小農場：餵動物';R.intro='農場的動物們肚子餓了，我們來餵牠們！';R.ani=an.map((a,j)=>Object.assign(a.slice(),{x:70+j*110,y:340}));
-    R.steps=an.map((a,j)=>{const foods=[a[1],...BANI.map(b=>b[1]).filter(f=>f!==a[1]).sort(()=>Math.random()-.5).slice(0,2)].sort(()=>Math.random()-.5);return {say:a[2]+'想吃什麼呢？拿給'+a[2]+'吃',k:'drag',ok:a[1],opts:foods.map(e=>({e,ok:e===a[1]})),tg:{x:70+j*110,y:340,r:50},on:R=>{R.ani[j].full=1;bSay(a[2]+'說：謝謝！好好吃～');}};});}
+    R.steps=an.map((a,j)=>{const foods=[a[1],...BANI.map(b=>b[1]).filter(f=>f!==a[1]).sort(()=>Math.random()-.5).slice(0,2)].sort(()=>Math.random()-.5);return {say:a[3],k:'drag',ok:a[1],opts:foods.map(e=>({e,ok:e===a[1]})),tg:{x:70+j*110,y:340,r:50},on:R=>{R.ani[j].full=1;bSay(a[4]);}};});}
   if(T==='egg'){R.n='小農場：撿雞蛋';R.intro='母雞生了好多蛋，我們去撿雞蛋！';R.hens=[{x:80,y:300},{x:200,y:290},{x:300,y:320}];const n=5+((Math.random()*3)|0);for(let k=0;k<n;k++)R.eggs.push({x:frnd(40,320),y:frnd(340,420),gold:k===0&&Math.random()<.5});
     R.steps=[{say:'點點雞蛋，把它們放進籃子裡',k:'taps',tgs:()=>R.eggs.map(e=>({x:e.x,y:e.y,r:30,ref:e})),tapOne:(R,t)=>{t.ref.got=1;R.basket++;bTone(t.ref.gold?1300:850,.08);if(t.ref.gold){bSay('哇！金色的蛋耶！');bP(t.x,t.y,'spark',12);}},on:()=>bSay('全部撿完了，咕咕咕～謝謝你！')}];}
   if(T==='shear'){R.n='小農場：剪羊毛';R.intro='天氣好熱，我的毛好厚喔～幫我剪羊毛！';
@@ -3278,12 +3288,12 @@ function bTray(){const s=bStep();if(!s)return[];let items=[];if(s.k==='drag')ite
   return items.map((it,j)=>{const row=rows>1?(j<per?0:1):0,col=rows>1?j%per:j,cnt=rows>1?(row?n-per:per):n;return {it,x:BW/2+(col-(cnt-1)/2)*gap,y:rows>1?top+28+row*56:top+40,r,top};});}
 function bTargets(){const s=bStep();if(!s)return[];if(s.tg)return[s.tg];if(s.tgs){if(!s._t)s._t=s.tgs().map(t=>Object.assign(t,{p:t.p||0}));return s._t;}if(s.zones){s.fixZones&&s.fixZones(BB.R);return s.zones;}return[];}
 function bStartStep(){const s=bStep();BB.idle=0;BB.hintSaid=0;BB.prog=0;if(!s)return;s._t=null;if(s.k==='drive'){BB.R.pedalOn=1;s.d=0;if(s.light){BB.R.light={x:BB.R.road+s.need*.55+120,red:false,trig:0};}}else BB.R.pedalOn=0;
-  if(!s.wait)bSay(s.say);}
+  if(!s.wait)bSay(s.say);const nx=BB.R.steps[BB.si+1];if(nx&&nx.say)bPrefetch(nx.say);BPRAISE.forEach((x,i)=>{if(i<2)bPrefetch(x);});}
 function bNext(){const s=bStep();s&&s.on&&s.on(BB.R);BB.R.pedalOn=0;BB.si++;bBurst(BW/2,300);bTone(880,.08);bTone(1320,.1,'sine',.08,.07);
   if(BB.si>=BB.R.steps.length){BB.cele=3;BB.R.light=null;const st=LS.get('baby-stk',[]);const nw=BSTK.filter(e=>!st.includes(e));const got=fpick(nw.length?nw:BSTK);st.push(got);LS.set('baby-stk',st);BB.got=got;setTimeout(()=>bSay(fpick(BPRAISE)),300);for(let k=0;k<4;k++)setTimeout(()=>bBurst(frnd(60,300),frnd(120,300)),k*250);setTimeout(()=>bShowOv('done'),2600);}
   else setTimeout(bStartStep,BB.R.steps[BB.si-1].k==='drive'?100:650);}
 function bBurst(x,y){fBurst(x,y,18);}
-function bNew(){const G=BGAMES[BB.cur];BB.R=G.mk();BB.R.road=BB.R.road||0;BB.si=0;BB.cele=0;BB.p=[];FG.fx=[];FG.txt=[];bSay(BB.R.intro);setTimeout(bStartStep,Math.min(4200,1200+BB.R.intro.length*190));BB.busy=1;setTimeout(()=>BB.busy=0,900);}
+function bNew(){const G=BGAMES[BB.cur];BB.R=G.mk();if(BB.R.steps[0])bPrefetch(BB.R.steps[0].say);BB.R.road=BB.R.road||0;BB.si=0;BB.cele=0;BB.p=[];FG.fx=[];FG.txt=[];bSay(BB.R.intro);setTimeout(bStartStep,Math.min(4200,1200+BB.R.intro.length*190));BB.busy=1;setTimeout(()=>BB.busy=0,900);}
 function bUpdate(dt){const R=BB.R;if(!R)return;const s=bStep();if(BB.cele)BB.cele=Math.max(0,BB.cele-dt);if(BB.say){BB.say.life-=dt;if(BB.say.life<=0)BB.say=null;}
   if(R.growing&&R.grow<1){R.grow=Math.min(1,R.grow+dt*.5);if(R.grow>=1){const st=bStep();if(st&&st.wait)bSay(st.say);}}
   if(!s)return;BB.idle+=dt;if(BB.idle>7&&!BB.hintSaid&&!(s.wait&&!s.wait(R))){BB.hintSaid=1;bSay(s.say);}
@@ -3313,14 +3323,14 @@ function bDraw(g,dt){const R=BB.R;if(!R){g.fillStyle='#fff3e0';g.fillRect(0,0,BW
     const h=lines.length*20+16;g.fillStyle='rgba(255,255,255,.96)';g.beginPath();g.roundRect(62,14,maxW,h,14);g.fill();g.strokeStyle='#ffc2d1';g.lineWidth=2.5;g.stroke();g.beginPath();g.moveTo(64,34);g.lineTo(52,40);g.lineTo(64,44);g.fill();
     g.fillStyle='#c2456e';g.textAlign='left';g.textBaseline='top';lines.forEach((l,j)=>g.fillText(l,74,22+j*20));g.textBaseline='alphabetic';}
   if(BB.cele&&BB.got){bEmoji(g,BB.got,BW/2,150+Math.sin(BB.t*6)*6,70);}}
-function bLayout(){const cv=$('bCv'),box=$('bWrap'),w=Math.min(box.clientWidth||340,460,Math.max(280,(window.innerHeight-20)*BW/BH)),h=w*BH/BW,dpr=Math.min(2.5,window.devicePixelRatio||1);cv.style.width=w+'px';cv.style.height=h+'px';cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr);BB.sc=w/BW;BB.dpr=dpr;BB.g=cv.getContext('2d');}
+function bLayout(){const cv=$('bCv'),box=$('bWrap'),w=Math.min(box.clientWidth||340,460,Math.max(280,(window.innerHeight-20)*BW/BH)),h=w*BH/BW,dpr=Math.min(2.5,window.devicePixelRatio||1);cv.style.width=w+'px';cv.style.height=h+'px';cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr);BB.sc=w/BW;BB.dpr=dpr;BB.g=cv.getContext('2d');BEC.clear();}
 function bLoop(ts){BB.raf=0;if(MODE!=='b'||document.hidden){BB.last=0;return;}const dt=BB.last?Math.min(.05,(ts-BB.last)/1000):0;BB.last=ts;BB.t+=dt;FG.t=BB.t;bUpdate(dt);const g=BB.g;if(g){g.setTransform(BB.sc*BB.dpr,0,0,BB.sc*BB.dpr,0,0);bDraw(g,dt);}BB.raf=requestAnimationFrame(bLoop);}
 function bKick(){if(!BB.raf)BB.raf=requestAnimationFrame(bLoop);}
 function bShowOv(kind){const ov=$('bOv'),G=BGAMES[BB.cur];ov.classList.add('on');const st=LS.get('baby-stk',[]);
   if(kind==='start'){$('bOvI').textContent=G.e;$('bOvT').textContent='羊羊'+G.n;$('bOvP').textContent='跟著羊羊的聲音提示，用手指點一點、拖一拖就可以玩囉！每次玩的故事都不一樣喔～';$('bOvGo').textContent='開始玩！';}
   else{$('bOvI').textContent=BB.got||'⭐';$('bOvT').textContent='得到一張貼紙！';$('bOvP').textContent=`我的貼紙本：${st.slice(-12).join(' ')}（共 ${st.length} 張）`;$('bOvGo').textContent='再玩一次 ▶';bSay('你得到一張貼紙！要再玩一次嗎？');}}
 function bGo(){ac();$('bOv').classList.remove('on');try{$('bWrap').scrollIntoView({block:'center',behavior:'smooth'});}catch(e){}bNew();bKick();}
-function bSel(id){BB.cur=id;LS.set('baby-g',id);document.querySelectorAll('#bTabs button').forEach(b=>b.classList.toggle('on',b.dataset.g===id));BB.R=null;try{speechSynthesis.cancel();}catch(e){}bShowOv('start');bKick();}
+function bSel(id){BB.cur=id;LS.set('baby-g',id);document.querySelectorAll('#bTabs button').forEach(b=>b.classList.toggle('on',b.dataset.g===id));BB.R=null;bStopVoice();bShowOv('start');bKick();}
 function bEnter(){bLayout();if(!BB.inited){BB.inited=1;bSel(BGAMES[BB.cur]?BB.cur:'doctor');}bKick();}
 function bMuteUI(){$('bMute').textContent=BB.mute?'🔇 聲音關':'🔊 聲音開';}
 {const cv=$('bCv');const P=e=>{const r=cv.getBoundingClientRect();return [(e.clientX-r.left)/BB.sc,(e.clientY-r.top)/BB.sc];};
@@ -3341,7 +3351,7 @@ function bMuteUI(){$('bMute').textContent=BB.mute?'🔇 聲音關':'🔊 聲音�
     if(s.k==='multi'){for(const z of bTargets()){if(bInside(d.x,d.y-30,z)||bInside(d.x,d.y,z)){const ok=s.accept(BB.R,d.it,z);if(ok){BB.idle=0;bP(z.x,z.y,'spark',8);if(s.consume)s.items=s.items.filter(q=>q!==d.it);}if(s.isDone(BB.R))setTimeout(bNext,500);return;}}}};
   cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
   document.querySelectorAll('#bTabs button').forEach(b=>b.onclick=()=>bSel(b.dataset.g));$('bOvGo').onclick=bGo;
-  $('bMute').onclick=()=>{BB.mute=!BB.mute;LS.set('baby-mute',BB.mute);bMuteUI();if(BB.mute)try{speechSynthesis.cancel();}catch(e){}else bSay('聲音打開囉！');};bMuteUI();
+  $('bMute').onclick=()=>{BB.mute=!BB.mute;LS.set('baby-mute',BB.mute);bMuteUI();if(BB.mute)bStopVoice();else bSay('聲音打開囉！');};bMuteUI();
   window.addEventListener('resize',()=>{if(MODE==='b')bLayout();});document.addEventListener('visibilitychange',()=>{if(!document.hidden&&MODE==='b')bKick();});}
 
 {const gm=LS.get('game-mode','x');if(gm!=='x')setMode(gm);}
