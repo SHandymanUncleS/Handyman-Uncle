@@ -1399,6 +1399,7 @@ const BREEDS=[
  ['gold','有錢任性羊','全身鍍金，有錢任性，武功也是買來的。',{uWool:[1,.8,.28],uPat:6,uSkin:[1,.9,.7]},1.5,1.15,'god:5,bell:10,kick:10',1],
  ['god','咩王之王','傳說中的最終魔王羊，沒有人打贏過牠。',{uWool:[.1,.06,.22],uPat:11,uPatC:[1,.8,.3],uHorn:3,uSkin:[1,.92,.8]},1.7,1.2,'god:8,swirl:10,catch:10,mirror:10',1]
 ].map(([id,n,d,u,hp,spd,ps,rare],i)=>({id,n,d,u,hp,spd,ps:BPS(ps),rare:!!rare,t:{spd},i,drop:rare?.05:i<15?.1:i<32?.08:.06}));
+{const FK=['phone','sneeze','selfie','dance','umbrella','potlid','banana','sleep','magic','panblock','tickle','money'],FX={mian:'phone',shan:'potlid',ling:'selfie',zebra:'dance',dot:'selfie',panda:'sleep',black:'banana',cow:'sneeze',tiger:'tickle',straw:'selfie',marsh:'sleep',leo:'dance',plaid:'phone',camo:'magic',melon:'sneeze',heart:'selfie',uni:'magic',devil:'banana',deer:'umbrella',galaxy:'magic',pizza:'panblock',sunset:'selfie',burger:'panblock',drunk:'sleep',taichi:'dance',donut:'magic',ninja:'banana',shaolin:'potlid',wudang:'umbrella',fries:'panblock',spring:'tickle',stinky:'sneeze',pudding:'sleep',mirror:'selfie',pity:'phone',icecream:'umbrella',turtle:'sleep',blanket:'sleep',sushi:'panblock',flash:'banana',ghostly:'magic',hotdog:'potlid',lucky:'money',rainbow:'dance',xlb:'sneeze',bubble:'umbrella',iron:'potlid',master:'tickle',gold:'money',god:'magic'};BREEDS.forEach((b,i)=>{const k=FX[b.id]||FK[i%FK.length];b.ps.push([k,.07+(i%4)*.01]);});}
 const BMAP={};BREEDS.forEach(b=>BMAP[b.id]=b);
 const WEAPONS=[
  ['spear','弧月長矛','🔱','throw',{an:'over',spd:700,arc:1.15,fm:1,hitR:1,ammo:1},'長矛。拋出一道像彎月的高弧線，飛得慢但很穩。'],
@@ -1464,13 +1465,16 @@ const PAS={side:['側身閃','↔️',.5,'side'],lean:['彎腰鐵板橋','🙇',
  iron:['鐵布衫','🛡️',.25,'shield','#9aa3ad'],swirl:['乾坤大挪移','🌀',.03,'spin'],turtle:['龜息大法','🐢',.3,'duck'],refl:['借力使力','🔁',.15,'kick'],spring:['彈簧腿','🦘',.4,'bounce'],
  cute:['裝可憐','🥺',.5,'cute'],spit:['吐口水','💦',.45,'butt'],fart:['屁屁功','💨',.3,'squish'],squish:['棉花糖身體','🍡',.2,'squish'],invis:['隱身術','👻',.15,'fade'],
  log:['替身術','🪵',.03,'log'],mirror:['鏡面反射','🪞',.12,'shield','#c8f4ff'],talis:['護身符','🧧',.25,'shield','#ff5a5a'],drunk:['醉羊拳','🥴',.35,'sway'],
- rainb:['彩虹護盾','🌈',.1,'shield','rainbow'],blink:['電光石火','⚡',.18,'blink'],bub:['泡泡護盾','🫧',.2,'shield','#9fdcff'],god:['蓋世神功','✨',.01,'shield','#ffd54a']};
+ rainb:['彩虹護盾','🌈',.1,'shield','rainbow'],blink:['電光石火','⚡',.18,'blink'],bub:['泡泡護盾','🫧',.2,'shield','#9fdcff'],god:['蓋世神功','✨',.01,'shield','#ffd54a'],
+ phone:['打電話叫媽媽','📱',.3,'prop'],sneeze:['超級大噴嚏','🤧',.35,'prop'],selfie:['自拍閃光燈','🤳',.25,'prop'],dance:['廣場舞','💃',.4,'prop'],umbrella:['撐傘擋一下','☂️',.3,'prop'],potlid:['頭戴鍋蓋','🍲',.2,'prop'],banana:['丟香蕉皮','🍌',.45,'prop'],sleep:['原地睡著','😴',.35,'prop'],magic:['變魔術','🎩',.05,'prop'],panblock:['平底鍋格擋','🍳',.15,'prop'],tickle:['搔癢反擊','🪶',.4,'prop'],money:['撒紅包','🧧',.3,'prop']};
+/* 好笑招式的道具、位置、姿勢 */
+const PROP={phone:['📱','hand','sway'],sneeze:['🤧','head','squish'],selfie:['🤳','hand','lean'],dance:['💃','hand','sway'],umbrella:['☂️','over','duck'],potlid:['🍲','top','duck'],banana:['🍌','hand','butt'],sleep:['💤','head','duck'],magic:['🎩','top','fade'],panblock:['🍳','hand','side'],tickle:['🪶','hand','bounce'],money:['🧧','hand','bounce']};
 const PASD={side:'一個側身，武器擦身而過。',lean:'整隻羊往後彎，武器從肚子上飛過。',duck:'蹲低低，武器從頭上咻一聲飛過。',bell:'全身罩上金鐘，幾乎什麼都打不痛。',kick:'腳快到看不見，把武器踢回去砸獵人。',
  butt:'用頭硬接，頭比武器還硬。',puff:'毛太厚了，打下去軟綿綿。',taichi:'四兩撥千斤，把力道轉掉。',ghost:'腳步飄忽，留下一排殘影。',catch:'徒手接住武器，還順手丟掉。',
  iron:'全身像鐵一樣硬。',swirl:'把打過來的力量整個轉走。',turtle:'縮成一團，像烏龜一樣。',refl:'借你的力氣還給你。',spring:'彈簧腳一彈，只擦到一點。',
  cute:'眼淚汪汪，獵人不小心手軟。',spit:'朝你吐口水，害你手滑。',fart:'放一個屁，武器被臭歪了。',squish:'身體 QQ 的，打下去彈回來。',invis:'突然變透明，打到的只是影子。',
  log:'一陣煙，被打到的是一根木頭。',mirror:'身上像鏡子，把攻擊反射回去。',talis:'護身符發光，擋下大部分傷害。',drunk:'搖搖晃晃，怎麼打都打偏。',
- rainb:'彩虹光罩一開，閃到你睜不開眼。',blink:'閃電一樣瞬間移開。',bub:'吹一顆大泡泡擋在前面。',god:'傳說中的神功，幾乎毫髮無傷。'};
+ rainb:'彩虹光罩一開，閃到你睜不開眼。',blink:'閃電一樣瞬間移開。',bub:'吹一顆大泡泡擋在前面。',god:'傳說中的神功，幾乎毫髮無傷。',phone:'拿出手機大喊「媽！」，媽媽的拖鞋從天而降砸中獵人。',sneeze:'哈～啾！一個超大噴嚏把武器噴飛，獵人滿臉口水。',selfie:'「來，笑一個～」閃光燈閃瞎獵人，害他頭暈。',dance:'突然跳起廣場舞，音樂一下，武器都跟著節奏打歪。',umbrella:'啪一聲撐開雨傘，武器全部彈開。',potlid:'從頭上拿出鍋蓋，「鏘～」擋下大部分傷害。',banana:'丟一塊香蕉皮到獵人腳下，獵人滑倒。',sleep:'原地睡著打呼，武器從頭上飛過去。',magic:'帽子一掀，被打中的是一隻兔子！',panblock:'拿平底鍋一擋，「鏘！」',tickle:'拿羽毛搔獵人的腳底，獵人笑到沒力。',money:'撒出一把紅包，獵人忍不住去撿。'};
 const MOV={hop:['閃跳','🦘','看到武器飛來就跳開。'],slide:['滑壘','🛝','整隻羊趴下來滑出去。'],cart:['側手翻','🤸‍♀️','連續側翻翻出去。'],zig:['Z字閃','⚡','像閃電一樣 Z 字形亂閃。'],high:['沖天跳','🚀','原地跳到超高，武器從腳下飛過。'],moon:['月球漫步','🕺','一邊倒退一邊跳舞滑走。'],tele:['瞬步','💨','咻一聲瞬間移動到旁邊。'],roll:['就地翻滾','🔄','就地一滾，滾到旁邊去。'],flip:['後空翻','🤸','帥氣後空翻，順便看風景。'],fake:['假動作','🌀','跳到一半突然折返。'],dead:['裝死','💀','倒在地上裝死…其實在偷看。'],shrink:['縮小術','🔍','變成迷你羊，更難打中。'],clone:['分身術','👯','變出一模一樣的假羊。']};
 const MAN={mbell:['金鐘罩','🔔',2,'1.7 秒內幾乎打不痛（只剩 1% 傷害）。'],mkick:['無影腿','🦶',3,'0.9 秒內把武器踢回去砸獵人。'],mlog:['替身術','🪵',1,'3 秒內下一次被打，換成木頭替你挨。'],mblink:['瞬間移動','⚡',3,'立刻閃到遠遠的安全地方。']};
 function dex(){const d=LS.get('spear-dex',{});return {seen:d.seen||{},caught:d.caught||{},moves:d.moves||{}};}
@@ -1524,7 +1528,7 @@ function reflectFx(sh,sp,w,back){const hx=HUNTER.x,hy=HUNTER.y-52;
 /* 被打中：先看有沒有施展被動武功，再扣血 */
 function rollPassive(sh){const ps=((sh.breed&&sh.breed.ps)||[]).slice();for(let i=ps.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[ps[i],ps[j]]=[ps[j],ps[i]];}for(const [id,c] of ps)if(Math.random()<c)return id;return null;}
 function fmtPct(p){return p<1?p.toFixed(1):p<10?(Math.round(p*10)/10)+'':Math.round(p)+'';}
-function doPassive(sh,id,sp,w){const P=PAS[id],s=sScale(sh);dexAdd('moves',id);S.slowT=.45;S.fx.push({k:'ringfx',x:sh.x,y:sh.y-35*s,t:0,col:P[4]&&P[4]!=='rainbow'?P[4]:'#ffd54a'});S.fx.push({k:'flashscr',t:0});sh.guard={k:P[3],t:0,d:.75,dir:sh.x<180?-1:1,col:P[4],pas:id};
+function doPassive(sh,id,sp,w){const P=PAS[id],s=sScale(sh);dexAdd('moves',id);S.slowT=.45;S.fx.push({k:'ringfx',x:sh.x,y:sh.y-35*s,t:0,col:P[4]&&P[4]!=='rainbow'?P[4]:'#ffd54a'});S.fx.push({k:'flashscr',t:0});if(PROP[id])return doFunny(sh,id,sp,w);sh.guard={k:P[3],t:0,d:.75,dir:sh.x<180?-1:1,col:P[4],pas:id};
   S.fx.push({k:'kf',x:sh.x,y:sh.y+30,t:0,txt:P[1]+' '+P[0]+'！傷害 -'+(100-Math.max(1,Math.round(P[2]*100)))+'%'});
   if(id==='bell'||id==='god')sGong();else if(P[3]==='kick')sKickS();else if(P[3]==='shield'){tone(1200,.12,'sine',.1);tone(1600,.12,'sine',.07,.05);}else if(id==='blink')sZap();else sWhoosh();
   if(id==='kick'||id==='refl'||id==='mirror')reflectFx(sh,sp,w,true);else if(['bell','god','iron','catch','swirl','taichi','rainb','bub','talis','butt'].includes(id))reflectFx(sh,sp,w,false);
@@ -1583,6 +1587,8 @@ function wShape(g,id,t){t=t||0;switch(id){
   case 'cracker':g.strokeStyle='#8a5a2b';g.lineWidth=1;g.beginPath();g.moveTo(-16,0);g.lineTo(16,0);g.stroke();for(let k=-14;k<=14;k+=5){g.fillStyle='#d6283a';g.fillRect(k-1.8,(k/5|0)%2?-6:1,3.6,6);}g.fillStyle='#ffd24a';g.beginPath();g.arc(16,0,2,0,7);g.fill();break;
   case 'rocketc':g.strokeStyle='#8a5a2b';g.lineWidth=1.5;g.beginPath();g.moveTo(-18,0);g.lineTo(4,0);g.stroke();g.fillStyle='#d6283a';g.beginPath();g.roundRect(0,-3.5,12,7,2);g.fill();g.fillStyle='#ffd24a';g.beginPath();g.moveTo(12,-3.5);g.lineTo(17,0);g.lineTo(12,3.5);g.fill();break;
   case 'durian':g.fillStyle='#8fb339';g.beginPath();g.ellipse(0,0,10,12,0,0,7);g.fill();g.fillStyle='#6b8a22';for(let i=0;i<10;i++){const a=i*Math.PI/5;g.beginPath();g.moveTo(Math.cos(a)*9,Math.sin(a)*11);g.lineTo(Math.cos(a)*13,Math.sin(a)*15);g.lineTo(Math.cos(a+.3)*9,Math.sin(a+.3)*11);g.fill();}break;
+  case 'bananap':g.font='16px sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('🍌',0,0);break;
+  case 'hongbao':g.fillStyle='#d6283a';g.beginPath();g.roundRect(-5,-7,10,14,2);g.fill();g.fillStyle='#ffd24a';g.beginPath();g.arc(0,-1,2.5,0,7);g.fill();break;
   default:drawSpearShape(g);}}
 const WTIP={spear:40,jav:45,bow:27,xbow:23,trident:42,tknife:14};
 /* 獵人手上的武器 */
@@ -1633,6 +1639,7 @@ const TM={hop:['嘿～跳開了，你慢了一百年'],roll:['滾～滾～滾～
  ghost:['你打到的是我的殘影啦'],catch:['接住了！這個我沒收囉'],iron:['叮！你的武器都彎了'],swirl:['乾坤大挪移～力氣都跑去外太空了'],turtle:['我縮起來了，你打龜殼吧'],refl:['借你的力，還給你的頭'],
  spring:['彈～跳一下就沒事了'],cute:['嗚嗚…（偷笑）','你忍心打這麼可愛的我嗎🥺'],spit:['呸！手滑了吧'],fart:['噗～你被臭到打歪了吧💨'],squish:['QQ 的！打不痛～'],invis:['你在打空氣嗎？我在這裡喔'],
  log:['你打的是木頭啦，眼睛還好嗎🪵'],mirror:['鏡子反射！自己打自己好玩嗎'],talis:['護身符保佑～新年快樂🧧'],drunk:['嗝～我都站不穩了你還打不到'],rainb:['彩虹光～閃瞎你'],blink:['咻～我已經在這了'],bub:['泡泡彈開了～好好玩'],god:['神功護體，凡人退下']};
+const TMF={phone:['媽～他欺負我！','我媽很兇的喔，你完了'],sneeze:['哈啾！不好意思噴到你了','你的臉好像有點濕？'],selfie:['來～笑一個！喀嚓📸','閃到你了嗎？我的美照比較重要'],dance:['動次動次～你也一起跳啊','廣場舞冠軍就是我'],umbrella:['下武器雨了，還好我有帶傘','☂️ 今天降雨機率 100%'],potlid:['鏘～這鍋蓋是阿嬤的','頭戴鍋蓋，天下無敵'],banana:['小心腳下～哈哈哈','香蕉皮很滑喔🍌'],sleep:['zzz…你打到我了嗎？','好睏…你繼續，我先睡'],magic:['登登！被打的是兔子','魔術師從不透露秘密🎩'],panblock:['鏘！我也有平底鍋','以鍋之道，還治鍋之身'],tickle:['咕嘰咕嘰～好癢吧','笑一個嘛，幹嘛那麼嚴肅'],money:['紅包給你，不要打我🧧','有錢能使獵人推磨']};
 const TB={mian:['我只是普通的羊，你連普通的羊都打不到'],panda:['好睏喔，你射完再叫我'],cow:['哞～不對，咩～你聽不出來吧'],plaid:['我閃 bug 的經驗比你打羊多'],uni:['獨角獸是你打得到的嗎？（角是紙做的）'],
  drunk:['嗝～再來一杯珍奶'],taichi:['年輕人，打太極要有耐心'],stinky:['你敢靠近一點嗎？'],pity:['嗚嗚嗚你欺負我～（演的）'],gold:['我每一根毛都比你的武器值錢'],god:['凡人，你的武器對我沒用']};
 const TAUNT2=['你這樣打，我可以睡午覺了','我阿嬤拿拖鞋都比你準','這是在打羊還是在打空氣？','你的武器是不是拿反了','我要跟全草原說你打不到我','你再這樣我要報名才藝比賽了，表演被你打不到','瞄準很難嗎？我教你啊','今天手感不好喔？天天都不好吧','我已經想好晚餐要吃什麼了，不是我自己','你是不是其實喜歡我，捨不得打','這種程度，蚊子都比你會叮','哈～～欠，可以快一點嗎','我連腳都沒動耶','你確定你是獵人，不是來野餐的？','打不到我的人可以排隊了，你排第一','加油！我在精神上支持你（並沒有）','你的準度跟我的智商一樣：零','好想幫你按個讚，鼓勵你一下','你的技能點是不是全點在帥？','再打不到我就要去睡美容覺了','我都幫你算好了，你下一發也不會中','恭喜你獲得「最佳空氣殺手」稱號','你這招我看過，在幼稚園','要不要我站到你前面一點？','我猜你小時候玩躲避球都是被打的那個','你是不是把眼睛留在家了','加油，我相信你…下輩子會中','你每一下我都幫你配音：咻～噗～','我決定頒給你「最佳陪玩獎」🏆','呵欠～～今天好輕鬆喔','我站著不動你也打不到吧','你是不是其實在保護我？','我已經把你的失誤拍下來了📸'];
@@ -1829,10 +1836,28 @@ const STIDLE=['喂～你是不是睡著了？','我在這裡喔～看得到嗎�
 function sTauntIdle(){const sh=S.sheep;if(!sh||sh.gone)return;const B=sh.breed;let pool=STIDLE;const r=Math.random();if(B&&TB[B.id]&&r<.08)pool=TB[B.id];else if(r<.25)pool=TAUNT2;
   let txt=rl(pool),tr=0;while(S.lastIdle&&S.lastIdle.includes(txt)&&tr++<8)txt=rl(STIDLE);S.lastIdle=[txt,...(S.lastIdle||[])].slice(0,12);if(Math.random()<.15&&B)txt=`我可是「${B.n}」耶！`+rl(['你打得到嗎？','憑你？','先去練練吧','要有禮貌喔']);
   S.bubble={txt,t:0,d:2.6,who:sh,face:rl([5,5,6,3,2,0]),thumb:rl([-1,-1,0,1,0])};if(Math.random()<.5)sBaa(1.3+Math.random()*.2);}
+
+function doFunny(sh,id,sp,w){const P=PAS[id],PR=PROP[id],s=sScale(sh),H=S.hunter,hx=HUNTER.x,hy=HUNTER.y;
+  sh.guard={k:PR[2],t:0,d:1.05,dir:sh.x<180?-1:1,prop:PR,pas:id};
+  S.fx.push({k:'kf',x:sh.x,y:sh.y+30,t:0,txt:P[1]+' '+P[0]+'！傷害 -'+(100-Math.max(1,Math.round(P[2]*100)))+'%',col:'#ffb3e6'});
+  const dz=(t,txt)=>setTimeout(()=>{if(MODE!=='s')return;H.dizzy=Math.max(H.dizzy||0,t);if(txt)S.fx.push({k:'txt',x:hx,y:hy-80,t:0,txt});},0);
+  switch(id){
+  case 'phone':sh.say2='媽！他打我！';setTimeout(()=>{if(MODE!=='s')return;S.fx.push({k:'defl',w:'slipper',x0:hx+rnd(-60,60),y0:-20,x1:hx,y1:hy-52,t:0,d:.5});setTimeout(()=>{if(MODE!=='s')return;sThud();dz(1.6,'啪！媽媽的拖鞋！');if(S.role==='s')S.nextThrow+=.8;},500);},350);tone(880,.1,'square',.06);tone(660,.1,'square',.06,.15);break;
+  case 'sneeze':sNoise(.35,.4,3000,800);for(let i=0;i<14;i++)S.fx.push({k:'drop2',x:sh.x,y:sh.y-55*s,vx:(hx-sh.x)*.9+rnd(-60,60),vy:rnd(-160,-40),t:0});reflectFx(sh,sp,w,false);S.fx.push({k:'txt',x:sh.x,y:sh.y-100*s,t:0,txt:'哈～啾！'});break;
+  case 'selfie':tone(1800,.05,'square',.08);S.fx.push({k:'flashscr',t:-.05});S.fx.push({k:'flashscr',t:0});S.fx.push({k:'glint',x:sh.x+14*s,y:sh.y-60*s,t:0});dz(1.3,'眼睛閃瞎了！');break;
+  case 'dance':for(let i=0;i<6;i++)S.fx.push({k:'txt',x:sh.x+rnd(-30,30),y:sh.y-60*s-i*8,t:-i*.12,txt:rl(['🎵','🎶'])});[523,659,784,659].forEach((f,i)=>tone(f,.12,'triangle',.08,i*.13));break;
+  case 'umbrella':reflectFx(sh,sp,w,false);tone(300,.08,'triangle',.1);break;
+  case 'potlid':case 'panblock':tone(1500,.45,'triangle',.12);tone(2200,.3,'sine',.05);for(let i=0;i<10;i++)S.fx.push({k:'spark',x:sh.x+rnd(-14,14),y:sh.y-70*s,vx:rnd(-160,160),vy:rnd(-200,-40),t:0});reflectFx(sh,sp,w,false);break;
+  case 'banana':S.fx.push({k:'defl',w:'bananap',x0:sh.x,y0:sh.y-40*s,x1:hx+8,y1:hy+4,t:0,d:.45});setTimeout(()=>{if(MODE!=='s')return;S.fx.push({k:'bananag',x:hx+8,y:hy+6,t:0});H.spin=.0001;let k=0;const iv=setInterval(()=>{k++;H.spin=Math.sin(k*.5)*.6;if(k>14){clearInterval(iv);H.spin=0;}},40);dz(1.4,'哎呀滑倒了！');tone(400,.2,'sawtooth',.06);},450);break;
+  case 'sleep':for(let i=0;i<4;i++)S.fx.push({k:'txt',x:sh.x+12*s+i*6,y:sh.y-70*s-i*10,t:-i*.2,txt:'Z'});break;
+  case 'magic':poof(sh.x,sh.y);S.fx.push({k:'rabbit',x:sh.x,y:sh.y,t:0});tone(1046,.1,'sine',.08);tone(1568,.2,'sine',.08,.1);break;
+  case 'tickle':for(let i=0;i<5;i++)S.fx.push({k:'feather',x:hx+rnd(-12,12),y:hy-10+rnd(-6,6),vx:rnd(-40,40),vy:rnd(-80,-20),t:0});dz(1.5,'哈哈哈好癢！');break;
+  case 'money':for(let i=0;i<10;i++)S.fx.push({k:'defl',w:'hongbao',x0:sh.x,y0:sh.y-40*s,x1:hx+rnd(-50,50),y1:hy+rnd(-10,10),t:0,d:.5+rnd(0,.3)});dz(1.2,'紅包！我的！');break;}
+  sTaunt(id);}
 const sCfg0=lv=>({spd:1.12+lv*.07,idle:[Math.max(.12,.35-lv*.012),Math.max(.4,1.05-lv*.03)],dodge:Math.min(.93,.6+lv*.018),react:Math.max(.06,.2-lv*.007),fake:lv>=1,dead:lv>=5,dash:lv>=5,
   spears:lv<7?10:lv<14?12:14,need:lv<7?1:lv<14?2:3,
   throwGap:Math.max(.5,1.5-lv*.05),flight:Math.max(.28,.56-lv*.015),burst:Math.min(.55,.1+lv*.025),tdelay:lv>=6?Math.min(.4,(lv-5)*.035):0,obs:Math.min(8,Math.floor(lv/2)),animals:lv>=2?Math.min(4,1+Math.floor((lv-2)/4)):0,shrink:lv>=4,clones:lv>=6?(lv<10?1:lv<15?2:3):0,lead:lv>=3?Math.min(1,.3+lv*.05):0,dbl:lv>=8?Math.min(.6,(lv-7)*.07):0,feint:lv>=12,survive:6+lv});
-const sCfg=lv=>{const L=SL(lv),c=sCfg0(L);if(S.role==='h'&&S.breed)c.spd*=S.breed.spd||1;c.fakeP=.22;c.survive=Math.round(c.survive);c.L=L;if(S.role==='h'){c.dodge*=.4+.6*Math.min(1,L/12);c.idle=c.idle.map(v=>v*2.3);}return c;};
+const sCfg=lv=>{const L=SL(lv),c=sCfg0(L);if(S.role==='h'&&S.breed)c.spd*=S.breed.spd||1;c.fakeP=.22;c.survive=Math.round(c.survive);c.L=L;if(S.role==='h'){c.dodge*=.4+.6*Math.min(1,L/12);c.idle=c.idle.map(v=>v*4);}return c;};
 function sIn(){const c=$('sCv');return c;}
 function sLayout(){const c=sIn(),wrap=$('sWrapO'),foc=document.body.classList.contains('focus'),w=Math.max(280,Math.min(wrap.clientWidth||360,820,Math.floor((innerHeight-(LF()?40:foc?200:300))*S.W/S.H)));c.style.width=w+'px';c.style.height=Math.round(w*S.H/S.W)+'px';S.dpr=Math.min(1.5,devicePixelRatio||1);S.bg=null;
   c.width=Math.round(w*S.dpr);c.height=Math.round(w*S.H/S.W*S.dpr);S.k=c.width/S.W;}
@@ -1968,7 +1993,7 @@ function spearLand(sp){sp.done=true;const sh=S.sheep,w=WMAP[sp.w]||WEAPONS[0],bl
   if(an){S.fx.push({k:'txt',x:an.x,y:an.y-50,t:0,txt:rl(['喂！我不是羊！','打錯了啦！','關我什麼事～','你眼睛還好嗎？','我只是路過的！'])});tone(700,.08,'square',.1);an.inv=.8;sheepHop(an,an.x+rnd(-120,120),an.y+rnd(-60,60),.35,40);say('sani');checkOut();return;}
   if(!sp.pm||sp.pm===1||Math.random()<.35){say('smiss');sTaunt();}checkOut();}
 let tBag=[];function sTaunt(kind){const sh=S.sheep;if(!sh||sh.gone)return;if(S.bubble&&S.bubble.t<.8)return;const r=Math.random(),wid=S.role==='h'?S.wpn:S.aiW,w=WMAP[wid]||WEAPONS[0];let pool=null;
-  if(kind&&TM[kind]&&r<.7)pool=TM[kind];else if(kind&&PAS[kind]&&r<.85)pool=TMK;else if(TW[wid]&&r<.3)pool=TW[wid];else if(TWK[w.kind]&&r<.45)pool=TWK[w.kind];else if(sh.breed&&TB[sh.breed.id]&&r<.6)pool=TB[sh.breed.id];
+  if(kind&&TMF[kind]&&r<.8)pool=TMF[kind];else if(kind&&TM[kind]&&r<.7)pool=TM[kind];else if(kind&&PAS[kind]&&r<.85)pool=TMK;else if(TW[wid]&&r<.3)pool=TW[wid];else if(TWK[w.kind]&&r<.45)pool=TWK[w.kind];else if(sh.breed&&TB[sh.breed.id]&&r<.6)pool=TB[sh.breed.id];
   let txt;if(pool)txt=rl(pool);else{if(!tBag.length){tBag=TAUNT.concat(TAUNT2);for(let i=tBag.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[tBag[i],tBag[j]]=[tBag[j],tBag[i]];}}txt=tBag.pop();}
   const cand=[S.sheep,...(S.mobs||[]).filter(m=>m.type==='decoy')];S.bubble={txt,t:0,d:2.4,who:kind?S.sheep:cand[(Math.random()*cand.length)|0],face:rl([5,5,5,6,6,3,2]),thumb:rl([-1,-1,-1,0,1])};sBaa(1.35+Math.random()*.2);}
 function catchSheep(hunterWins){const sh=S.sheep;sh.gone=true;S.newOutfit=null;if(hunterWins&&S.role==='h'){S.newCatch=dexAdd('caught',sh.breed.id);const of=outfitFrom(sh.breed.id),own=outfitsOwned();if(of&&!own.includes(of.id)&&Math.random()<(sh.breed.drop||.08)){own.push(of.id);LS.set('spear-outfits',own);LS.set('spear-outfit',of.id);S.newOutfit=of;}}S.over=true;S.endAt=performance.now();const x0=sh.x,y0=sh.y;S.fx.push({k:'fly',x0,y0,t:0,d:1.1});
@@ -2100,6 +2125,8 @@ function drawSheep(g,sh,t){if(sh.gone)return;const s=sScale(sh),B=sh.breed||BREE
       g.restore();
       if(sh.cry>0||gk==='cute'){sh.cry=(sh.cry||0)-1/60;g.fillStyle='rgba(90,170,255,.85)';for(let i=0;i<2;i++){const ph=((t*2+i*.5)%1);g.beginPath();g.ellipse(sh.x+(i?9:-9)*s,sh.y-sh.h-50*s+ph*22*s,2.2*s,3.2*s,0,0,7);g.fill();}}}
     drawStat(g,sh,s,t);
+    if(sh.guard&&sh.guard.prop&&sh.guard.t<sh.guard.d){const PR=sh.guard.prop,foot=sh.y-sh.h,gp2=Math.min(1,sh.guard.t/.12,(sh.guard.d-sh.guard.t)/.15);g.save();g.globalAlpha=Math.max(0,gp2);g.textAlign='center';g.textBaseline='middle';const big=PR[1]==='over'?44:PR[1]==='top'?30:24;g.font=`${Math.round(big*s)}px sans-serif`;const px=PR[1]==='hand'?sh.x+(sh.guard.dir>0?-1:1)*30*s:sh.x,py=PR[1]==='over'?foot-92*s:PR[1]==='top'?foot-84*s:PR[1]==='head'?foot-72*s:foot-44*s;g.translate(px,py);g.rotate(Math.sin(t*8)*.15);g.fillText(PR[0],0,0);g.restore();if(sh.say2&&sh.guard.t<.9){g.save();g.font='bold 13px sans-serif';g.textAlign='center';g.lineWidth=4;g.strokeStyle='#fff';g.strokeText(sh.say2,sh.x,foot-104*s);g.fillStyle='#d6283a';g.fillText(sh.say2,sh.x,foot-104*s);g.restore();}}
+    if(!(sh.guard&&sh.guard.prop))sh.say2=null;
     if(sh.hop&&(sh.hop.spin==='slide'||sh.hop.spin==='moon')&&Math.random()<.5)S.fx.push({k:'dust',x:sh.x,y:sh.y,t:.3});
     if(gk==='bell')drawBell(g,sh.x,sh.y-sh.h,s,t,gp);
     if(gk==='shield')drawShield(g,sh.x,sh.y-sh.h,s,t,gp,sh.guard.col);
@@ -2225,6 +2252,8 @@ function sFrame(now){requestAnimationFrame(sFrame);if(MODE!=='s')return;const dt
     else if(f.k==='cream'){f.vy+=420*dt;f.x+=f.vx*dt;f.y+=f.vy*dt;g.fillStyle=`rgba(255,250,240,${Math.max(0,1-f.t)})`;g.beginPath();g.arc(f.x,f.y,4,0,7);g.fill();}
     else if(f.k==='feather'){f.vy+=60*dt;f.x+=f.vx*dt+Math.sin(f.t*8)*.6;f.y+=f.vy*dt;g.save();g.globalAlpha=Math.max(0,1-f.t);g.translate(f.x,f.y);g.rotate(Math.sin(f.t*6));g.fillStyle='#fff';g.beginPath();g.ellipse(0,0,5,2,0,0,7);g.fill();g.restore();}
     else if(f.k==='pedalg'){if(!f.id.picked){g.save();g.translate(f.x,f.y);g.scale(1,.55);wShape(g,'pedal');g.restore();}}
+    else if(f.k==='rabbit'){const a=Math.max(0,1-Math.max(0,f.t-.8)/.4);g.save();g.globalAlpha=a;g.font='30px sans-serif';g.textAlign='center';g.fillText('🐰',f.x,f.y-20-Math.abs(Math.sin(f.t*8))*10);g.restore();}
+    else if(f.k==='bananag'){const a=Math.max(0,1-Math.max(0,f.t-1)/.2);g.save();g.globalAlpha=a;g.font='18px sans-serif';g.textAlign='center';g.fillText('🍌',f.x,f.y);g.restore();}
     else if(f.k==='dmg'){const a=Math.max(0,1-Math.max(0,f.t-.6)/.5),sz=f.big?22:16;g.save();g.globalAlpha=a;g.font=`900 ${sz}px sans-serif`;g.textAlign='center';g.lineWidth=4;g.strokeStyle='#fff';const yy=f.y-f.t*30;g.strokeText(f.txt,f.x,yy);g.fillStyle=f.col||(f.soft?'#3a7bd5':'#e8222e');g.fillText(f.txt,f.x,yy);g.restore();}
     else if(f.k==='gas'){g.fillStyle=`rgba(150,200,60,${Math.max(0,.55-f.t*.5)})`;g.beginPath();g.arc(f.x,f.y-f.t*12,f.r+f.t*16,0,7);g.fill();}
     else if(f.k==='drop2'){f.vy+=420*dt;f.x+=f.vx*dt;f.y+=f.vy*dt;g.fillStyle=`rgba(90,170,255,${Math.max(0,1-f.t)})`;g.beginPath();g.arc(f.x,f.y,3,0,7);g.fill();}
