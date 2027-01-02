@@ -3023,13 +3023,25 @@ function fEnter(){fLayout();if(!FG.inited){FG.inited=1;fSel(FGAMES[FG.cur]?FG.cu
 /* ================= 羊羊小寶貝：3～5 歲扮家家酒（8 種遊戲） ================= */
 const BW=360,BH=560,TRAY=478;
 const BB={cur:LS.get('baby-g','doctor'),R:null,si:0,drag:null,t:0,last:0,g:null,sc:1,raf:0,idle:0,hintSaid:0,cele:0,busy:0,p:[],mute:LS.get('baby-mute',false),lastS:{},down:false,pedal:false};
-const BSTKC={角色:[],動物:['🐣','🐼','🐻','🐬','🐧','🦖','🐞','🦋','🐳','🐰','🐶','🐱','🦄','🐨','🐯','🦁','🐸','🐙','🦒','🐘','🦊','🐹','🐢','🦜'],食物:['🍭','🍓','🍩','🧁','🍉','🍒','🍦','🍪','🍰','🍫','🍬','🍿','🥨','🍔','🍕','🍟','🍙','🍡','🧃','🍑'],交通:['🚒','🚀','🚂','🚑','🚌','🚓','🚁','⛵','🚲','🛸','🚗','🚜'],其他:['⭐','🌈','🌟','🌸','🌻','🍀','🌙','☀️','⛄','🎈','🎀','🎁','🎠','🪁','🎃','🎨','🧸','🪀','🎪','💎','🔮','🎵','🎉','🏆','🩺']};
+const BSTKC={'🩺醫院':['c:doc','c:nurse','c:patient','🩺','💊','🩹','💉','🌡️','🏥','🚑','😷','🧴','🛏️','🩻','🧪','❤️‍🩹','🍎','🧸','🍯','🧊'],
+ '🚒消防':['c:fire','c:police','c:rescue','🚒','🧯','🔥','🪜','🚨','💦','🧑‍🚒','🏠','🐱','🌳','⛑️','🚓','🐶','🔦','📞','🏘️','🐥'],
+ '👗換裝':['c:princess','c:king','c:magic','c:fairy','c:model','👗','👑','🎩','👒','🕶️','🧣','👘','👠','👜','💍','🎀','🌂','🧢','👟','💄'],
+ '🛁洗澡':['c:bubble','c:duck','🛁','🫧','🧼','🦆','🧽','🚿','🌸','🪮','💧','🐳','🐙','🐬','🚤','🦈','🧖','🐠','🐚','🌊'],
+ '🍳廚房':['c:chef','c:dessert','🍔','🍕','🧃','🎂','🍦','🍳','🥞','🍩','🧁','🍪','🥨','🍟','🍙','🍜','🍰','🍓','🍉','🍒'],
+ '🦷刷牙':['c:dentist','c:brush','c:sleep','🦷','🪥','🥤','🪞','✨','😁','🦠','🍬','🍭','🥛','🧀','🌙','⭐','🛌','🧦','📖','😴'],
+ '🚗司機':['c:driver','c:racer','🚗','🚌','🚛','🚐','🚦','🚏','🚕','🚜','🏎️','🚲','🛵','🚂','🚁','✈️','⛵','🚀','🛸','🛴'],
+ '🌱農場':['c:farm','c:shear','c:egg','🌱','🥕','🎃','🌽','🍅','🐔','🥚','🐰','🐮','🐷','🐴','🌾','🌻','🧺','🐝','🍀','🐑'],
+ '⭐特別':['c:cool','c:party','c:rainbow','c:build','c:snow','c:space','c:star','c:baby','c:gold','c:ninja','c:pirate','🌈','🌟','☀️','⛄','🎈','🎁','🎠','🪁','🎨','🪀','🎪','💎','🔮','🎵','🎉','🏆','🦄','🐼','🐻','🐧','🦖','🐞','🦋','🐨','🐯','🦁','🐸','🦒','🐘','🦊','🐹','🐢','🦜','🐣','🍫','🍿','🍡','🍑']};
+const BGSER={doctor:'🩺醫院',fire:'🚒消防',dress:'👗換裝',bath:'🛁洗澡',kitchen:'🍳廚房',teeth:'🦷刷牙',car:'🚗司機',farm:'🌱農場'};
 const BCHAR=[{id:'c:doc',n:'醫生羊',o:{glasses:1},p:'🩺',bg:'#d8f1ff'},{id:'c:fire',n:'消防羊',o:{helmet:1},p:'🚒',bg:'#ffe0d6'},{id:'c:princess',n:'公主羊',o:{crown:1,wool:'#ffd6ea'},p:'🪄',bg:'#ffe6f2'},{id:'c:chef',n:'廚師羊',o:{},p:'🍳',bg:'#fff3d6',chef:1},
  {id:'c:cool',n:'酷酷羊',o:{shades:1,face:'smug'},p:'🎸',bg:'#e8e0ff'},{id:'c:party',n:'派對羊',o:{hat:1,face:'laugh'},p:'🎈',bg:'#ffeaf6'},{id:'c:sleep',n:'睡覺羊',o:{face:'sleep',wool:'#eef0ff'},p:'🌙',bg:'#dfe4ff'},{id:'c:rainbow',n:'彩虹羊',o:{wool:'#ffe0f0',face:'happy'},p:'🌈',bg:'#fff4e0',rainbow:1},
  {id:'c:farm',n:'農夫羊',o:{band:1},p:'🥕',bg:'#e6f7d8'},{id:'c:build',n:'工程羊',o:{helmet:1,scarf:1},p:'🔨',bg:'#fff0c8'},{id:'c:snow',n:'雪地羊',o:{scarf:1,wool:'#e3f1ff'},p:'⛄',bg:'#eaf6ff'},{id:'c:space',n:'太空羊',o:{glasses:1,wool:'#f0f4ff'},p:'🚀',bg:'#c9d4ff',space:1},
  {id:'c:king',n:'國王羊',o:{crown:1,wool:'#fff5c2'},p:'🏰',bg:'#fff0d0'},{id:'c:star',n:'歌星羊',o:{afro:1,face:'laugh'},p:'🎤',bg:'#ffe0f8'},{id:'c:baby',n:'寶寶羊',o:{bow:1,face:'happy'},p:'🍼',bg:'#fff0f4'},{id:'c:gold',n:'金金羊',o:{crown:1,gold:1,wool:'#ffe07a'},p:'💰',bg:'#fff3b0'},
- {id:'c:ninja',n:'忍者羊',o:{band:1,wool:'#5a5866',skin:'#1e171c'},p:'⭐',bg:'#e0e0ea'},{id:'c:fairy',n:'仙子羊',o:{bow:1,wool:'#f0e6ff'},p:'✨',bg:'#f3eaff',wings:1},{id:'c:pirate',n:'海盜羊',o:{band:1,face:'smug'},p:'🏴‍☠️',bg:'#dcefff'},{id:'c:magic',n:'魔術羊',o:{glasses:1,face:'laugh'},p:'🎩',bg:'#ece0ff'}];
-BSTKC.角色=BCHAR.map(c=>c.id);
+ {id:'c:ninja',n:'忍者羊',o:{band:1,wool:'#5a5866',skin:'#1e171c'},p:'⭐',bg:'#e0e0ea'},{id:'c:fairy',n:'仙子羊',o:{bow:1,wool:'#f0e6ff'},p:'✨',bg:'#f3eaff',wings:1},{id:'c:pirate',n:'海盜羊',o:{band:1,face:'smug'},p:'🏴‍☠️',bg:'#dcefff'},{id:'c:magic',n:'魔術羊',o:{glasses:1,face:'laugh'},p:'🎩',bg:'#ece0ff'},
+ {id:'c:nurse',n:'護士羊',o:{face:'happy'},p:'💊',bg:'#ffe8ee',cap:'nurse'},{id:'c:patient',n:'包紮羊',o:{face:'sleep'},p:'🩹',bg:'#eef6ff',bandage:1},{id:'c:police',n:'警察羊',o:{},p:'🚓',bg:'#dfe8ff',cap:'police'},{id:'c:rescue',n:'救護羊',o:{scarf:1,face:'happy'},p:'🚑',bg:'#ffeede'},
+ {id:'c:bubble',n:'泡泡羊',o:{wool:'#e6f6ff',face:'laugh'},p:'🫧',bg:'#dff3ff',bubbles:1},{id:'c:duck',n:'小鴨羊',o:{face:'happy'},p:'🦆',bg:'#fff7c8'},{id:'c:dessert',n:'甜點羊',o:{bow:1,wool:'#fff0f6'},p:'🧁',bg:'#ffe6ef'},
+ {id:'c:dentist',n:'牙醫羊',o:{glasses:1},p:'🦷',bg:'#e8fbff'},{id:'c:brush',n:'刷牙羊',o:{face:'laugh'},p:'🪥',bg:'#eafff4',bubbles:1},{id:'c:driver',n:'司機羊',o:{face:'happy'},p:'🚌',bg:'#e6f7e0',cap:'driver'},{id:'c:racer',n:'賽車羊',o:{helmet:1,shades:1},p:'🏎️',bg:'#ffe3e3'},
+ {id:'c:shear',n:'剪毛羊',o:{wide:.82,face:'laugh'},p:'✂️',bg:'#f4f0e8'},{id:'c:egg',n:'小雞羊',o:{wool:'#fff6c8',face:'happy'},p:'🐣',bg:'#fff3c4'},{id:'c:model',n:'模特兒羊',o:{shades:1,bow:1,face:'smug'},p:'👠',bg:'#ffe0f0'}];
 const BSTK=Object.values(BSTKC).flat();const BCMAP=Object.fromEntries(BCHAR.map(c=>[c.id,c]));
 function bStkName(id){return BCMAP[id]?BCMAP[id].n:'';}
 /* 畫一張貼紙（圓形貼紙底＋圖） */
@@ -3040,6 +3052,10 @@ function bStkDraw(g,id,x,y,r,t){g.save();g.translate(x,y);const c=BCMAP[id];
     if(c.space){g.fillStyle='#fff';for(let i=0;i<8;i++){g.beginPath();g.arc(Math.cos(i*2.3)*r*.7,Math.sin(i*1.7)*r*.6,r*.03,0,7);g.fill();}}
     if(c.wings){g.fillStyle='rgba(255,255,255,.9)';for(const sd of [-1,1]){g.beginPath();g.ellipse(sd*r*.42,-r*.12,r*.26,r*.14,sd*.5,0,7);g.fill();}}
     const bob=Math.sin((t||0)*4)*r*.03;fSheep(g,0,r*.12+bob,r/30,{noLegs:0,face:'dot',...c.o});
+    if(c.cap==='nurse'){g.fillStyle='#fff';g.strokeStyle='#e0c8d0';g.lineWidth=r*.02;g.beginPath();g.moveTo(-r*.26,-r*.6);g.lineTo(-r*.2,-r*.86);g.lineTo(r*.2,-r*.86);g.lineTo(r*.26,-r*.6);g.closePath();g.fill();g.stroke();g.fillStyle='#ff4d6d';g.fillRect(-r*.04,-r*.82,r*.08,r*.2);g.fillRect(-r*.1,-r*.76,r*.2,r*.08);}
+    if(c.cap==='police'||c.cap==='driver'){const col=c.cap==='police'?'#2a4fa8':'#2f7a4a';g.fillStyle=col;g.beginPath();g.ellipse(0,-r*.62,r*.34,r*.09,0,0,7);g.fill();g.beginPath();g.moveTo(-r*.28,-r*.64);g.quadraticCurveTo(0,-r*1.02,r*.28,-r*.64);g.fill();g.fillStyle='#ffd24a';g.beginPath();g.arc(0,-r*.76,r*.06,0,7);g.fill();}
+    if(c.bandage){g.strokeStyle='#fff';g.lineWidth=r*.07;g.beginPath();g.arc(0,-r*.3,r*.3,Math.PI*1.1,Math.PI*1.9);g.stroke();g.fillStyle='#ff6b6b';g.beginPath();g.arc(r*.16,-r*.55,r*.035,0,7);g.fill();}
+    if(c.bubbles){const tt=t||0;for(let i=0;i<5;i++){const a=i*1.3+tt,br=r*(.08+.03*(i%2));g.fillStyle='rgba(255,255,255,.7)';g.strokeStyle='rgba(120,190,255,.9)';g.lineWidth=r*.02;g.beginPath();g.arc(Math.cos(a)*r*.62,-r*.2+Math.sin(a*1.3)*r*.45,br,0,7);g.fill();g.stroke();}}
     if(c.chef){g.fillStyle='#fff';g.strokeStyle='#cfc6c0';g.lineWidth=r*.025;for(const [dx,dy,rr] of [[-.16,-.78,.15],[.16,-.78,.15],[0,-.88,.17]]){g.beginPath();g.arc(dx*r,dy*r,rr*r,0,7);g.fill();g.stroke();}g.beginPath();g.rect(-r*.22,-r*.74,r*.44,r*.18);g.fill();g.stroke();}
     bEmoji(g,c.p,r*.56,r*.5,r*.62,Math.sin((t||0)*3)*.15);}
   else bEmoji(g,id,0,0,r*1.15,Math.sin((t||0)*2.5+id.codePointAt(0))*.06);
@@ -3319,7 +3335,7 @@ function bTargets(){const s=bStep();if(!s)return[];if(s.tg)return[s.tg];if(s.tgs
 function bStartStep(){const s=bStep();BB.idle=0;BB.hintSaid=0;BB.prog=0;if(!s)return;s._t=null;if(s.k==='drive'){BB.R.pedalOn=1;s.d=0;if(s.light){BB.R.light={x:BB.R.road+s.need*.55+120,red:false,trig:0};}}else BB.R.pedalOn=0;
   if(!s.wait)bSay(s.say);const nx=BB.R.steps[BB.si+1];if(nx&&nx.say)bPrefetch(nx.say);BPRAISE.forEach((x,i)=>{if(i<2)bPrefetch(x);});}
 function bNext(){const s=bStep();s&&s.on&&s.on(BB.R);BB.R.pedalOn=0;BB.si++;bBurst(BW/2,300);bTone(880,.08);bTone(1320,.1,'sine',.08,.07);
-  if(BB.si>=BB.R.steps.length){BB.cele=3;BB.R.light=null;const st=LS.get('baby-stk',[]);const nw=BSTK.filter(e=>!st.includes(e)),nc=nw.filter(e=>BCMAP[e]),ne=nw.filter(e=>!BCMAP[e]);const got=nc.length&&(Math.random()<.35||!ne.length)?fpick(nc):ne.length?fpick(ne):fpick(BSTK);if(!st.includes(got))st.push(got);LS.set('baby-stk',st);BB.got=got;setTimeout(()=>bSay(fpick(BPRAISE)),300);for(let k=0;k<4;k++)setTimeout(()=>bBurst(frnd(60,300),frnd(120,300)),k*250);setTimeout(()=>bShowOv('done'),2600);}
+  if(BB.si>=BB.R.steps.length){BB.cele=3;BB.R.light=null;const st=LS.get('baby-stk',[]);const ser=BSTKC[BGSER[BB.cur]]||[],pool=(Math.random()<.75&&ser.some(e=>!st.includes(e)))?ser:BSTK;const nw=pool.filter(e=>!st.includes(e)),nc=nw.filter(e=>BCMAP[e]),ne=nw.filter(e=>!BCMAP[e]);const got=nc.length&&(Math.random()<.3||!ne.length)?fpick(nc):ne.length?fpick(ne):fpick(BSTK);if(!st.includes(got))st.push(got);LS.set('baby-stk',st);BB.got=got;setTimeout(()=>bSay(fpick(BPRAISE)),300);for(let k=0;k<4;k++)setTimeout(()=>bBurst(frnd(60,300),frnd(120,300)),k*250);setTimeout(()=>bShowOv('done'),2600);}
   else setTimeout(bStartStep,BB.R.steps[BB.si-1].k==='drive'?100:650);}
 function bBurst(x,y){fBurst(x,y,18);}
 function bNew(){const G=BGAMES[BB.cur];BB.R=G.mk();if(BB.R.steps[0])bPrefetch(BB.R.steps[0].say);BB.R.road=BB.R.road||0;BB.si=0;BB.cele=0;BB.p=[];FG.fx=[];FG.txt=[];bSay(BB.R.intro);setTimeout(bStartStep,Math.min(4200,1200+BB.R.intro.length*190));BB.busy=1;setTimeout(()=>BB.busy=0,900);}
@@ -3385,11 +3401,11 @@ function bMuteUI(){$('bMute').textContent=BB.mute?'🔇 聲音關':'🔊 聲音�
 
 /* ---------- 貼紙冊 ---------- */
 let BKCAT='全部',BKRAF=0;
-function bBookOpen(){$('bBook').classList.add('on');bBookRender();bTone(880,.08);}
+function bBookOpen(){BKCAT=BGSER[BB.cur]||'全部';$('bBook').classList.add('on');bBookRender();bTone(880,.08);}
 function bBookClose(){$('bBook').classList.remove('on');cancelAnimationFrame(BKRAF);BKRAF=0;LS.set('baby-stk-seen',LS.get('baby-stk',[]));}
 function bBookRender(){const st=LS.get('baby-stk',[]),seen=LS.get('baby-stk-seen',[]);$('bBookN').textContent=`已收集 ${st.length} / ${BSTK.length} 張`;
-  $('bBookTabs').innerHTML=['全部',...Object.keys(BSTKC)].map(k=>{const all=k==='全部'?BSTK:BSTKC[k],n=all.filter(e=>st.includes(e)).length;return `<button type="button" data-k="${k}" class="${k===BKCAT?'on':''}">${k} ${n}/${all.length}</button>`;}).join('');
-  $('bBookTabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{BKCAT=b.dataset.k;bBookRender();});
+  $('bBookTabs').innerHTML=['全部',...Object.keys(BSTKC)].map(k=>{const all=k==='全部'?BSTK:BSTKC[k],n=all.filter(e=>st.includes(e)).length;return `<button type="button" data-k="${k}" class="${k===BKCAT?'on':''}">${k} ${n}/${all.length}${n===all.length&&k!=='全部'?' 🏅':''}</button>`;}).join('');
+  $('bBookTabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{BKCAT=b.dataset.k;bBookRender();});{const ab=$('bBookTabs').querySelector('button.on');if(ab){const T=$('bBookTabs');T.scrollLeft=Math.max(0,ab.offsetLeft-T.clientWidth/2+ab.offsetWidth/2);}}
   const list=BKCAT==='全部'?BSTK:BSTKC[BKCAT];const grid=$('bBookGrid');grid.innerHTML='';const cvs=[];
   list.forEach(id=>{const has=st.includes(id),d=document.createElement('div');d.className='bcell'+(has?'':' lock');
     if(has){const cv=document.createElement('canvas');cv.width=cv.height=180;d.appendChild(cv);cvs.push([cv,id]);if(!seen.includes(id))d.insertAdjacentHTML('beforeend','<i class="bnew">NEW</i>');const nm=bStkName(id);if(nm)d.insertAdjacentHTML('beforeend',`<b>${nm}</b>`);
