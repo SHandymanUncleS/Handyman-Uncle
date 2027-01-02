@@ -288,9 +288,9 @@ body.mode-k .gx,body.mode-p .gx,body.mode-s .gx,body.mode-t .gx,body.mode-w .gx{
 .sov .row{display:flex;gap:10px}.sov .row button{height:44px;padding:0 18px;border:0;border-radius:14px;background:#fff;font-weight:900;box-shadow:0 3px 0 #e0b987;cursor:pointer}.sov .row button.go{background:var(--red);color:#fff;box-shadow:0 3px 0 var(--deep)}
 .tgwrap{display:flex;justify-content:center;margin:6px 0}
 #tgSvg{display:block;touch-action:none;-webkit-user-select:none;user-select:none}
-#tgSvg .tgbd{fill:#fff8ee;stroke:#fff;stroke-width:.06}#tgSvg .tggl{stroke:rgba(200,150,110,.18);stroke-width:.02}
+#tgSvg .tgbd{stroke:#fff;stroke-width:.05}#tgSvg .tggl{stroke:rgba(255,140,175,.25);stroke-width:.025;stroke-dasharray:.06 .08}
 #tgSvg .tgtr{fill:rgba(255,255,255,.16);stroke:rgba(255,255,255,.5);stroke-width:.03;stroke-dasharray:.12 .1}
-#tgSvg .tgsil polygon{fill:#5a3340;stroke:#5a3340;stroke-width:.03}
+#tgSvg .tgsil polygon{fill:#7a4f72;stroke:#7a4f72;stroke-width:.03}
 #tgSvg .tgguide polygon{fill:none;stroke:#ffd36b;stroke-width:.05;stroke-dasharray:.14 .09}
 #tgSvg #tgPieces g{cursor:grab}#tgSvg #tgPieces g polygon{stroke-width:.06;stroke-linejoin:round}
 #tgSvg #tgPieces g.sel polygon{stroke-width:.09}
@@ -1058,7 +1058,7 @@ function kBind(el,p){let st=null;
   ptrDrag(el,down,move,end,end);}
 function kWin(){K.done=true;autoUnfocus();K.final=performance.now()-K.t0+K.pen;kHintBtn();
   for(const r of K.ps.filter(isGoalP)){const el=$('kLayer').querySelector(`[data-id="${r.id}"]`);el.style.pointerEvents='none';
-  el.animate([{transform:el.style.transform},{transform:`translate(${r.x*K.cs}px,${(r.y+2.6)*K.cs}px)`,opacity:0}],{duration:900,easing:'cubic-bezier(.5,0,.7,1)',fill:'forwards'});}
+  const t0=el.style.transform,up=`${t0} translateY(${-K.cs*.35}px) scale(1.06)`;el.animate([{transform:t0,filter:'none'},{transform:up,filter:'drop-shadow(0 0 10px #ffd24a) brightness(1.15)',offset:.25},{transform:t0,filter:'drop-shadow(0 0 8px #ffd24a)',offset:.45},{transform:`${t0} translateY(${-K.cs*.18}px)`,filter:'drop-shadow(0 0 12px #ffd24a) brightness(1.15)',offset:.65},{transform:t0,filter:'drop-shadow(0 0 8px #ffd24a)'}],{duration:1100,easing:'ease-out',fill:'forwards'});}
   const ms=K.final,o=KD[K.lv].o,st=kStars(K.moves,o);let note='';const best=LS.get(kK('hrd-best'),{}),old=best[K.lv];
   if(!old||K.moves<old.mv||(K.moves===old.mv&&ms<old.ms)){note=old?'<div class="newrec">🏆 新紀錄！</div>':'<div class="newrec">🏆 第一次過關！</div>';best[K.lv]={ms,mv:K.moves,st:Math.max(st,old?old.st:0)};}
   else{if(st>old.st)old.st=st;note=`<div>最佳紀錄：${old.mv} 步・${fmt(old.ms)}</div>`;}LS.set(kK('hrd-best'),best);
@@ -2430,9 +2430,12 @@ function tgHud(){const set=tgSet(),i=T.lv[set];$('tgLvBtn').textContent=(T.mode=
   document.querySelectorAll('#tgModes button').forEach(b=>b.classList.toggle('on',b.dataset.m===T.mode));}
 function tgLayout(){const wrap=$('tgWrap'),foc=document.body.classList.contains('focus');const aw=Math.min(wrap.clientWidth||360,760),ah=innerHeight-(LF()?40:foc?230:330);T.u=Math.max(30,Math.min(aw/TGN,ah/TGVH()));const sv=tgSvg();sv.setAttribute('viewBox',`0 0 ${TGN} ${TGVH()}`);sv.style.width=T.u*TGN+'px';sv.style.height=T.u*TGVH()+'px';}
 function tgPts(P){return P.map(a=>a.join(',')).join(' ');}
-function tgBuild(){tgLayout();const sv=tgSvg();let h=`<rect x="0" y="0" width="${TGN}" height="${TGN}" rx=".35" class="tgbd"/>`;
+function tgBuild(){tgLayout();const sv=tgSvg();const N=TGN;let h=`<defs><pattern id="tgDot" width="1" height="1" patternUnits="userSpaceOnUse"><rect width="1" height="1" fill="#fff6f0"/><circle cx=".25" cy=".25" r=".07" fill="#ffd9e4"/><circle cx=".75" cy=".75" r=".07" fill="#d9f0ff"/></pattern><pattern id="tgStripe" width=".5" height=".5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width=".5" height=".5" fill="#ff9fb8"/><rect width=".25" height=".5" fill="#fff"/></pattern><pattern id="tgTray" width=".6" height=".6" patternUnits="userSpaceOnUse"><rect width=".6" height=".6" fill="#c9f0dc"/><circle cx=".3" cy=".3" r=".06" fill="#fff" opacity=".8"/></pattern></defs>
+<rect x=".02" y=".02" width="${N-.04}" height="${N-.04}" rx=".5" fill="url(#tgStripe)"/><rect x=".17" y=".17" width="${N-.34}" height="${N-.34}" rx=".38" class="tgbd" fill="url(#tgDot)"/><rect x=".17" y=".17" width="${N-.34}" height="${N-.34}" rx=".38" fill="none" stroke="#ffc2d1" stroke-width=".04" stroke-dasharray=".12 .1"/>`;
+  const fl=(cx,cy,c)=>{let o='';for(let k=0;k<5;k++){const a=k*Math.PI*2/5-Math.PI/2;o+=`<circle cx="${(cx+Math.cos(a)*.13).toFixed(3)}" cy="${(cy+Math.sin(a)*.13).toFixed(3)}" r=".1" fill="${c}"/>`;}return o+`<circle cx="${cx}" cy="${cy}" r=".08" fill="#ffd24a"/>`;};
+  h+=fl(.2,.2,'#ff7aa2')+fl(N-.2,.2,'#7ac8ff')+fl(.2,N-.2,'#8fdc7a')+fl(N-.2,N-.2,'#c79bff');
   if(T.mode!=='c')for(let i=1;i<TGN;i++)h+=`<line x1="${i}" y1="0" x2="${i}" y2="${TGN}" class="tggl"/><line x1="0" y1="${i}" x2="${TGN}" y2="${i}" class="tggl"/>`;
-  h+=`<rect x="0" y="${TGN+.2}" width="${TGN}" height="2.25" rx=".3" class="tgtr"/>`;
+  h+=`<rect x="0" y="${TGN+.2}" width="${TGN}" height="2.25" rx=".45" fill="url(#tgTray)" stroke="#8fdcb4" stroke-width=".06"/><rect x=".1" y="${TGN+.3}" width="${TGN-.2}" height="2.05" rx=".38" fill="none" stroke="#fff" stroke-width=".04" stroke-dasharray=".14 .1"/>`;
   /* 剪影：把每個四分之一三角形畫出來 */
   h+='<g class="tgsil">';for(const [x,y,q] of T.L.q){const X=x+T.ox,Y=y+T.oy,c=[X+.5,Y+.5],P=[[[X,Y],[X+1,Y]],[[X+1,Y],[X+1,Y+1]],[[X+1,Y+1],[X,Y+1]],[[X,Y+1],[X,Y]]][q];h+=`<polygon points="${tgPts([P[0],P[1],c])}"/>`;}h+='</g>';
   if(T.mode==='k'){h+='<g class="tgguide">';for(const [k,r,f,dx,dy] of T.L.s){const P=tgOrient(k,r,f).map(([x,y])=>[x+dx+T.ox,y+dy+T.oy]);h+=`<polygon points="${tgPts(P)}"/>`;}h+='</g>';}
@@ -2463,7 +2466,7 @@ function tgCheck(){if(T.done)return;if(T.pcs.some(p=>!p.on))return;T.done=true;T
   $('winTime').textContent=fmt(ms);$('winNote').innerHTML=note;$('winT').textContent=set==='c'?'神秘圖形破解！':'拼出「'+T.L.n+'」了！';$('next').style.display=i>=tgList().length-1?'none':'';$('next').textContent='下一關 ➜';
   say('twin');SFX.win();buzz([40,60,40]);setTimeout(fireworks,300);$('tgSvg').classList.add('tgwin');setTimeout(()=>$('tgSvg').classList.remove('tgwin'),1600);
   const spans=[...$('stars3').children];spans.forEach(s=>s.classList.remove('on'));
-  setTimeout(()=>{$('winModal').classList.add('on');spans.forEach((s,k)=>{if(k<st)setTimeout(()=>{s.classList.add('on');tone(880+k*220,.18,'triangle',.14);},400+k*350);});},1100);}
+  setTimeout(()=>{$('winModal').classList.add('on');tgCheer();spans.forEach((s,k)=>{if(k<st)setTimeout(()=>{s.classList.add('on');tone(880+k*220,.18,'triangle',.14);},400+k*350);});},1100);}
 function tgX(p){const Q=tgPieceQ(p),xs=Q.map(a=>a[0]),ys=Q.map(a=>a[1]),x0=Math.min(...xs),y0=Math.min(...ys),x1=Math.max(...xs)+1,y1=Math.max(...ys)+1,s=Math.max(x1-x0,y1-y0),cx=(x0+x1)/2,cy=(y0+y1)/2;
   const g=$('tgFx');const e=document.createElementNS('http://www.w3.org/2000/svg','g');e.setAttribute('class','tgx');e.innerHTML=`<line x1="${cx-s*.4}" y1="${cy-s*.4}" x2="${cx+s*.4}" y2="${cy+s*.4}"/><line x1="${cx+s*.4}" y1="${cy-s*.4}" x2="${cx-s*.4}" y2="${cy+s*.4}"/>`;g.appendChild(e);setTimeout(()=>e.remove(),1000);
   tone(330,.12,'sine',.18);tone(247,.18,'sine',.16,.1);buzz(40);}
@@ -2482,13 +2485,14 @@ function tgBindPiece(g,p){let d=null;
     p.x=d.px+dx;p.y=d.py+dy;g.setAttribute('transform',`translate(${p.x},${p.y})`);g.classList.add('drg');},
   e=>{if(!d)return;const s=d;d=null;p.drg=false;
     if(!s.moved){tgRotate(p);return;}
+    if(T.mode==='k'){const sn=tgKidSnap(p);if(sn){p.r=sn.r;p.f=sn.f;p.x=sn.x;p.y=sn.y;tgPlaced(p,s.wasOn);return;}}
     const nx=Math.round(p.x),ny=Math.round(p.y),test={i:p.i,r:p.r,f:p.f,x:nx,y:ny,on:true},Q=tgPieceQ(test);
     if(Q.every(([x,y])=>x>=0&&y>=0&&x<TGN&&y<TGN)&&tgFits(test)){p.x=nx;p.y=ny;tgPlaced(p,s.wasOn);return;}
     if(Q.some(([x,y])=>y<TGN)){if(T.mode==='k')tgX(test);SFX.bad();say('tbad');}
     tgHome(p);tgDrawPieces();tgHud();},
   e=>{if(d){d=null;p.drg=false;if(!p.on)tgHome(p);tgDrawPieces();}});}
 function tgRotate(p,flip){if(T.done)return;const old={r:p.r,f:p.f};if(flip){if(TGK[p.i]!=='PA')return;p.f=1-p.f;}else p.r=(p.r+1)%4;SFX.rot();
-  if(p.on&&!tgFits(p)){const bad={i:p.i,r:p.r,f:p.f,x:p.x,y:p.y};p.r=old.r;p.f=old.f;tgX(bad);say('trotno');}
+  if(p.on&&(!tgFits(p)||(T.mode==='k'&&!tgSolve()))){const bad={i:p.i,r:p.r,f:p.f,x:p.x,y:p.y};p.r=old.r;p.f=old.f;tgX(bad);say('trotno');}
   T.sel=p.i;tgDrawPieces();if(p.on)tgCheck();}
 $('tgRot').onclick=()=>{const p=T.pcs[T.sel];if(p)tgRotate(p);else say('tpick');};
 $('tgFlip').onclick=()=>{const p=T.pcs[T.sel];if(p)tgRotate(p,true);};
@@ -2524,6 +2528,58 @@ SAY.tpick=['先點一塊積木再轉喔'];
 SAY.twin=['拼出來了！你是七巧板大師！🎉','太厲害了！完美拼好！','咩～好漂亮的圖形！'];
 SAY.tidle=['點一下積木可以旋轉喔','菱形的那塊可以按「翻面」','先放大三角形比較好拼'];
 SAY.tcheer=['慢慢拼，不用急','七巧板是古人的智慧喔','換個角度想想看'];
+
+/* 七巧板過關：跳出一隻羊祝賀（50 種） */
+const TGCH=[
+['tcJump','🎉','咩～拼出來了！你是七巧板天才！'],['tcSpin','🌀','轉圈圈慶祝！頭好暈但好開心～'],['tcWig','💃','扭扭屁股跳個舞給你看！'],['tcFlip','🤸','後空翻！這招只為你表演！'],
+['tcBoun','🏀','彈彈彈～高興到停不下來！'],['tcWave','👋','嗨～拍拍手，你好厲害！'],['tcShake','🥁','咚咚咚！敲鑼打鼓恭喜你！'],['tcPop','🎁','噹噹～送你一個驚喜禮物！'],
+['tcFloat','🎈','開心到飛起來了～咩～'],['tcCart','🤹','翻個筋斗雲！拼圖高手就是你！'],['tcBeat','💖','我的心怦怦跳，被你圈粉了！'],['tcSlide','🕺','月球漫步～溜過來跟你擊掌！'],
+['tcJump','🏆','頒發羊羊金獎盃一座！'],['tcSpin','👑','幫你戴上七巧板國王皇冠！'],['tcWig','🎸','彈首搖滾慶祝！咩～耶～'],['tcBoun','🍰','請你吃蛋糕！這塊最大給你！'],
+['tcPop','🧧','恭喜過關，紅包拿去！'],['tcFlip','⭐','你是今天最亮的那顆星！'],['tcFloat','🌈','彩虹出來了，因為你太強了！'],['tcWave','🎺','叭叭叭～吹喇叭幫你開路！'],
+['tcShake','🪅','打爆彩球！糖果下雨囉！'],['tcBeat','🥰','好想抱抱你這個聰明寶寶～'],['tcSlide','😎','戴上墨鏡，酷酷地說：讚！'],['tcCart','🎆','放煙火！整片天空都幫你慶祝！'],
+['tcJump','🍭','獎勵棒棒糖一支，甜甜的！'],['tcSpin','🌸','灑花～灑花～恭喜恭喜！'],['tcWig','🎤','我要唱一首〈你真棒〉！'],['tcBoun','🍀','幸運草送你，下一關也會過！'],
+['tcPop','🦄','連獨角獸都跑來幫你拍手！'],['tcFlip','🔥','太燃了！手速快到冒火！'],['tcFloat','☁️','我開心到變成一朵雲了～'],['tcWave','🙌','來，高舉雙手歡呼一下！'],
+['tcShake','📣','大家快來看！這裡有個拼圖大師！'],['tcBeat','💯','一百分！不接受反駁！'],['tcSlide','🛼','溜冰鞋衝過來祝賀你！'],['tcCart','🎠','坐上旋轉木馬慶功囉～'],
+['tcJump','🍓','請你吃草莓，跟你一樣甜！'],['tcSpin','🪩','迪斯可球轉起來，派對開始！'],['tcWig','🐣','小雞也來跳舞幫你加油！'],['tcBoun','⚽','射門得分！你就是冠軍！'],
+['tcPop','🏅','掛上金牌！頒獎典禮開始！'],['tcFlip','🚀','火箭升空！你的腦袋太快了！'],['tcFloat','🫧','吹泡泡慶祝，啵啵啵～'],['tcWave','🧁','杯子蛋糕一人一個，咩！'],
+['tcShake','🔔','叮叮噹～過關鈴聲響起！'],['tcBeat','🌟','閃亮亮！你今天超發光！'],['tcSlide','🏄','衝浪衝過來跟你說恭喜！'],['tcCart','🎊','拉炮！碰！彩帶滿天飛！'],
+['tcJump','🥇','第一名！羊羊頒給你的！'],['tcSpin','🍉','切西瓜慶祝，最甜的給你！']];
+{const st=document.createElement('style');st.textContent=`
+#tgCheer{display:flex;align-items:center;justify-content:center;gap:6px;margin:-4px 0 6px;pointer-events:none}
+#tgCheer .sh{position:relative;width:86px;height:80px;flex:none}
+#tgCheer .sh svg{width:86px;height:80px;overflow:visible}
+#tgCheer .pr{position:absolute;right:-10px;top:-10px;font-size:28px;animation:tcProp .8s ease-in-out infinite alternate}
+#tgCheer .bb{background:#fff;border:2px solid #ffc2d1;border-radius:14px;padding:6px 9px;font-size:14px;font-weight:900;color:#c2456e;max-width:170px;text-align:left;animation:tcIn .4s .25s both;position:relative}
+#tgCheer .bb:before{content:'';position:absolute;left:-8px;top:50%;margin-top:-6px;border:6px solid transparent;border-right-color:#ffc2d1;border-left:0}
+@keyframes tcIn{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+@keyframes tcProp{from{transform:rotate(-12deg) scale(1)}to{transform:rotate(12deg) scale(1.15)}}
+@keyframes tcJump{0%{transform:translateY(60px) scale(.4)}30%{transform:translateY(-22px) scale(1.05)}45%{transform:translateY(0) scaleY(.88)}60%{transform:translateY(-12px)}75%,100%{transform:translateY(0)}}
+@keyframes tcSpin{0%{transform:scale(.3) rotate(-360deg)}60%{transform:scale(1.1) rotate(20deg)}100%{transform:scale(1) rotate(0)}}
+@keyframes tcWig{0%,100%{transform:rotate(0)}20%{transform:rotate(-14deg) translateX(-4px)}40%{transform:rotate(14deg) translateX(4px)}60%{transform:rotate(-10deg)}80%{transform:rotate(10deg)}}
+@keyframes tcFlip{0%{transform:translateY(50px) rotate(0)}50%{transform:translateY(-30px) rotate(-200deg)}80%{transform:translateY(0) rotate(-360deg)}100%{transform:rotate(-360deg)}}
+@keyframes tcBoun{0%,100%{transform:translateY(0) scaleY(1)}25%{transform:translateY(-24px)}50%{transform:translateY(0) scale(1.1,.85)}75%{transform:translateY(-12px)}}
+@keyframes tcWave{0%{transform:translateX(-80px) rotate(-10deg);opacity:0}50%{transform:translateX(6px) rotate(6deg);opacity:1}70%{transform:rotate(-6deg)}100%{transform:none}}
+@keyframes tcShake{0%,100%{transform:none}10%,30%,50%,70%,90%{transform:translateX(-5px) rotate(-3deg)}20%,40%,60%,80%{transform:translateX(5px) rotate(3deg)}}
+@keyframes tcPop{0%{transform:scale(0)}50%{transform:scale(1.35)}70%{transform:scale(.9)}100%{transform:scale(1)}}
+@keyframes tcFloat{0%{transform:translateY(70px);opacity:0}60%{transform:translateY(-14px);opacity:1}100%{transform:translateY(0)}}
+@keyframes tcCart{0%{transform:translateX(-90px) rotate(-720deg)}100%{transform:none}}
+@keyframes tcBeat{0%,100%{transform:scale(1)}15%{transform:scale(1.2)}30%{transform:scale(1)}45%{transform:scale(1.15)}}
+@keyframes tcSlide{0%{transform:translateX(90px) scaleX(-1)}70%{transform:translateX(-6px) scaleX(-1)}100%{transform:none}}
+`;document.head.appendChild(st);}
+function tgSheepSvg(){const W=['#ffffff','#fff0f6','#fff7d6','#eef8ff','#f1ffe9','#f5edff'][(Math.random()*6)|0];let wool='';for(const [x,y,r] of [[30,38,14],[44,31,15],[58,36,14],[66,48,12],[56,58,13],[40,59,13],[24,51,12],[44,46,16]])wool+=`<circle cx="${x}" cy="${y}" r="${r}" fill="${W}" stroke="#f0d8e2" stroke-width="1.2"/>`;
+  return `<svg viewBox="0 0 86 80"><ellipse cx="44" cy="77" rx="24" ry="3" fill="rgba(0,0,0,.12)"/><rect x="31" y="62" width="6" height="13" rx="3" fill="#4a3a44"/><rect x="50" y="62" width="6" height="13" rx="3" fill="#4a3a44"/>${wool}<ellipse cx="18" cy="30" rx="8" ry="4.5" fill="#4a3a44" transform="rotate(-25 18 30)"/><ellipse cx="70" cy="30" rx="8" ry="4.5" fill="#4a3a44" transform="rotate(25 70 30)"/><ellipse cx="44" cy="36" rx="15" ry="16" fill="#4a3a44"/><circle cx="44" cy="22" r="8" fill="${W}"/><circle cx="37" cy="20" r="6" fill="${W}"/><circle cx="51" cy="20" r="6" fill="${W}"/><path d="M35 34 q3 -4 6 0" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M47 34 q3 -4 6 0" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/><ellipse cx="34" cy="41" rx="3.5" ry="2.2" fill="#ff8fb0" opacity=".85"/><ellipse cx="54" cy="41" rx="3.5" ry="2.2" fill="#ff8fb0" opacity=".85"/><path d="M38 43 q6 8 12 0 z" fill="#ff6b8e" stroke="#fff" stroke-width="1"/></svg>`;}
+let tgCheerLast=-1;
+function tgCheer(){const old=$('tgCheer');if(old)old.remove();let k;do k=(Math.random()*TGCH.length)|0;while(k===tgCheerLast&&TGCH.length>1);tgCheerLast=k;const [an,pr,tx]=TGCH[k];
+  const d=document.createElement('div');d.id='tgCheer';d.innerHTML=`<div class="sh" style="animation:${an} 1.1s ease-out both">${tgSheepSvg()}<span class="pr">${pr}</span></div><div class="bb">${tx}</div>`;
+  const box=$('winModal').querySelector('.box');box.insertBefore(d,box.firstChild);
+  const iv=setInterval(()=>{if(!$('winModal').classList.contains('on')){clearInterval(iv);d.remove();}},400);setTimeout(()=>tone&&tone(660,.12,'triangle',.12),150);}
+
+/* 小孩版：放在虛線附近就自動吸進去（同形狀的格子，自動轉成正確方向） */
+function tgKidSnap(p){const K=TGK[p.i],P0=tgOrient(K,p.r,p.f),cx=p.x+P0.reduce((a,b)=>a+b[0],0)/P0.length,cy=p.y+P0.reduce((a,b)=>a+b[1],0)/P0.length;
+  const key=Q=>Q.map(q=>q.join(',')).sort().join('|');const occ=new Set(T.pcs.filter(q=>q.on&&q!==p).map(q=>key(tgPieceQ(q))));let best=null,bd=1.35;
+  for(const [k,r,f,dx,dy] of T.L.s){if(k!==K)continue;const x=dx+T.ox,y=dy+T.oy,test={i:p.i,r,f,x,y,on:true};if(occ.has(key(tgPieceQ(test)))||!tgFits(test))continue;
+    const P=tgOrient(k,r,f),sx=x+P.reduce((a,b)=>a+b[0],0)/P.length,sy=y+P.reduce((a,b)=>a+b[1],0)/P.length,d=Math.hypot(sx-cx,sy-cy);if(d<bd){bd=d;best={r,f,x,y};}}
+  return best;}
 
 /* ================= 接水管 ================= */
 const mkSizes=(list)=>list.flatMap(([w,h,n])=>Array(n).fill([w,h]));
